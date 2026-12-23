@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema": "ni_content_manifest",
-  "description": "NI (Narrative Intelligence) Content Library Manifest — Placeholder Edition. All content in this library represents framework-team-approved placeholder responses. In production, these are replaced with domain-expert-authored content through the NI Content API and governance approval gates.",
+  "description": "NI (Nature's Intelligence) Content Library Manifest — Placeholder Edition. All content in this library represents framework-team-approved placeholder responses. In production, these are replaced with domain-expert-authored content through the NI Content API and governance approval gates.",
   "content_philosophy": "Every NI response must: (1) Never name, profile, or target individuals, (2) Explain the pattern, not the person, (3) Provide actionable organizational guidance, (4) Respect the humanity of the people involved. These are non-negotiable ethical constraints hardcoded into the delivery pipeline.",
   "content_files": [
     {

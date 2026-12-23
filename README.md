@@ -10,10 +10,20 @@
 
 ### Deploy Instantly (free)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Naresh1401/DriftGuard)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Chetan1anand/driftguard)
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/DriftGuard?referralCode=open)
 
 **Live Demo:** [https://driftguard.vercel.app](https://driftguard.vercel.app)
+
+---
+
+## Where It Stands
+
+DriftGuard is an open-source research prototype. It has not yet been shown to reduce breaches in a real organization.
+
+- **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
+- **Splunk, Sentinel and CloudTrail queries:** without connection details, the app shows **simulated** results, marked as demo mode. If a real connection fails, it reports an error.
+- **Use synthetic data only** until your own security team has reviewed it.
 
 ---
 
@@ -22,8 +32,8 @@
 ### Option 1: Docker (recommended)
 
 ```bash
-git clone https://github.com/user/DriftGuard.git
-cd DriftGuard
+git clone https://github.com/Chetan1anand/driftguard.git
+cd driftguard
 ./setup.sh
 ```
 
@@ -37,11 +47,13 @@ This starts the full stack: frontend, backend API, PostgreSQL, Grafana, and Prom
 | Grafana | http://localhost:3001 (admin / driftguard) |
 | Prometheus | http://localhost:9090 |
 
+> **Change the default Grafana password before anyone else can reach this server.**
+
 ### Option 2: Local Development
 
 ```bash
-git clone https://github.com/user/DriftGuard.git
-cd DriftGuard
+git clone https://github.com/Chetan1anand/driftguard.git
+cd driftguard
 ./setup.sh local
 ```
 
@@ -57,13 +69,13 @@ This creates a Python venv, installs Node modules, and starts both dev servers:
 
 ```bash
 # Backend
-cd DriftGuard/backend
+cd driftguard/backend
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 
 # Frontend (separate terminal)
-cd DriftGuard/frontend
+cd driftguard/frontend
 npm install && npm run dev
 ```
 
@@ -219,7 +231,7 @@ DriftGuard/
 ## Testing
 
 ```bash
-cd DriftGuard/backend
+cd driftguard/backend
 source venv/bin/activate
 pytest -v
 ```
@@ -248,9 +260,11 @@ Based on the research papers included in this repository:
 
 ## Team
 
-- **Naresh Sampangi** — Engineering
-- **Sumeet Agarwal** — Senior AI Engineer
 - **Dr. Anil K. Agarwal** — Clinical Seat + Healthcare Market
+- **Sumeet Agarwal**, Senior AI Engineer — Engineering Seat
+- **The Circle** — Calibration
+
+*Original code by Naresh Sampangi, 2026.*
 
 ---
 

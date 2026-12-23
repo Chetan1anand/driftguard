@@ -6,7 +6,7 @@
 # Usage:
 #   curl -sSL https://raw.githubusercontent.com/user/DriftGuard/main/setup.sh | bash
 #   — or —
-#   git clone https://github.com/user/DriftGuard.git && cd DriftGuard && ./setup.sh
+#   git clone https://github.com/Chetan1anand/driftguard.git && cd driftguard && ./setup.sh
 # ─────────────────────────────────────────────────────────────
 set -euo pipefail
 

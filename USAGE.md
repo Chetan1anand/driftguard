@@ -30,12 +30,12 @@ Works in any modern desktop browser (Chrome, Edge, Firefox, Safari).
 ### 2.2 Local
 ```bash
 # Backend
-cd DriftGuard/backend
+cd driftguard/backend
 source venv/bin/activate
 uvicorn main:app --host 0.0.0.0 --port 8000
 
 # Frontend (separate terminal)
-cd DriftGuard/frontend
+cd driftguard/frontend
 npm install   # first time only
 npm run dev   # serves http://localhost:3000
 ```
@@ -139,8 +139,8 @@ es.addEventListener("anomaly", (e) => console.warn(JSON.parse(e.data)));
 ## 6. Self-host with Docker (on-prem / air-gapped)
 
 ```bash
-git clone https://github.com/Naresh1401/DriftGuard.git
-cd DriftGuard
+git clone https://github.com/Chetan1anand/driftguard.git
+cd driftguard
 docker compose up -d        # backend + frontend + nginx
 # UI:  http://localhost:80
 # API: http://localhost:8000/api/v1
