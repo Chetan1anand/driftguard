@@ -22,7 +22,7 @@
 DriftGuard is an open-source research prototype. It has not yet been shown to reduce breaches in a real organization.
 
 - **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
-- **Splunk, Sentinel and CloudTrail queries:** without credentials, or if a connection fails, the app shows **simulated** results.
+- **Splunk, Sentinel and CloudTrail queries:** without connection details, the app shows **simulated** results, marked as demo mode. If a real connection fails, it reports an error.
 - **Use synthetic data only** until your own security team has reviewed it.
 
 ---

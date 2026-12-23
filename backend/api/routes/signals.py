@@ -419,14 +419,15 @@ async def collect_from_siem(
     """Execute a query against a SIEM and ingest the results.
 
     Supports: splunk, sentinel, cloudtrail.
-    In demo mode (no credentials), returns simulated results.
+    With no connection details, returns simulated results marked as demo mode.
+    If a real connection fails, returns an error and never simulated results.
     """
     siem = input.siem_type.lower()
     if siem not in ("splunk", "sentinel", "cloudtrail"):
         raise HTTPException(status_code=400, detail=f"Unsupported SIEM: {siem}. Use splunk, sentinel, or cloudtrail.")
 
-    # If no real connection info, return demo data
-    if not input.connection or not input.connection.get("host", input.connection.get("workspace_id", "")):
+    # Demo data only when no connection details were given at all
+    if not input.connection:
         return _demo_siem_response(siem, input.query, input.time_range)
 
     # Attempt real SIEM connection using integration connectors
@@ -465,10 +466,13 @@ async def collect_from_siem(
                 "mode": "live",
             }
     except Exception as e:
-        logger.warning(f"Real SIEM connection failed for {siem}, falling back to demo: {e}")
+        logger.warning(f"Real SIEM connection failed for {siem}: {e}")
 
-    # Fallback to demo data if real connection fails
-    return _demo_siem_response(siem, input.query, input.time_range)
+    # A failed real connection must never be answered with simulated results
+    raise HTTPException(
+        status_code=502,
+        detail=f"Could not get results from {siem}. No data was returned. Check the connection details and try again.",
+    )
 
 
 # ── Webhook Registration ──────────────────────────────
