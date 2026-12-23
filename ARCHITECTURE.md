@@ -2,7 +2,7 @@
 
 ## Overview
 
-DriftGuard is a cybersecurity breach-prevention platform that detects **organizational drift patterns** (fatigue, overconfidence, hurry, quiet-fear, hoarding, compliance theater) before they become breaches, then calibrates teams with NI (Narrative Intelligence) guidance.
+DriftGuard is a cybersecurity breach-prevention platform that detects **organizational drift patterns** (fatigue, overconfidence, hurry, quiet-fear, hoarding, compliance theater) before they become breaches, then calibrates teams with NI (Nature's Intelligence) guidance.
 
 v2.0 adds a **Predictive Breach Probability Engine** that transforms DriftGuard from a detection system into a forecasting system.
 

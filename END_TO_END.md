@@ -26,8 +26,8 @@ How to use the platform from scratch, how it collects data, and how it mitigates
 
 ### 1.3 Local dev (full source, two terminals)
 ```bash
-git clone https://github.com/Naresh1401/DriftGuard.git
-cd DriftGuard
+git clone https://github.com/Chetan1anand/driftguard.git
+cd driftguard
 
 # ── Terminal 1: backend
 cd backend

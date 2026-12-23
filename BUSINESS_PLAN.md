@@ -2,7 +2,7 @@
 
 > *"Every cybersecurity breach has a human-state precursor. Current tools catch the breach. We catch the precursor."*
 
-**Version:** 2.0 (cited edition) | **Date:** April 2026 | **Author:** Naresh
+**Version:** 2.0 (cited edition) | **Date:** April 2026 | **First draft:** Naresh Sampangi · **Revised:** The Circle, December 2026
 
 > **Sourcing standard.** Every quantitative claim in this document is tagged with a numeric citation that resolves in [§14 Sources](#14-sources). Unverified industry estimates are marked **(est.)** with the reasoning shown. We do not include a number we cannot defend.
 
@@ -168,9 +168,9 @@ Enterprise organizations with 1,000+ employees in regulated sectors (healthcare,
 | LangGraph 8-node AI pipeline | Live |
 | NIST SP 800-53 control mapping | Live |
 | 5 role-based dashboards | Live |
-| Splunk · Sentinel · CloudTrail · Google Workspace · Epic EMR connectors | Live |
+| Splunk · Sentinel · CloudTrail · Google Workspace · Epic EMR connectors | Code written; not yet confirmed against a live system |
 | 6 domain adapters (Healthcare · Finance · Government · Retail · Education · Enterprise) | Live |
-| NI Calibration response system | Live |
+| NI Calibration response system | Delivery built; response library is placeholder text, still to be written |
 | Governance approval workflows | Live |
 | Live domain scanner | Live |
 | Threat-intel feed | Live |
@@ -287,7 +287,7 @@ Comparable benchmarks for vertical SaaS at <$10M ARR show median CAC payback of 
 1. **Organizational-level only** — eliminates legal and HR blockers under GDPR Art. 22 [10] and EU AI Act high-risk monitoring rules [11]
 2. **Six-pattern taxonomy** — unique classification framework
 3. **NIST mapping is native** — compliance teams already speak this language
-4. **NI Calibration layer** — proprietary response delivery
+4. **NI (Nature's Intelligence) Calibration layer** — open response delivery (MIT), strengthened by careful calibration, not secrecy
 5. **Ethical architecture as a feature** — selling point in ESG-conscious enterprises and union-represented workforces
 
 ---
@@ -318,7 +318,9 @@ ARR-per-customer assumption: $53k (Y1) · $70k (Y2) · $75k (Y3), consistent wit
 
 ### 10.1 Current
 
-- **Naresh** — Founder · full-stack engineering · AI/ML pipeline · product
+- **Dr. Anil K. Agarwal** — Clinical Seat · healthcare market
+- **Sumeet Agarwal** — Engineering Seat · Senior AI Engineer
+- **The Circle** — Calibration
 
 ### 10.2 Immediate Hires
 
@@ -839,7 +841,7 @@ Every motion follows six steps: (1) beachhead persona · (2) trigger event · (3
 
 ## Appendix: Quick Reference
 
-**GitHub:** https://github.com/Naresh1401/DriftGuard
+**GitHub:** https://github.com/Chetan1anand/driftguard
 **Live App:** https://driftguard-api-mbdj.onrender.com
 **Stack:** Python 3.11 · FastAPI · LangGraph · React 19 · Tailwind CSS
 

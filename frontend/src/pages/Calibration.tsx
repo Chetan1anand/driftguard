@@ -108,7 +108,7 @@ export default function Calibration() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">NI Calibration</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Narrative Intelligence response library — content owned by framework team
+          Nature&apos;s Intelligence response library — content owned by framework team
         </p>
       </div>
 
