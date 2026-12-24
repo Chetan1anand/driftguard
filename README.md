@@ -1,8 +1,8 @@
 # DriftGuard
 
-**Human-state drift detection for cybersecurity.** DriftGuard detects the organizational behavioral patterns — fatigue, overconfidence, hurry, quiet fear, hoarding, and compliance theater — that precede security breaches by days or weeks.
+**An open-source prototype that looks for human drift in cybersecurity.** Most security tools watch systems. DriftGuard is designed to notice six human habits that can lead to mistakes: fatigue, overconfidence, hurry, quiet fear, hoarding, and compliance theater. It tells the owners, who decide. We don't yet know how well it works.
 
-> *"Every cybersecurity breach has a human-state precursor. Current tools catch the breach. We catch the precursor."*
+> **Our hypothesis:** some security breaches are preceded by human drift that can be noticed early. It has not yet been tested independently.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](https://python.org)
@@ -13,7 +13,7 @@
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Chetan1anand/driftguard)
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/DriftGuard?referralCode=open)
 
-**Live Demo:** [https://driftguard.vercel.app](https://driftguard.vercel.app)
+**Demo:** [driftguard.vercel.app](https://driftguard.vercel.app) is the original project's deployment, not one run from this repository, so it may differ from the code here.
 
 ---
 
@@ -24,6 +24,12 @@ DriftGuard is an open-source research prototype. It has not yet been shown to re
 - **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
 - **Splunk, Sentinel and CloudTrail queries:** without connection details, the app shows **simulated** results, marked as demo mode. If a real connection fails, it reports an error.
 - **Use synthetic data only** until your own security team has reviewed it.
+
+**What we do not claim:** that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
+
+### Would You Help Us Find Out?
+
+We invite researchers in security and human behavior to run one small, independent test on synthetic data, with success and failure both defined before it begins. How the test is run is the researcher's call. Contact: doctorchetan1@gmail.com
 
 ---
 
@@ -83,9 +89,9 @@ npm install && npm run dev
 
 ## What It Does
 
-Current cybersecurity tools detect breaches at **Stage 4–5** — behavior and system impact. Nobody reads **Stage 1–2** — the human-state drift that precedes the breach:
+Many cybersecurity tools focus on **Stage 4–5**: behavior and system impact. DriftGuard is designed to look at **Stage 1–2**: the human drift that may come before. It reads patterns at the level of the organization, not the individual.
 
-| Drift Pattern | What It Detects |
+| Drift Pattern | What It Looks For |
 |---------------|----------------|
 | **Fatigue** | Sustained workload reducing vigilance — the person isn't negligent, they're exhausted |
 | **Overconfidence** | Accumulated expertise bypassing safety protocols |
