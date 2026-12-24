@@ -1,0 +1,34 @@
+# Known Issues
+
+What we know is wrong, so that no one relies on it by mistake.
+
+## Real SIEM connections are switched off
+
+Found on 24 December 2026 by a static review (ChatGPT). The first three were then reproduced for Splunk against a pretend server (Claude). An engineer's review is still needed.
+
+**Reproduced for Splunk; the same code pattern is in the Sentinel and CloudTrail connectors**
+
+1. **Real events are dropped.** The connectors build `RawSignal(raw_data=...)`, but the model requires `data`. Each event fails and is discarded. Three events sent, none returned. The Epic and Google Workspace connectors use the same field name.
+2. **A failed sign-in looks like "nothing found".** `poll()` catches errors and returns an empty list. A rejected Splunk token gave a successful, empty answer.
+3. **The user's query and time range are ignored.** They are shown in the answer but never sent.
+
+**Reported by the review, still to be confirmed**
+
+4. Sentinel client ID, secret and tenant are not passed to the connector.
+5. CloudTrail may use the default region or credentials found on the server.
+6. Some connection settings need lists or true/false, but only text is accepted.
+7. Results are cut at 50, and the count does not say so.
+8. Signals are called "ingested" when they are only fetched.
+9. Clients may be left open after errors.
+10. CloudTrail calls block the server while they run.
+11. Demo and live answers have different shapes.
+12. All failures are described alike, and logs may hold connection details.
+13. An empty `host` hides a valid `base_url`.
+14. Security: the user chooses the destination address, and no per-account permission check was seen.
+
+## Before switching them on again
+
+- Fix 1 to 3, and test each connector against its real event format.
+- Show that bad credentials, refused access and timeouts all give errors, and that "no matches" looks different from failure.
+- Settle the security points in 14.
+- A human engineer reviews and records the result.

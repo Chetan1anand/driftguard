@@ -99,25 +99,16 @@ class TestSignalEndpoints:
         assert "siem" in data
         assert "events" in data
 
-    @pytest.mark.parametrize("siem,target,connection", [
-        ("splunk", "integrations.splunk.SplunkConnector", {"host": "https://siem.invalid", "token": "x"}),
-        ("sentinel", "integrations.sentinel.SentinelConnector", {"workspace_id": "x"}),
-        ("cloudtrail", "integrations.cloudtrail.CloudTrailConnector", {"region": "us-east-1"}),
+    @pytest.mark.parametrize("siem,connection", [
+        ("splunk", {"host": "https://siem.invalid", "token": "x"}),
+        ("sentinel", {"workspace_id": "x"}),
+        ("cloudtrail", {"region": "us-east-1"}),
     ])
-    @pytest.mark.parametrize("raises", [True, False])
-    def test_failed_connection_never_returns_simulated_results(
-        self, client, monkeypatch, siem, target, connection, raises
-    ):
-        async def connect(self):
-            if raises:
-                raise ConnectionError("unreachable")
-            return False
-
-        monkeypatch.setattr(f"{target}.connect", connect)
+    def test_real_connections_are_switched_off(self, client, siem, connection):
         resp = client.post("/api/v1/signals/collect/siem", json={
             "siem_type": siem, "query": "test", "time_range": "24h", "connection": connection,
         })
-        assert resp.status_code == 502
+        assert resp.status_code == 501
         assert "events" not in resp.json()
 
     def test_siem_invalid_type(self, client):
