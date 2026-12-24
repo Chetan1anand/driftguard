@@ -168,7 +168,7 @@ Enterprise organizations with 1,000+ employees in regulated sectors (healthcare,
 | LangGraph 8-node AI pipeline | Live |
 | NIST SP 800-53 control mapping | Live |
 | 5 role-based dashboards | Live |
-| Splunk · Sentinel · CloudTrail · Google Workspace · Epic EMR connectors | Code written; not yet confirmed against a live system |
+| Splunk · Sentinel · CloudTrail · Google Workspace · Epic EMR connectors | Draft code with known faults; Splunk, Sentinel and CloudTrail switched off in the app (see KNOWN_ISSUES.md) |
 | 6 domain adapters (Healthcare · Finance · Government · Retail · Education · Enterprise) | Live |
 | NI Calibration response system | Delivery built; response library is placeholder text, still to be written |
 | Governance approval workflows | Live |

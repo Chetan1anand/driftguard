@@ -416,11 +416,12 @@ async def collect_from_siem(
     input: SIEMQueryInput,
     user: User = Depends(get_current_user),
 ):
-    """Execute a query against a SIEM and ingest the results.
+    """Return SIEM query results (simulated only, for now).
 
     Supports: splunk, sentinel, cloudtrail.
     With no connection details, returns simulated results marked as demo mode.
-    If a real connection fails, returns an error and never simulated results.
+    Real connections are switched off (see KNOWN_ISSUES.md): a request that
+    carries connection details gets an error, never simulated or empty results.
     """
     siem = input.siem_type.lower()
     if siem not in ("splunk", "sentinel", "cloudtrail"):
@@ -430,48 +431,11 @@ async def collect_from_siem(
     if not input.connection:
         return _demo_siem_response(siem, input.query, input.time_range)
 
-    # Attempt real SIEM connection using integration connectors
-    try:
-        from integrations.base import ConnectorConfig
-        from integrations.splunk import SplunkConnector
-        from integrations.sentinel import SentinelConnector
-        from integrations.cloudtrail import CloudTrailConnector
-
-        connector_map = {
-            "splunk": SplunkConnector,
-            "sentinel": SentinelConnector,
-            "cloudtrail": CloudTrailConnector,
-        }
-        connector_cls = connector_map[siem]
-        config = ConnectorConfig(
-            connector_type=siem,
-            base_url=input.connection.get("host", input.connection.get("base_url", "")),
-            auth_token=input.connection.get("token", input.connection.get("auth_token", "")),
-            username=input.connection.get("username", ""),
-            password=input.connection.get("password", ""),
-            custom_params=input.connection,
-        )
-        connector = connector_cls(config)
-        connected = await connector.connect()
-        if connected:
-            raw_signals = await connector.poll()
-            await connector.disconnect()
-            return {
-                "siem": siem,
-                "query": input.query,
-                "time_range": input.time_range,
-                "events": [{"signal_type": str(s.signal_type), "data": s.data} for s in raw_signals[:50]],
-                "total_events": len(raw_signals),
-                "signals_ingested": len(raw_signals),
-                "mode": "live",
-            }
-    except Exception as e:
-        logger.warning(f"Real SIEM connection failed for {siem}: {e}")
-
-    # A failed real connection must never be answered with simulated results
+    # Switched off on purpose: the connectors can drop real events, hide failed
+    # sign-ins and ignore the user's query, which would look like "all is well".
     raise HTTPException(
-        status_code=502,
-        detail=f"Could not get results from {siem}. No data was returned. Check the connection details and try again.",
+        status_code=501,
+        detail=f"Real connections to {siem} are switched off until they have been fixed and tested. No data was requested or returned.",
     )
 
 

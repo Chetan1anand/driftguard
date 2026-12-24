@@ -22,7 +22,7 @@
 DriftGuard is an open-source research prototype. It has not yet been shown to reduce breaches in a real organization.
 
 - **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
-- **Splunk, Sentinel and CloudTrail queries:** without connection details, the app shows **simulated** results, marked as demo mode. If a real connection fails, it reports an error.
+- **Splunk, Sentinel and CloudTrail queries:** the app shows **simulated** results only, marked as demo mode. Real connections are switched off until they are fixed and tested. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 - **Use synthetic data only** until your own security team has reviewed it.
 
 **What we do not claim:** that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
@@ -135,7 +135,7 @@ Signals → Ingestion → Temporal Weighting → 6 Pattern Agents → Aggregatio
 
 ## Integration Connectors
 
-DriftGuard integrates with existing SIEM and EDR stacks — it doesn't replace your current tools, it adds the human layer they're architecturally blind to.
+DriftGuard is designed to sit beside existing security tools, not replace them. The connectors below are drafts: none has been confirmed against a live system, and Splunk, Sentinel and CloudTrail are switched off in the app. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 | Connector | Platform | Protocol |
 |-----------|----------|----------|
