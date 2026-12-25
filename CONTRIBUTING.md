@@ -1,6 +1,6 @@
 # Contributing to DriftGuard
 
-Thank you for your interest in contributing to DriftGuard! This project detects human-state drift patterns that precede cybersecurity breaches.
+Thank you for your interest in contributing to DriftGuard! This project is designed to notice human drift that may come before security mistakes. That is a hypothesis, not yet independently tested.
 
 ## Quick Start for Contributors
 

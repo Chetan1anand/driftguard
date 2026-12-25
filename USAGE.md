@@ -1,6 +1,6 @@
 # Using DriftGuard — Platforms & How-To
 
-DriftGuard is a continuous AI-breach + human-state drift detection platform. This guide covers **where** you can use it and **how** to get going on each surface.
+DriftGuard is an open-source research prototype designed to notice human drift and AI-related risk. Use synthetic data only; it has not yet been shown to reduce breaches. This guide covers **where** you can use it and **how** to get going on each surface.
 
 ---
 
@@ -156,7 +156,9 @@ Other deployment targets shipped in-tree:
 
 ---
 
-## 7. Integrations (real production data sources)
+## 7. Integrations (drafts, simulated data only)
+
+> Real Splunk, Sentinel and CloudTrail connections are switched off, and no adapter has been confirmed against a live system. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 Adapters live in [backend/integrations/](DriftGuard/backend/integrations):
 - AWS CloudTrail — `cloudtrail.py`

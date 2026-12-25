@@ -1,6 +1,8 @@
 # DriftGuard — End-to-End Guide
 
-How to use the platform from scratch, how it collects data, and how it mitigates breaches across **AI** and **classical cybersecurity** surfaces.
+How to use the prototype from scratch, how it collects data, and how it is designed to respond across **AI** and **classical cybersecurity** surfaces.
+
+> DriftGuard is a research prototype. It has not yet been shown to reduce breaches. Use synthetic data only, and read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) first.
 
 ---
 
