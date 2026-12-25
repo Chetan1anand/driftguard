@@ -1,0 +1,40 @@
+name: Daily business scenarios
+
+# Runs the invented-data scenarios every day and shows the result.
+# It only reports. It changes no code, rule, pass mark or team's normal.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scenarios:
+    name: Scenarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements-deploy.txt pytest pytest-asyncio
+      - name: Business scenarios
+        run: python -W ignore validation/daily_scenarios.py | tee scenarios.txt
+      - name: No false reassurance (DG-356)
+        if: always()
+        working-directory: backend
+        run: python -W ignore -m pytest -q tests/test_dg356_no_false_reassurance.py | tee ../dg356.txt
+      - name: Show the result
+        if: always()
+        run: |
+          { echo '## Daily business scenarios'; echo '```'; cat scenarios.txt; echo '```'; echo '## No false reassurance (DG-356)'; echo '```'; cat dg356.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-scenarios
+          path: |
+            scenarios.txt
+            dg356.txt
