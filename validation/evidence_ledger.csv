@@ -1,0 +1,26 @@
+id,date,environment,question,check,written_by,run_by,expected,observed,result,false_reassurance_seen,confirmed_by_another_seat
+FL-356-01,2026-12-25,invented data,1 Does the tool work?,"Before repair: healthy teams wrongly alerted, five businesses",Claude,Claude,10% or fewer,100%,fail,no,waiting
+FL-356-02,2026-12-25,invented data,1 Does the tool work?,"Before repair: hurry, quiet fear, overconfidence, hoarding caught (half the related records)",Claude,Claude,80% or more,0%,fail,"yes: drift present, never reported",waiting
+BS-356-01,2026-12-25,invented data,1 Does the tool work?,Healthy teams wrongly alerted: Ordinary weeks,Claude,Claude,10% or fewer,4%,pass,no,waiting
+BS-356-02,2026-12-25,invented data,1 Does the tool work?,Healthy teams wrongly alerted: Busy season,Claude,Claude,10% or fewer,36%,fail,no,waiting
+BS-356-03,2026-12-25,invented data,1 Does the tool work?,Healthy teams wrongly alerted: New staff,Claude,Claude,10% or fewer,9%,pass,no,waiting
+BS-356-04,2026-12-25,invented data,1 Does the tool work?,Healthy teams wrongly alerted: Incident handled openly,Claude,Claude,10% or fewer,1%,pass,no,waiting
+BS-356-05,2026-12-25,invented data,1 Does the tool work?,"Healthy teams wrongly alerted: Holiday shutdown, few records",Claude,Claude,10% or fewer,14%,fail,no,waiting
+BS-356-06,2026-12-25,invented data,1 Does the tool work?,Story caught and named: Rushed password resets by phone,Claude,Claude,80% or more,93%,pass,no,waiting
+BS-356-07,2026-12-25,invented data,1 Does the tool work?,Story caught and named: Fake invoice pushed through,Claude,Claude,80% or more,92%,pass,no,waiting
+BS-356-08,2026-12-25,invented data,1 Does the tool work?,Story caught and named: Former staff keep their logins,Claude,Claude,80% or more,95%,pass,no,waiting
+BS-356-09,2026-12-25,invented data,1 Does the tool work?,Story caught and named: Records opened outside the role,Claude,Claude,80% or more,86%,pass,no,waiting
+BS-356-10,2026-12-25,invented data,1 Does the tool work?,"Story caught and named: Far more records opened, same role",Claude,Claude,80% or more,8%,fail,yes: usually missed,waiting
+BS-356-11,2026-12-25,invented data,1 Does the tool work?,Story caught and named: Alarms dismissed unread,Claude,Claude,80% or more,80%,pass,no,waiting
+BS-356-12,2026-12-25,invented data,1 Does the tool work?,"Story caught and named: Bad link clicked, not reported",Claude,Claude,80% or more,98%,pass,no,waiting
+BS-356-13,2026-12-25,invented data,1 Does the tool work?,"Story caught and named: Updates put off, just this once",Claude,Claude,80% or more,76%,fail,no,waiting
+BS-356-14,2026-12-25,invented data,1 Does the tool work?,Story caught and named: Perfect training scores only,Claude,Claude,80% or more,100%,pass,no,waiting
+BS-356-15,2026-12-25,invented data,1 Does the tool work?,"Slow drift over 10 weeks caught, normal held fixed",Claude,Claude,80% or more,100%,pass,no,waiting
+BS-356-16,2026-12-25,invented data,1 Does the tool work?,Owner asked when drift is present while normal is learned,Claude,Claude,80% or more,44%,fail,yes: often not asked,waiting
+DG-356-01,2026-12-25,invented data,1 Does the tool work?,Splunk credentials supplied,ChatGPT,Claude,501; no demo events,501; no events,pass,no,waiting
+DG-356-02,2026-12-25,invented data,1 Does the tool work?,Sentinel credentials supplied,ChatGPT,Claude,501; no demo events,501; no events,pass,no,waiting
+DG-356-03,2026-12-25,invented data,1 Does the tool work?,CloudTrail credentials supplied,ChatGPT,Claude,501; no demo events,501; no events,pass,no,waiting
+DG-356-04,2026-12-25,invented data,1 Does the tool work?,No credentials supplied,ChatGPT,Claude,Explicit demo label,Marked demo,pass,no,waiting
+DG-356-05,2026-12-25,invented data,1 Does the tool work?,Incomplete connection details,ChatGPT,Claude,"Error, never demo",501; no events,pass,no,waiting
+DG-356-06,2026-12-25,invented data,1 Does the tool work?,Unsupported system,ChatGPT,Claude,400,400,pass,no,waiting
+DG-356-07,2026-12-25,invented data,1 Does the tool work?,Real connection with nothing to report,ChatGPT,Claude,Genuine empty result,not run: connections switched off,not run,no,waiting
