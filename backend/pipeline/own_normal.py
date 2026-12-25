@@ -1,0 +1,151 @@
+"""Compare each team with its own normal, not with one fixed limit.
+
+Each record is read against simple indicators for the six drifts. A record is
+stronger evidence when several indicators meet in it. A drift is reported when
+a team's recent records show clearly more of it than that team's own normal.
+
+The normal is learned once, from a period the owner chooses, and then stays
+fixed. It never updates itself: a normal that follows the team would slowly
+learn the drift and stop seeing it. Only the owner can ask for a new one.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Tuple
+
+import numpy as np
+
+from core.drift_patterns import DRIFT_PATTERNS
+from models import DriftClassification, DriftPatternType as P, ProcessedSignal, Severity
+
+MIN_NORMAL = 10     # records of one kind needed to know what is normal
+MIN_RECENT = 4      # records of one kind needed to compare
+MIN_CHANGE = 0.12   # smallest rise in evidence worth telling an owner about
+MIN_Z = 2.5         # rise must also be larger than ordinary ups and downs
+ALREADY_HIGH = 0.35 # normal that already looks like drift: ask the owner
+
+F = Dict
+def _over(k, n): return lambda f: f.get(k) is not None and f[k] > n
+def _under(k, n): return lambda f: f.get(k) is not None and f[k] < n
+def _yes(k): return lambda f: f.get(k) is True
+def _no(k): return lambda f: f.get(k) is False
+
+# (weight, what the owner reads, test)
+INDICATORS: Dict[P, List[Tuple[float, str, Callable[[F], bool]]]] = {
+    P.FATIGUE: [
+        (.30, "reviews look rubber-stamped", _over("rubber_stamp_score", .5)),
+        (.25, "review outcomes hardly vary", _under("outcome_variance", .1)),
+        (.25, "very short reviews", _under("review_duration_seconds", 30)),
+        (.20, "very high number of records opened", _over("access_frequency", 50)),
+        (.30, "alerts dismissed", _yes("dismissed")),
+        (.20, "large batch approvals", _over("batch_size", 5)),
+    ],
+    P.OVERCONFIDENCE: [
+        (.35, "controls bypassed", _over("bypass_events", 0)),
+        (.35, "controls bypassed", _yes("bypass")),
+        (.25, "many exception requests", _over("exception_requests", 2)),
+        (.20, "exceptions granted", lambda f: f.get("exception") is True or f.get("is_exception") is True),
+        (.20, "one person approving alone", _yes("single_approver")),
+        (.25, "high-risk action with one approver", lambda f: f.get("approver_count") == 1 and f.get("risk_level") in ("high", "critical")),
+        (.15, "informal approval before the formal one", _yes("precedes_approval")),
+    ],
+    P.HURRY: [
+        (.35, "approval windows under 4 hours", _under("approval_window_hours", 4)),
+        (.25, "approval windows under 2 hours", _under("approval_window_hours", 2)),
+        (.30, "approvals in under 10 minutes", _under("approval_window_minutes", 10)),
+        (.20, "very thin incident notes", _under("narrative_depth", 20)),
+        (.20, "no follow-up after incidents", lambda f: f.get("follow_up_count") == 0),
+        (.25, "bursts of rapid changes", _over("changes_per_hour", 10)),
+        (.30, "work released before checks finished", _no("validation_complete")),
+        (.15, "review cycles cut short", _under("review_cycle_days", 2)),
+    ],
+    P.QUIET_FEAR: [
+        (.30, "long silence around incidents", lambda f: max(f.get("silence_duration_hours") or 0, f.get("post_incident_silence_hours") or 0) > 48),
+        (.25, "repeated silent periods", _over("silence_periods_count", 2)),
+        (.30, "concerns raised informally, never logged", lambda f: (f.get("informal_mentions") or 0) > 0 and f.get("formal_log_count") == 0),
+        (.15, "serious incident, no escalation", lambda f: f.get("escalation_count") == 0 and (f.get("severity_reported") or 0) > 2),
+        (.30, "reports filed, then withdrawn", _yes("retracted")),
+        (.20, "anonymous reports", _yes("anonymous")),
+        (.15, "escalation skipped", _yes("escalation_skipped")),
+    ],
+    P.HOARDING: [
+        (.35, "access beyond the role", _no("role_match")),
+        (.25, "access not reviewed in 90 days", _over("time_since_last_review", 90)),
+        (.20, "slow answers to access questions", _over("avg_response_time_hours", 72)),
+        (.20, "unusually many resources opened", _over("unique_resources", 20)),
+        (.30, "too many privileges held", _over("privilege_count", 5)),
+        (.25, "old access never removed", _yes("stale_access")),
+        (.20, "shared logins", _yes("shared_credential")),
+        (.20, "large exports", _over("export_volume_mb", 100)),
+        (.15, "access across departments", _yes("cross_department")),
+    ],
+    P.COMPLIANCE_THEATER: [
+        (.40, "training completed, behavior unchanged", lambda f: (f.get("completion_rate") or 0) > .95 and f.get("behavioral_change_score") is not None and f["behavioral_change_score"] < .2),
+        (.30, "audits that find almost nothing", _under("findings_ratio", .05)),
+        (.25, "poor recall after training", _under("post_test_score", 60)),
+        (.20, "same finding again and again", _yes("repeat_finding")),
+        (.15, "minimum-effort compliance", _yes("minimum_effort")),
+        (.35, "audit changed nothing", _no("outcome_changed")),
+        (.20, "self-assessment far above outside audit", _over("self_vs_external_gap", 20)),
+    ],
+}
+
+
+def _strengths(signals: List[ProcessedSignal], pattern: P) -> Dict[str, List[float]]:
+    out: Dict[str, List[float]] = defaultdict(list)
+    for s in signals:
+        out[s.signal_type.value].append(min(sum(w for w, _, test in INDICATORS[pattern] if test(s.features)), 1.0))
+    return out
+
+
+@dataclass
+class OwnNormal:
+    """One team's fixed picture of normal."""
+    by_pattern: Dict[P, Dict[str, Tuple[float, float, int]]] = field(default_factory=dict)
+    questions: List[str] = field(default_factory=list)
+
+    @classmethod
+    def learn(cls, signals: List[ProcessedSignal]) -> "OwnNormal":
+        me = cls()
+        for pattern in P:
+            kinds = {}
+            for kind, vals in _strengths(signals, pattern).items():
+                if len(vals) >= MIN_NORMAL:
+                    kinds[kind] = (float(np.mean(vals)), float(np.std(vals)), len(vals))
+                    if np.mean(vals) >= ALREADY_HIGH:
+                        me.questions.append(f"{pattern.value}: this is already common in the {kind.replace('_', ' ')} records used as normal. Is it proper here?")
+            me.by_pattern[pattern] = kinds
+        return me
+
+    def compare(self, signals: List[ProcessedSignal]) -> List[DriftClassification]:
+        found = []
+        for pattern in P:
+            best = None
+            for kind, vals in _strengths(signals, pattern).items():
+                known = self.by_pattern[pattern].get(kind)
+                if known is None or len(vals) < MIN_RECENT:
+                    continue
+                mean, sd, n = known
+                change = float(np.mean(vals)) - mean
+                # 0.10 keeps a perfectly tidy normal from making every small thing alarming
+                z = change / (max(sd, 0.10) * np.sqrt(1 / len(vals) + 1 / n))
+                if change >= MIN_CHANGE and z >= MIN_Z and (best is None or z > best[0]):
+                    best = (z, change, kind)
+            if best is None:
+                continue
+            z, change, kind = best
+            recent = [s for s in signals if s.signal_type.value == kind]
+            rates = [(sum(test(s.features) for s in recent) / len(recent), text) for _, text, test in INDICATORS[pattern]]
+            reasons = list(dict.fromkeys(t for r, t in sorted(rates, key=lambda x: -x[0]) if r > 0))[:3]
+            confidence = float(min(0.4 + 0.08 * (z - MIN_Z) + change, 1.0))
+            severity = 4 if change >= .6 else 3 if change >= .3 else 2
+            found.append(DriftClassification(
+                pattern=pattern, confidence=round(confidence, 4), severity=Severity(severity),
+                signals_used=[s.id for s in recent[:20]],
+                nist_controls_at_risk=list(DRIFT_PATTERNS[pattern].nist_controls_at_risk),
+                temporal_weight=1.0,
+                reasoning=f"More than this team's own normal in {kind.replace('_', ' ')} records: " + "; ".join(reasons),
+                requires_human_review=confidence < 0.70,
+            ))
+        return sorted(found, key=lambda c: c.confidence, reverse=True)

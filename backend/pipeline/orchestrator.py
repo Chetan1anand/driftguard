@@ -23,6 +23,7 @@ from models import (
 )
 from pipeline.agents import AgentState, DriftPatternAgent, create_all_agents
 from pipeline.classifier import DriftClassifier
+from pipeline.own_normal import OwnNormal
 from pipeline.signal_ingestion import SignalIngestionEngine
 from pipeline.temporal_weighting import TemporalWeightingEngine
 
@@ -59,6 +60,9 @@ class DriftGuardPipeline:
         )
         self._temporal = TemporalWeightingEngine()
         self._agents = create_all_agents(self._classifier)
+
+        # Each team's own normal, once an owner has asked for it to be learned
+        self._normals: Dict[str, OwnNormal] = {}
 
         # Build the state graph
         self._graph = self._build_graph()
@@ -109,6 +113,16 @@ class DriftGuardPipeline:
 
         return graph.compile()
 
+    def learn_normal(self, signals: List[RawSignal], team_id: str) -> List[str]:
+        """Learn one team's normal from a period its owner chose.
+
+        Returns questions for the owner where that period already looks like
+        drift. The normal then stays fixed until the owner asks for a new one.
+        """
+        normal = OwnNormal.learn(SignalIngestionEngine(self._domain_config).ingest_batch(signals))
+        self._normals[team_id] = normal
+        return normal.questions
+
     async def process(
         self,
         signals: List[RawSignal],
@@ -138,6 +152,11 @@ class DriftGuardPipeline:
             final_state = await self._run_langgraph(state)
         else:
             final_state = self._run_builtin(state)
+
+        # Where this team's own normal is known, it replaces the fixed limits
+        normal = self._normals.get(team_id) if team_id else None
+        if normal is not None:
+            final_state = {**final_state, "classifications": normal.compare(processed)}
 
         # Step 4: Generate drift report
         return self._generate_report(final_state)
