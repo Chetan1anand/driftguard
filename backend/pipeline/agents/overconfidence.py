@@ -46,6 +46,8 @@ class OverconfidenceAgent(DriftPatternAgent):
             score += 0.15
             evidence.append(f"{len(informal)} informal pre-approvals detected (Slack/email before formal system)")
 
+        score, severity_val = self._add_rule_evidence(signals, score, evidence, severity_val)
+
         tw = state.get("temporal_weights", {}).get(DriftPatternType.OVERCONFIDENCE.value, 1.0)
         score = min(score * tw, 1.0)
 

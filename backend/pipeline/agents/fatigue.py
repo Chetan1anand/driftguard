@@ -59,15 +59,17 @@ class FatigueAgent(DriftPatternAgent):
             evidence.append(f"{len(batch_signals)} batch approval events (>5 items per batch)")
             severity_val = max(severity_val, 3)
 
+        score, severity_val = self._add_rule_evidence(signals, score, evidence, severity_val)
+
         # Indicator 4: Declining engagement over time (temporal)
         tw = state.get("temporal_weights", {}).get(DriftPatternType.FATIGUE.value, 1.0)
-        if tw > 1.2:
+        if score > 0 and tw > 1.2:
             score += 0.15
             evidence.append(f"Temporal weight {tw:.2f} — pattern accelerating")
             severity_val = max(severity_val, severity_val + 1)
 
         # Indicator 5: Volume overload
-        if len(signals) > 20:
+        if score > 0 and len(signals) > 20:
             score += 0.1
             evidence.append(f"High signal volume ({len(signals)} signals)")
 

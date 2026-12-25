@@ -64,10 +64,12 @@ class ComplianceTheaterAgent(DriftPatternAgent):
 
         # Indicator 6: Incident rate unchanged despite "improvements"
         incident_signals = [s for s in signals if s.signal_type.value == "incident_response"]
-        if incident_signals and audit_signals and len(incident_signals) > 3:
+        if score > 0 and incident_signals and audit_signals and len(incident_signals) > 3:
             score += 0.1
             evidence.append("Incident rate unchanged despite active compliance program")
             severity_val = max(severity_val, 3)
+
+        score, severity_val = self._add_rule_evidence(signals, score, evidence, severity_val)
 
         tw = state.get("temporal_weights", {}).get(DriftPatternType.COMPLIANCE_THEATER.value, 1.0)
         score = min(score * tw, 1.0)

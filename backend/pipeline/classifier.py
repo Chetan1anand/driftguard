@@ -264,17 +264,28 @@ class DriftClassifier:
     # ── Helpers ──────────────────────────────────────
 
     def _aggregate_features(self, signals: List[ProcessedSignal]) -> Dict:
-        """Merge features from multiple signals into a single feature dict."""
-        merged: Dict = {}
+        """Summarize many signals as what is typical for the team.
+
+        Numbers use the median and yes/no values the majority, so one odd
+        record neither raises an alert nor hides one.
+        """
+        values: Dict[str, List] = {}
         for signal in signals:
             for key, value in signal.features.items():
-                if key not in merged:
-                    merged[key] = value
-                elif isinstance(value, (int, float)):
-                    merged[key] = max(merged[key], value)
-                elif isinstance(value, bool):
-                    merged[key] = merged[key] or value
+                values.setdefault(key, []).append(value)
+        merged: Dict = {}
+        for key, vals in values.items():
+            if all(isinstance(v, bool) for v in vals):
+                merged[key] = sum(vals) * 2 > len(vals)
+            elif all(isinstance(v, (int, float)) for v in vals):
+                merged[key] = float(np.median(vals))
+            else:
+                merged[key] = vals[0]
         return merged
+
+    def score_rules(self, pattern_type: DriftPatternType, signals: List[ProcessedSignal]) -> Tuple[float, str]:
+        """Rule score for one pattern, for the detectors to use beside their own."""
+        return self._score_rule_based(self._aggregate_features(signals), pattern_type, signals)
 
     def _features_to_premise(self, features: Dict) -> str:
         """Convert feature dict to natural language premise for NLI."""

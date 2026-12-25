@@ -135,23 +135,23 @@ class TemporalWeightingEngine:
     # ── Internal methods ─────────────────────────────
 
     def _exponential_decay_weight(self, timestamps: List[datetime]) -> float:
-        """Compute exponential decay weight — recent signals dominate."""
-        if not timestamps:
-            return 0.0
+        """How recent the signals are, compared with an even spread.
 
+        1.0 is an even spread over the lookback period. The result stays
+        between 0.75 and 1.25 and does not grow with the number of signals:
+        a busy team is not a drifting team. No history gives 1.0 (neutral).
+        """
         now = datetime.utcnow()
         cutoff = now - timedelta(days=self._lookback_days)
-        # Normalize: strip tzinfo so naive/aware timestamps can be compared
-        recent = [t for t in timestamps if t.replace(tzinfo=None) >= cutoff]
-
+        recent = [t.replace(tzinfo=None) for t in timestamps if t.replace(tzinfo=None) >= cutoff]
         if not recent:
-            return 0.0
-
+            return 1.0
         decay_rate = np.log(2) / self._half_life_days
-        ages = np.array([(now - t.replace(tzinfo=None)).total_seconds() / 86400.0 for t in recent])
-        weights = np.exp(-decay_rate * ages)
-
-        return float(np.sum(weights))
+        ages = np.array([max((now - t).total_seconds(), 0.0) / 86400.0 for t in recent])
+        observed = float(np.mean(np.exp(-decay_rate * ages)))
+        span = decay_rate * self._lookback_days
+        even = float((1.0 - np.exp(-span)) / span)
+        return float(np.clip(observed / even, 0.75, 1.25))
 
     def _compute_acceleration(
         self, timestamps: List[datetime]
@@ -159,6 +159,7 @@ class TemporalWeightingEngine:
         """Compare recent window to prior window."""
         if len(timestamps) < 3:
             return False, 0.0
+        timestamps = [t.replace(tzinfo=None) for t in timestamps]
 
         now = datetime.utcnow()
         recent_cutoff = now - timedelta(days=self._acceleration_window_days)

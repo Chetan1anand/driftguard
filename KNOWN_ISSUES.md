@@ -2,6 +2,28 @@
 
 What we know is wrong, so that no one relies on it by mistake.
 
+## Alerts are not reliable yet
+
+Found on 25 December 2026 by our own test on invented data (Claude). An engineer's review is still needed.
+
+**Repaired**
+
+- **Only 2 of 29 facts reached the detectors.** Overconfidence, hurry, quiet fear and hoarding could not be detected from ordinary records.
+- **More records meant a higher score.** Busy healthy teams were marked Critical.
+- **Missing values were read as zero,** which looked like drift.
+- **A team with no incidents was read as hiding them.**
+
+**Still open** (version 0.2, each team compared with its own normal)
+
+- **Busy seasons look like fatigue** in about one healthy team in three.
+- **A large rise in records opened by someone with proper access is almost always missed.** This matters most for electronic record systems.
+- **Too few records:** it guesses instead of saying "not enough records".
+- **Drift already present when normal is learned** is raised with the owner less than half the time.
+- **Without a learned normal, fixed limits apply.** Busy record systems and help desks are then always flagged.
+- **A team's normal is kept in memory only** and cannot yet be set from the app.
+
+Full results: [validation/RESULTS.md](validation/RESULTS.md).
+
 ## Real SIEM connections are switched off
 
 Found on 24 December 2026 by a static review (ChatGPT). The first three were then reproduced for Splunk against a pretend server (Claude). An engineer's review is still needed.
