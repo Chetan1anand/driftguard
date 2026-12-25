@@ -2,6 +2,24 @@
 
 What we know is wrong, so that no one relies on it by mistake.
 
+## Alerts are not reliable yet
+
+Found on 25 December 2026 by our own test on invented data (Claude). An engineer's review is still needed.
+
+**Repaired**
+
+- **Only 2 of 29 facts reached the detectors.** Overconfidence, hurry, quiet fear and hoarding could not be detected from ordinary records.
+- **More records meant a higher score.** Busy healthy teams were marked Critical.
+- **Missing values were read as zero,** which looked like drift.
+- **A team with no incidents was read as hiding them.**
+
+**Still open**
+
+- **One set of limits for every business.** After the repair, about one healthy office team in five is still wrongly flagged. For busy record systems and 24-hour help desks it is every team.
+- **Partial drift is often missed.**
+
+Full results: [validation/RESULTS.md](validation/RESULTS.md).
+
 ## Real SIEM connections are switched off
 
 Found on 24 December 2026 by a static review (ChatGPT). The first three were then reproduced for Splunk against a pretend server (Claude). An engineer's review is still needed.

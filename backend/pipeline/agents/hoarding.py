@@ -56,6 +56,8 @@ class HoardingAgent(DriftPatternAgent):
             evidence.append(f"{len(cross_dept)} cross-department access events")
             severity_val = max(severity_val, 2)
 
+        score, severity_val = self._add_rule_evidence(signals, score, evidence, severity_val)
+
         tw = state.get("temporal_weights", {}).get(DriftPatternType.HOARDING.value, 1.0)
         score = min(score * tw, 1.0)
 

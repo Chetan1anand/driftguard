@@ -13,6 +13,40 @@ from core.ethical_guardrails import anonymize_signal
 from models import ProcessedSignal, RawSignal, SignalType
 
 
+# Fields the six detectors read directly. test_detection_repair.py checks that
+# every field a detector reads can reach it.
+DETECTOR_FIELDS = frozenset({
+    "anonymous",
+    "approval_window_minutes",
+    "approver_count",
+    "batch_size",
+    "bypass",
+    "changes_per_hour",
+    "completion_rate",
+    "cross_department",
+    "dismissed",
+    "escalation_skipped",
+    "exception",
+    "export_volume_mb",
+    "is_exception",
+    "minimum_effort",
+    "off_hours",
+    "outcome_changed",
+    "post_incident_silence_hours",
+    "post_test_score",
+    "precedes_approval",
+    "privilege_count",
+    "repeat_finding",
+    "retracted",
+    "review_cycle_days",
+    "risk_level",
+    "self_vs_external_gap",
+    "shared_credential",
+    "stale_access",
+    "validation_complete",
+})
+
+
 class SignalIngestionEngine:
     """Ingest, anonymize, and normalize organizational signals."""
 
@@ -73,66 +107,80 @@ class SignalIngestionEngine:
 
     # ── Feature extractors per signal type ───────────
 
+    @staticmethod
+    def _pick(data: Dict, names: Dict[str, str]) -> Dict:
+        """Keep only what was actually reported.
+
+        A missing value is left out. It is never filled in, because a made-up
+        zero (for example "0 seconds spent on review") reads as drift.
+        Fields the detectors read directly are passed through unchanged.
+        """
+        out = {feature: data[key] for feature, key in names.items() if data.get(key) is not None}
+        out.update({k: data[k] for k in DETECTOR_FIELDS if data.get(k) is not None})
+        return out
+
     def _features_access_log(self, data: Dict) -> Dict:
-        return {
-            "access_frequency": data.get("access_count", 0),
-            "unique_resources": data.get("unique_resources", 0),
-            "after_hours_access": data.get("after_hours", False),
-            "approval_chain_length": data.get("approval_chain_length", 1),
-            "access_type": data.get("access_type", "read"),
-            "role_match": data.get("role_match", True),
-            "time_since_last_review": data.get("days_since_review", 0),
-        }
+        return self._pick(data, {
+            "access_frequency": "access_count",
+            "unique_resources": "unique_resources",
+            "after_hours_access": "after_hours",
+            "approval_chain_length": "approval_chain_length",
+            "access_type": "access_type",
+            "role_match": "role_match",
+            "time_since_last_review": "days_since_review",
+        })
 
     def _features_audit_review(self, data: Dict) -> Dict:
-        return {
-            "review_duration_seconds": data.get("review_duration", 0),
-            "outcome_variance": data.get("outcome_variance", 0.0),
-            "rubber_stamp_score": data.get("rubber_stamp_score", 0.0),
-            "items_reviewed": data.get("items_reviewed", 0),
-            "findings_ratio": data.get("findings_ratio", 0.0),
-            "reviewer_count": data.get("reviewer_count", 1),
-        }
+        return self._pick(data, {
+            "review_duration_seconds": "review_duration",
+            "outcome_variance": "outcome_variance",
+            "rubber_stamp_score": "rubber_stamp_score",
+            "items_reviewed": "items_reviewed",
+            "findings_ratio": "findings_ratio",
+            "reviewer_count": "reviewer_count",
+        })
 
     def _features_incident_response(self, data: Dict) -> Dict:
-        return {
-            "detection_to_action_hours": data.get("detection_to_action_hours", 0),
-            "escalation_count": data.get("escalation_count", 0),
-            "silence_duration_hours": data.get("silence_hours", 0),
-            "severity_reported": data.get("severity", 0),
-            "narrative_depth": data.get("narrative_word_count", 0),
-            "follow_up_count": data.get("follow_up_count", 0),
-        }
+        return self._pick(data, {
+            "detection_to_action_hours": "detection_to_action_hours",
+            "escalation_count": "escalation_count",
+            "silence_duration_hours": "silence_hours",
+            "severity_reported": "severity",
+            "narrative_depth": "narrative_word_count",
+            "follow_up_count": "follow_up_count",
+        })
 
     def _features_communication(self, data: Dict) -> Dict:
-        return {
-            "escalation_chain_used": data.get("escalation_used", False),
-            "reporting_frequency": data.get("report_count", 0),
-            "informal_mentions": data.get("informal_mentions", 0),
-            "formal_log_count": data.get("formal_logs", 0),
-            "silence_periods_count": data.get("silence_periods", 0),
-            "avg_response_time_hours": data.get("avg_response_hours", 0),
-        }
+        return self._pick(data, {
+            "escalation_chain_used": "escalation_used",
+            "reporting_frequency": "report_count",
+            "informal_mentions": "informal_mentions",
+            "formal_log_count": "formal_logs",
+            "silence_periods_count": "silence_periods",
+            "avg_response_time_hours": "avg_response_hours",
+        })
 
     def _features_approval_workflow(self, data: Dict) -> Dict:
-        return {
-            "exception_requests": data.get("exception_count", 0),
-            "bypass_events": data.get("bypass_count", 0),
-            "single_approver": data.get("single_approver", False),
-            "approval_window_hours": data.get("approval_window_hours", 24),
-            "high_risk_action": data.get("high_risk", False),
-            "compressed_window": data.get("approval_window_hours", 24) < 4,
-        }
+        out = self._pick(data, {
+            "exception_requests": "exception_count",
+            "bypass_events": "bypass_count",
+            "single_approver": "single_approver",
+            "approval_window_hours": "approval_window_hours",
+            "high_risk_action": "high_risk",
+        })
+        if "approval_window_hours" in out:
+            out["compressed_window"] = out["approval_window_hours"] < 4
+        return out
 
     def _features_training(self, data: Dict) -> Dict:
-        return {
-            "completion_rate": data.get("completion_rate", 0.0),
-            "repeat_failures": data.get("repeat_failures", 0),
-            "time_to_complete_hours": data.get("time_to_complete", 0),
-            "behavioral_change_score": data.get("behavioral_change", 0.0),
-            "days_overdue": data.get("days_overdue", 0),
-            "avoidance_signals": data.get("avoidance_count", 0),
-        }
+        return self._pick(data, {
+            "completion_rate": "completion_rate",
+            "repeat_failures": "repeat_failures",
+            "time_to_complete_hours": "time_to_complete",
+            "behavioral_change_score": "behavioral_change",
+            "days_overdue": "days_overdue",
+            "avoidance_signals": "avoidance_count",
+        })
 
     def _features_custom(self, data: Dict) -> Dict:
         # Pass through custom domain signal features

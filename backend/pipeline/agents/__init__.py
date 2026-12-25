@@ -98,6 +98,14 @@ class DriftPatternAgent:
 
         return {"classifications": classifications_out} if classifications_out else {}
 
+    def _add_rule_evidence(self, signals, score: float, evidence: List[str], severity: int):
+        """Use the shared rules beside this detector's own indicators; the stronger reading counts."""
+        rule_score, reason = self._classifier.score_rules(self.pattern_type, signals)
+        if rule_score > 0:
+            evidence.append(reason)
+            severity = max(severity, 4 if rule_score >= 0.8 else 3 if rule_score >= 0.5 else 2)
+        return max(score, rule_score), severity
+
     def _filter_relevant_signals(
         self, signals: List[ProcessedSignal]
     ) -> List[ProcessedSignal]:

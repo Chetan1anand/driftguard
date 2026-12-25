@@ -19,13 +19,8 @@ class QuietFearAgent(DriftPatternAgent):
         evidence: list[str] = []
         severity_val = 1
 
-        # Indicator 1: Incident reports declining despite stable/growing activity
         incident_signals = [s for s in signals if s.signal_type.value == "incident_response"]
         comm_signals = [s for s in signals if s.signal_type.value == "communication"]
-        if len(signals) > 5 and len(incident_signals) == 0:
-            score += 0.25
-            evidence.append("Zero incident reports despite active signal stream — possible suppression")
-            severity_val = max(severity_val, 3)
 
         # Indicator 2: Report-then-retract pattern
         retracted = [s for s in signals if s.features.get("retracted", False)]
@@ -55,6 +50,14 @@ class QuietFearAgent(DriftPatternAgent):
             score += 0.15
             evidence.append(f"{len(avoided)} escalations explicitly skipped")
             severity_val = max(severity_val, 2)
+
+        score, severity_val = self._add_rule_evidence(signals, score, evidence, severity_val)
+
+        # No incident reports supports other evidence; alone, it may only mean a quiet, healthy team
+        if score > 0 and len(signals) > 5 and len(incident_signals) == 0:
+            score += 0.25
+            evidence.append("Zero incident reports despite active signal stream — possible suppression")
+            severity_val = max(severity_val, 3)
 
         tw = state.get("temporal_weights", {}).get(DriftPatternType.QUIET_FEAR.value, 1.0)
         score = min(score * tw, 1.0)
