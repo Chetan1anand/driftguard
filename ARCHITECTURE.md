@@ -2,9 +2,9 @@
 
 ## Overview
 
-DriftGuard is a cybersecurity breach-prevention platform that detects **organizational drift patterns** (fatigue, overconfidence, hurry, quiet-fear, hoarding, compliance theater) before they become breaches, then calibrates teams with NI (Nature's Intelligence) guidance.
+DriftGuard is an open-source research prototype designed to notice six **organizational drift patterns** (fatigue, overconfidence, hurry, quiet fear, hoarding, compliance theater) that can lead to security mistakes, and to offer teams NI (Nature's Intelligence) guidance. It has not yet been shown to reduce breaches. The guidance text is still placeholder. See [README.md](README.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
-v2.0 adds a **Predictive Breach Probability Engine** that transforms DriftGuard from a detection system into a forecasting system.
+v2.0 adds an experimental **Predictive Breach Probability Engine**. Its forecasts have not been tested against real outcomes.
 
 ---
 
@@ -123,7 +123,7 @@ All require JWT auth.
 
 ## Deployment Topology
 
-- **Production API**: Render (https://driftguard-api-mbdj.onrender.com)
+- **Hosted API**: Render (https://driftguard-api-mbdj.onrender.com). This is the original project's deployment, not one run from this repository.
 - **Build**: Docker (Dockerfile.backend) · requirements-deploy.txt
 - **Database**: SQLite (aiosqlite) — PostgreSQL-ready via SQLAlchemy
 - **Lifespan**: auto-seeds 5 demo accounts on startup for consistent E2E access
