@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+from math import comb
 from typing import Callable, Dict, List, Tuple
 
 import numpy as np
@@ -29,6 +30,7 @@ FAR_ABOVE = 1.5     # this many times above the team's own high end: ask the own
 # records says more than reopening the same ones, so the second mark is higher.
 EXTREME = {"unique_resources": 4.0, "access_frequency": 10.0}
 MIN_FAR_DAYS = 2    # moderate rises on fewer days than this are left alone
+SELDOM = 0.10       # and so are rises this team's own past would explain more often than this
 FEW_NORMAL, FEW_RECENT = 20, 6  # with fewer access records than this, ask the owner
 TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole team has moved
 REACH = {"unique_resources": "different records", "access_frequency": "records"}
@@ -118,6 +120,7 @@ class OwnNormal:
     reach: Dict[str, Tuple[float, float]] = field(default_factory=dict)  # quiet end, high end
     middle: Dict[str, float] = field(default_factory=dict)
     reach_known: int = 0  # access records the normal was learned from
+    far_share: float = 0.0  # how often this team already had a much busier day, never taken as zero
 
     @classmethod
     def learn(cls, signals: List[ProcessedSignal]) -> "OwnNormal":
@@ -136,7 +139,21 @@ class OwnNormal:
             if len(vals) >= MIN_NORMAL:
                 me.middle[key] = float(np.median(vals))
                 me.reach[key] = (float(np.percentile(vals, 10)), float(np.percentile(vals, 90)))
+        far, seen = me._far_days(signals)
+        me.far_share = (far + 1) / (seen + 2)
         return me
+
+    def _far_days(self, signals: List[ProcessedSignal]) -> Tuple[int, int]:
+        """Days far above this team's usual, and days looked at."""
+        days = [self._times_above(s) for s in signals if s.signal_type.value == "access_log"]
+        return sum(t >= FAR_ABOVE for t in days), len(days)
+
+    def _more_far_days(self, signals: List[ProcessedSignal]) -> int:
+        """The number of far days, if this team's own past would seldom give so many; otherwise 0."""
+        far, n = self._far_days(signals)
+        p = self.far_share
+        chance = 1 - sum(comb(n, k) * p**k * (1 - p) ** (n - k) for k in range(far))
+        return far if far >= MIN_FAR_DAYS and chance <= SELDOM else 0
 
     def _team_wide(self, signals: List[ProcessedSignal]) -> List[str]:
         """Measures where the whole team rose together, not only some records."""
@@ -152,14 +169,16 @@ class OwnNormal:
         """What the records alone cannot settle, so the owner is asked."""
         if FAR_ABOVE == float("inf"):
             return []
+        days = self._more_far_days(signals)
         if self._too_few(signals):
-            risen = any(max(_reach(signals, k), default=0) > FAR_ABOVE * max(high, 1) for k, (_, high) in self.reach.items())
-            return ["More records were opened than usual, but there are too few days to judge. Is there a work reason for it?"] if risen else []
+            # One busier day is ordinary; one extreme day, or several busier ones, is worth a question
+            if days or self._beyond(signals):
+                return ["More records were opened than usual, but there are too few days to judge. Is there a work reason for it?"]
+            return []
         moved = self._team_wide(signals)
         if moved:
             return [f"The whole team is opening far more {REACH[moved[0]]} than usual. Is this a busy period, or is there no work reason for it?"]
-        days = sum(self._times_above(s) >= FAR_ABOVE for s in signals if s.signal_type.value == "access_log")
-        if days >= MIN_FAR_DAYS and not self._extreme(signals):
+        if days and not self._extreme(signals):
             return [f"On {days} days, more records than usual were opened. Is there a work reason for it?"]
         return []
 
@@ -170,7 +189,9 @@ class OwnNormal:
         """Days so far beyond this team's usual that a person should look, even at one."""
         if FAR_ABOVE == float("inf") or self._too_few(signals):
             return []
-        moved = self._team_wide(signals)
+        return self._beyond(signals, self._team_wide(signals))
+
+    def _beyond(self, signals: List[ProcessedSignal], moved: Tuple[str, ...] = ()) -> List[ProcessedSignal]:
         return [s for s in signals if s.signal_type.value == "access_log" and any(
             (s.features.get(k) or 0) > EXTREME[k] * max(high, 1) for k, (_, high) in self.reach.items() if k not in moved)]
 

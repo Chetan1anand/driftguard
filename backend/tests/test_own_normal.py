@@ -80,3 +80,29 @@ def test_too_few_records_asks_instead_of_alerting():
     rep = asyncio.run(pipe.process(_access(180, n=4), team_id="t"))
     assert "too few days" in rep.metadata["questions"][0]
     assert "Hoarding" not in [c.pattern.value for c in rep.active_patterns]
+
+
+def _days(counts):
+    from pipeline.signal_ingestion import SignalIngestionEngine
+    from datetime import datetime
+    from models import RawSignal, SignalType
+    return SignalIngestionEngine().ingest_batch([
+        RawSignal(signal_type=SignalType.ACCESS_LOG, source="invented", timestamp=datetime(2026, 12, 1), data={"unique_resources": c, "access_count": c, "role_match": True, "team_id": "t"})
+        for c in counts])
+
+
+def test_few_records_one_busier_day_is_left_alone_but_an_extreme_one_is_asked():
+    from pipeline.own_normal import OwnNormal
+    own = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30] * 2))
+    assert own.ask_owner(_days([22, 25, 50, 27])) == []
+    assert own.ask_owner(_days([22, 25, 300, 27]))
+    assert own.ask_owner(_days([55, 25, 50, 60]))
+
+
+def test_busy_days_are_counted_against_the_teams_own_past():
+    from pipeline.own_normal import OwnNormal
+    steady = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30] * 5))
+    uneven = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30, 25, 27, 23, 60, 21, 29] * 3))
+    recent = _days([22, 25, 27, 60, 24, 60, 26, 28, 60, 21, 23, 25])
+    assert steady.ask_owner(recent)
+    assert uneven.ask_owner(recent) == []
