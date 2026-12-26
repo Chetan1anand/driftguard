@@ -17,6 +17,16 @@
 
 ---
 
+## The Idea: Learned from Living Systems
+
+Nature protects life by knowing its own normal, sensing change early and correcting itself. In the 1990s, computer scientists brought that pattern to machines, giving programs [a "sense of self"](https://people.scs.carleton.ca/~soma/pubs/forrest-ieeesp96.pdf). DriftGuard asks whether it can also help the people who work with them.
+
+So each team is compared only with its own normal, and people decide what a signal means. This is a design learned from Nature. It is not proof that Nature is in the algorithm, and like the immune system it is not perfect.
+
+**In simulation:** one fixed rule for everyone wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. Busy seasons, early drift and messy data are still weak. [Read the study](validation/studies/S-001/REPORT.md).
+
+---
+
 ## Where It Stands
 
 DriftGuard is an open-source research prototype. It has not yet been shown to reduce breaches in a real organization.
@@ -28,6 +38,8 @@ DriftGuard is an open-source research prototype. It has not yet been shown to re
 **What we do not claim:** that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
 
 ### Would You Help Us Find Out?
+
+**Read our [one-page invitation](INVITATION.md).**
 
 We invite researchers in security and human behavior to run one small, independent test on synthetic data, with success and failure both defined before it begins. How the test is run is the researcher's call. Contact: doctorchetan1@gmail.com
 
