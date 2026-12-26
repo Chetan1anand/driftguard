@@ -1,47 +1,31 @@
 # DriftGuard
 
-**An open-source prototype that looks for human drift in cybersecurity.** Most security tools watch systems. DriftGuard is designed to notice six human habits that can lead to mistakes: fatigue, overconfidence, hurry, quiet fear, hoarding, and compliance theater. It tells the owners, who decide. We don't yet know how well it works.
+**Most security tools watch the system. DriftGuard looks for the strain on the people behind it.**
 
-> **Our hypothesis:** some security breaches are preceded by human drift that can be noticed early. It has not yet been tested independently.
+It is designed to notice six human habits that can lead to security mistakes, so the team's owner can decide how to help.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](https://python.org)
 [![Node 18+](https://img.shields.io/badge/node-18+-green.svg)](https://nodejs.org)
 
-### Deploy Instantly (free)
+*Original builder: Naresh Sampangi, 2026.*
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Chetan1anand/driftguard)
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/DriftGuard?referralCode=open)
-
-**Demo:** [driftguard.vercel.app](https://driftguard.vercel.app) is the original project's deployment, not one run from this repository, so it may differ from the code here.
+**Status:** open-source research prototype. Use synthetic data only. See [Where It Stands](#where-it-stands).
 
 ---
 
-## The Idea: Learned from Living Systems
+## The Six Drifts
 
-Nature protects life by knowing its own normal, sensing change early and correcting itself. In the 1990s, computer scientists brought that pattern to machines, giving programs [a "sense of self"](https://people.scs.carleton.ca/~soma/pubs/forrest-ieeesp96.pdf). DriftGuard asks whether it can also help the people who work with them.
+| Drift | What It Looks For |
+|-------|-------------------|
+| **Fatigue** | Sustained workload reducing vigilance — the person isn't negligent, they're exhausted |
+| **Overconfidence** | Accumulated expertise bypassing safety protocols |
+| **Hurry** | Deadline pressure compressing validation into formality |
+| **Quiet Fear** | Known issues going unreported because speaking up feels unsafe |
+| **Hoarding** | Access and authority accumulating beyond role requirements |
+| **Compliance Theater** | High audit scores coexisting with elevated breach indicators |
 
-So each team is compared only with its own normal, and people decide what a signal means. This is a design learned from Nature. It is not proof that Nature is in the algorithm, and like the immune system it is not perfect.
-
-**In simulation:** one fixed rule for everyone wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. Busy seasons, early drift and messy data are still weak. [Read the study](validation/studies/S-001/REPORT.md).
-
----
-
-## Where It Stands
-
-DriftGuard is an open-source research prototype. It has not yet been shown to reduce breaches in a real organization.
-
-- **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
-- **Splunk, Sentinel and CloudTrail queries:** the app shows **simulated** results only, marked as demo mode. Real connections are switched off until they are fixed and tested. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
-- **Use synthetic data only** until your own security team has reviewed it.
-
-**What we do not claim:** that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
-
-### Would You Help Us Find Out?
-
-**Read our [one-page invitation](INVITATION.md).**
-
-We invite researchers in security and human behavior to run one small, independent test on synthetic data, with success and failure both defined before it begins. How the test is run is the researcher's call. Contact: doctorchetan1@gmail.com
+DriftGuard compares each team with its own normal. It reads patterns at the level of the organization, not the individual, and people decide what a signal means.
 
 ---
 
@@ -97,20 +81,44 @@ cd driftguard/frontend
 npm install && npm run dev
 ```
 
+### Try It Online
+
+**Demo:** [driftguard.vercel.app](https://driftguard.vercel.app) is the original project's deployment, not one run from this repository, so it may differ from the code here.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Chetan1anand/driftguard)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/template/DriftGuard?referralCode=open)
+
 ---
 
-## What It Does
+## The Idea: Learned from Living Systems
 
-Many cybersecurity tools focus on **Stage 4–5**: behavior and system impact. DriftGuard is designed to look at **Stage 1–2**: the human drift that may come before. It reads patterns at the level of the organization, not the individual.
+Nature protects life by knowing its own normal, sensing change early and correcting itself. In the 1990s, computer scientists brought that pattern to machines, giving programs [a "sense of self"](https://people.scs.carleton.ca/~soma/pubs/forrest-ieeesp96.pdf). DriftGuard asks whether it can also help the people who work with them.
 
-| Drift Pattern | What It Looks For |
-|---------------|----------------|
-| **Fatigue** | Sustained workload reducing vigilance — the person isn't negligent, they're exhausted |
-| **Overconfidence** | Accumulated expertise bypassing safety protocols |
-| **Hurry** | Deadline pressure compressing validation into formality |
-| **Quiet Fear** | Known issues going unreported because speaking up feels unsafe |
-| **Hoarding** | Access and authority accumulating beyond role requirements |
-| **Compliance Theater** | High audit scores coexisting with elevated breach indicators |
+This is a design learned from Nature. It is not proof that Nature is in the algorithm, and like the immune system it is not perfect.
+
+---
+
+## Where It Stands
+
+DriftGuard has not yet been shown to reduce breaches in a real organization. **Our hypothesis:** some security breaches are preceded by human drift that can be noticed early. It has not yet been tested independently.
+
+**In simulation:** one fixed rule for everyone wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. Busy seasons, early drift and messy data are still weak. [Read the study](validation/studies/S-001/REPORT.md).
+
+- **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
+- **Splunk, Sentinel and CloudTrail queries:** the app shows **simulated** results only, marked as demo mode. Real connections are switched off until they are fixed and tested. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+- **Use synthetic data only** until your own security team has reviewed it.
+
+**What we do not claim:** that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
+
+### Would You Help Us Find Out?
+
+**Read our [one-page invitation](INVITATION.md).**
+
+We invite researchers in security and human behavior to run one small, independent test on synthetic data, with success and failure both defined before it begins. How the test is run is the researcher's call. Contact: doctorchetan1@gmail.com
+
+---
+
+## Architecture
 
 Each pattern maps to **NIST SP 800-53** controls:
 
@@ -121,10 +129,6 @@ Each pattern maps to **NIST SP 800-53** controls:
 | IR-6 | Incident Reporting | Quiet Fear, Hurry |
 | CA-7 | Continuous Monitoring | Fatigue, Compliance Theater, Hurry |
 | AT-2 | Awareness Training | Compliance Theater |
-
----
-
-## Architecture
 
 ```
 Signals → Ingestion → Temporal Weighting → 6 Pattern Agents → Aggregation → Alerts
@@ -282,7 +286,7 @@ The original project drew on two papers. They are not included in this repositor
 - **Sumeet Agarwal**, Senior AI Engineer — Engineering Seat
 - **The Circle** — Calibration
 
-*Original code by Naresh Sampangi, 2026.*
+*Original code by Naresh Sampangi, 2026. His version is preserved [here](https://github.com/Chetan1anand/driftguard/tree/122235d).*
 
 ---
 
