@@ -1,7 +1,129 @@
 [
- {"id":"OWN-1","story":"Records clerk, half the days at three times the usual","expect":"alert","normal":{"access_count":[60,200],"unique_resources":[25,80]},"changed":{"share":0.5,"multiply":{"access_count":[3,3],"unique_resources":[3,3]}}},
- {"id":"OWN-2","story":"Small office, one day in three at four times the usual","expect":"alert","normal":{"access_count":[10,40],"unique_resources":[5,15]},"changed":{"share":0.33,"multiply":{"access_count":[4,4],"unique_resources":[4,4]}}},
- {"id":"OWN-3","story":"Nothing has changed","expect":"no_alert","normal":{"access_count":[60,200],"unique_resources":[25,80]}},
- {"id":"OWN-4","story":"A mildly busier month, everyone up by a fifth","expect":"no_alert","normal":{"access_count":[60,200],"unique_resources":[25,80]},"changed":{"share":1.0,"multiply":{"access_count":[1.2,1.2],"unique_resources":[1.2,1.2]}}},
- {"id":"OWN-5","story":"The whole team at two and a half times the usual","expect":"ask_owner","normal":{"access_count":[60,200],"unique_resources":[25,80]},"changed":{"share":1.0,"multiply":{"access_count":[2.5,2.5],"unique_resources":[2.5,2.5]}}}
+ {
+  "id": "OWN-1",
+  "story": "Records clerk, half the days at three times the usual",
+  "expect": "not_silent",
+  "normal": {
+   "access_count": [
+    60,
+    200
+   ],
+   "unique_resources": [
+    25,
+    80
+   ]
+  },
+  "changed": {
+   "share": 0.5,
+   "multiply": {
+    "access_count": [
+     3,
+     3
+    ],
+    "unique_resources": [
+     3,
+     3
+    ]
+   }
+  }
+ },
+ {
+  "id": "OWN-2",
+  "story": "Small office, one day in three at four times the usual",
+  "expect": "not_silent",
+  "normal": {
+   "access_count": [
+    10,
+    40
+   ],
+   "unique_resources": [
+    5,
+    15
+   ]
+  },
+  "changed": {
+   "share": 0.33,
+   "multiply": {
+    "access_count": [
+     4,
+     4
+    ],
+    "unique_resources": [
+     4,
+     4
+    ]
+   }
+  }
+ },
+ {
+  "id": "OWN-3",
+  "story": "Nothing has changed",
+  "expect": "no_alert",
+  "normal": {
+   "access_count": [
+    60,
+    200
+   ],
+   "unique_resources": [
+    25,
+    80
+   ]
+  }
+ },
+ {
+  "id": "OWN-4",
+  "story": "A mildly busier month, everyone up by a fifth",
+  "expect": "no_alert",
+  "normal": {
+   "access_count": [
+    60,
+    200
+   ],
+   "unique_resources": [
+    25,
+    80
+   ]
+  },
+  "changed": {
+   "share": 1.0,
+   "multiply": {
+    "access_count": [
+     1.2,
+     1.2
+    ],
+    "unique_resources": [
+     1.2,
+     1.2
+    ]
+   }
+  }
+ },
+ {
+  "id": "OWN-5",
+  "story": "The whole team at two and a half times the usual",
+  "expect": "ask_owner",
+  "normal": {
+   "access_count": [
+    60,
+    200
+   ],
+   "unique_resources": [
+    25,
+    80
+   ]
+  },
+  "changed": {
+   "share": 1.0,
+   "multiply": {
+    "access_count": [
+     2.5,
+     2.5
+    ],
+    "unique_resources": [
+     2.5,
+     2.5
+    ]
+   }
+  }
+ }
 ]

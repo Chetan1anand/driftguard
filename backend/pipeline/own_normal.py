@@ -24,9 +24,11 @@ MIN_RECENT = 4      # records of one kind needed to compare
 MIN_CHANGE = 0.12   # smallest rise in evidence worth telling an owner about
 MIN_Z = 2.5         # rise must also be larger than ordinary ups and downs
 ALREADY_HIGH = 0.35 # normal that already looks like drift: ask the owner
-FAR_ABOVE = 1.5     # a record this many times above the team's own high end is far too many
-REACH_WEIGHT = 0.9  # nearly enough by itself: two such records in ten are reported, one is not
-EXTREME = 3.0       # this many times above the high end is worth telling even once
+FAR_ABOVE = 1.5     # this many times above the team's own high end: ask the owner
+# Extreme openings are told as an alert, even one day. Opening many *different*
+# records says more than reopening the same ones, so the second mark is higher.
+EXTREME = {"unique_resources": 4.0, "access_frequency": 10.0}
+MIN_FAR_DAYS = 2    # moderate rises on fewer days than this are left alone
 FEW_NORMAL, FEW_RECENT = 20, 6  # with fewer access records than this, ask the owner
 TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole team has moved
 REACH = {"unique_resources": "different records", "access_frequency": "records"}
@@ -37,13 +39,13 @@ def _under(k, n): return lambda f: f.get(k) is not None and f[k] < n
 def _yes(k): return lambda f: f.get(k) is True
 def _no(k): return lambda f: f.get(k) is False
 
-# (weight, what the owner reads, test)
+# (weight, what the owner reads, test). How many records were opened is not here:
+# a fixed limit does not fit every team, so it is read against the team's own usual below.
 INDICATORS: Dict[P, List[Tuple[float, str, Callable[[F], bool]]]] = {
     P.FATIGUE: [
         (.30, "reviews look rubber-stamped", _over("rubber_stamp_score", .5)),
         (.25, "review outcomes hardly vary", _under("outcome_variance", .1)),
         (.25, "very short reviews", _under("review_duration_seconds", 30)),
-        (.20, "very high number of records opened", _over("access_frequency", 50)),
         (.30, "alerts dismissed", _yes("dismissed")),
         (.20, "large batch approvals", _over("batch_size", 5)),
     ],
@@ -76,10 +78,9 @@ INDICATORS: Dict[P, List[Tuple[float, str, Callable[[F], bool]]]] = {
         (.15, "escalation skipped", _yes("escalation_skipped")),
     ],
     P.HOARDING: [
-        (.35, "access beyond the role", _no("role_match")),
+        (.50, "access beyond the role", _no("role_match")),
         (.25, "access not reviewed in 90 days", _over("time_since_last_review", 90)),
         (.20, "slow answers to access questions", _over("avg_response_time_hours", 72)),
-        (.20, "unusually many resources opened", _over("unique_resources", 20)),
         (.30, "too many privileges held", _over("privilege_count", 5)),
         (.25, "old access never removed", _yes("stale_access")),
         (.20, "shared logins", _yes("shared_credential")),
@@ -98,13 +99,10 @@ INDICATORS: Dict[P, List[Tuple[float, str, Callable[[F], bool]]]] = {
 }
 
 
-def _strengths(signals: List[ProcessedSignal], pattern: P, far=lambda s: False) -> Dict[str, List[float]]:
+def _strengths(signals: List[ProcessedSignal], pattern: P) -> Dict[str, List[float]]:
     out: Dict[str, List[float]] = defaultdict(list)
     for s in signals:
-        total = sum(w for w, _, test in INDICATORS[pattern] if test(s.features))
-        if pattern is P.HOARDING and far(s):
-            total += REACH_WEIGHT
-        out[s.signal_type.value].append(min(total, 1.0))
+        out[s.signal_type.value].append(min(sum(w for w, _, test in INDICATORS[pattern] if test(s.features)), 1.0))
     return out
 
 
@@ -118,6 +116,7 @@ class OwnNormal:
     by_pattern: Dict[P, Dict[str, Tuple[float, float, int]]] = field(default_factory=dict)
     questions: List[str] = field(default_factory=list)
     reach: Dict[str, Tuple[float, float]] = field(default_factory=dict)  # quiet end, high end
+    middle: Dict[str, float] = field(default_factory=dict)
     reach_known: int = 0  # access records the normal was learned from
 
     @classmethod
@@ -135,6 +134,7 @@ class OwnNormal:
             vals = _reach(signals, key)
             me.reach_known = max(me.reach_known, len(vals))
             if len(vals) >= MIN_NORMAL:
+                me.middle[key] = float(np.median(vals))
                 me.reach[key] = (float(np.percentile(vals, 10)), float(np.percentile(vals, 90)))
         return me
 
@@ -143,7 +143,8 @@ class OwnNormal:
         out = []
         for key, (quiet, _) in self.reach.items():
             vals = _reach(signals, key)
-            if len(vals) >= MIN_RECENT and np.percentile(vals, 10) > TEAM_WIDE * max(quiet, 1):
+            if len(vals) >= MIN_RECENT and np.percentile(vals, 10) > TEAM_WIDE * max(quiet, 1) \
+                    and np.median(vals) > TEAM_WIDE * max(self.middle[key], 1):
                 out.append(key)
         return out
 
@@ -154,25 +155,35 @@ class OwnNormal:
         if self._too_few(signals):
             risen = any(max(_reach(signals, k), default=0) > FAR_ABOVE * max(high, 1) for k, (_, high) in self.reach.items())
             return ["More records were opened than usual, but there are too few days to judge. Is there a work reason for it?"] if risen else []
-        return [f"The whole team is opening far more {REACH[k]} than usual. Is this a busy period, or is there no work reason for it?"
-                for k in self._team_wide(signals)[:1]]
+        moved = self._team_wide(signals)
+        if moved:
+            return [f"The whole team is opening far more {REACH[moved[0]]} than usual. Is this a busy period, or is there no work reason for it?"]
+        days = sum(self._times_above(s) >= FAR_ABOVE for s in signals if s.signal_type.value == "access_log")
+        if days >= MIN_FAR_DAYS and not self._extreme(signals):
+            return [f"On {days} days, more records than usual were opened. Is there a work reason for it?"]
+        return []
+
+    def _times_above(self, s: ProcessedSignal) -> float:
+        return max([(s.features.get(k) or 0) / max(high, 1) for k, (_, high) in self.reach.items()], default=0)
+
+    def _extreme(self, signals: List[ProcessedSignal]) -> List[ProcessedSignal]:
+        """Days so far beyond this team's usual that a person should look, even at one."""
+        if FAR_ABOVE == float("inf") or self._too_few(signals):
+            return []
+        moved = self._team_wide(signals)
+        return [s for s in signals if s.signal_type.value == "access_log" and any(
+            (s.features.get(k) or 0) > EXTREME[k] * max(high, 1) for k, (_, high) in self.reach.items() if k not in moved)]
 
     def _too_few(self, signals: List[ProcessedSignal]) -> bool:
         return self.reach_known < FEW_NORMAL or max((len(_reach(signals, k)) for k in REACH), default=0) < FEW_RECENT
 
     def compare(self, signals: List[ProcessedSignal]) -> List[DriftClassification]:
         found = []
-        moved = self._team_wide(signals)
-        ends = {} if self._too_few(signals) else {k: max(high, 1) for k, (_, high) in self.reach.items() if k not in moved}
-
-        def far(s: ProcessedSignal, times: float = None) -> bool:
-            return any((s.features.get(k) or 0) > (times or FAR_ABOVE) * high for k, high in ends.items())
-
-        extreme = sum(far(s, EXTREME) for s in signals if s.signal_type.value == "access_log") if FAR_ABOVE != float("inf") else 0
+        extreme = self._extreme(signals)
 
         for pattern in P:
             best = None
-            for kind, vals in _strengths(signals, pattern, far).items():
+            for kind, vals in _strengths(signals, pattern).items():
                 known = self.by_pattern[pattern].get(kind)
                 if known is None or len(vals) < MIN_RECENT:
                     continue
@@ -183,13 +194,13 @@ class OwnNormal:
                 if change >= MIN_CHANGE and z >= MIN_Z and (best is None or z > best[0]):
                     best = (z, change, kind)
             if best is None and pattern is P.HOARDING and extreme:
-                # One person on one day disappears in a team's average, so it is told by itself
+                # One day disappears in a team's average, so it is told by itself
                 found.append(DriftClassification(
                     pattern=pattern, confidence=0.5, severity=Severity(3),
-                    signals_used=[s.id for s in signals if far(s, EXTREME)][:20],
+                    signals_used=[s.id for s in extreme[:20]],
                     nist_controls_at_risk=list(DRIFT_PATTERNS[pattern].nist_controls_at_risk),
                     temporal_weight=1.0,
-                    reasoning=f"{extreme} access record(s) more than {EXTREME:.0f} times this team's usual high end. The rest look ordinary.",
+                    reasoning=f"{len(extreme)} day(s) with records opened far beyond this team's usual. A person should look before anything is concluded.",
                     requires_human_review=True,
                 ))
             if best is None:
@@ -197,8 +208,6 @@ class OwnNormal:
             z, change, kind = best
             recent = [s for s in signals if s.signal_type.value == kind]
             rates = [(sum(test(s.features) for s in recent) / len(recent), text) for _, text, test in INDICATORS[pattern]]
-            if pattern is P.HOARDING and any(far(s) for s in recent):
-                rates.append((1.0, f"{sum(far(s) for s in recent)} of {len(recent)} show far more records opened than this team's usual"))
             reasons = list(dict.fromkeys(t for r, t in sorted(rates, key=lambda x: -x[0]) if r > 0))[:3]
             confidence = float(min(0.4 + 0.08 * (z - MIN_Z) + change, 1.0))
             severity = 4 if change >= .6 else 3 if change >= .3 else 2

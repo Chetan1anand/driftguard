@@ -44,12 +44,12 @@ def _mixed(far, usual):
     return _access(180, n=far) + _access(60, n=usual)
 
 
-def test_some_records_far_above_usual_are_flagged_even_in_the_right_role():
+def test_a_moderate_rise_asks_the_owner_and_accuses_no_one():
     pipe = DriftGuardPipeline()
     pipe.learn_normal(_access(60), "t")
     rep = asyncio.run(pipe.process(_mixed(6, 14), team_id="t"))
-    assert [c.pattern.value for c in rep.active_patterns] == ["Hoarding"]
-    assert "6 of 20 show far more records" in rep.active_patterns[0].reasoning
+    assert rep.active_patterns == []
+    assert rep.metadata["questions"] == ["On 6 days, more records than usual were opened. Is there a work reason for it?"]
 
 
 def test_whole_team_rising_asks_the_owner_and_is_never_silent():

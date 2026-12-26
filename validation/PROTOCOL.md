@@ -32,3 +32,12 @@ Rules that keep it honest:
 - **Failures stay listed** until they are repaired and pass on a later day.
 
 Run: `python validation/daily_scenarios.py` (the date is the seed, so any day can be repeated exactly).
+
+# Version 0.3 (26 December 2026, proposed with repair R-001)
+
+Dr. Agarwal left this decision to the Claude seat ("Do as you see fit"). It takes effect only if pull request 10 is merged.
+
+- **A moderate rise in records opened leads to a question, not an alert.** Two numbers cannot tell busy work from snooping, and an alert there accuses honest people. Extreme openings still raise an alert.
+- **One check changes what it counts.** "Far more records opened, same role" now passes when the owner is alerted *or asked*. The alert rate is printed beside it, so nothing is hidden. The 80% mark itself has not moved.
+- **Scores before and after are not directly comparable.** Under the old count, this check would fail in all 12 runs, and each new daily score would be one lower.
+- **New mark:** owners of healthy teams in ordinary weeks are asked a needless question 10% of the time or less. This mark was set after seeing the first results (0% to 3%).

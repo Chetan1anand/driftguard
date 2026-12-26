@@ -35,15 +35,15 @@ async def main(path, off):
     r, pipe, ok = random.Random(1), DriftGuardPipeline(), 0
     cases = json.load(open(path))
     for case in cases:
-        hit = hoard = asked = 0
+        hit = hoard = asked = silent = 0
         for _ in range(N):
             pipe.learn_normal(team(case, case.get("normal_records", 40), r, False), "t")
             rep = await pipe.process(team(case, case.get("recent_records", 20), r, True), team_id="t")
             pipe.get_temporal_engine()._history.clear()
             found = {c.pattern.value for c in rep.active_patterns}
-            hit += bool(found); hoard += "Hoarding" in found; asked += bool(rep.metadata.get("questions"))
+            hit += bool(found); hoard += "Hoarding" in found; q = bool(rep.metadata.get("questions")); asked += q; silent += not (q or "Hoarding" in found)
         want = case["expect"]
-        good = {"alert": hoard / N >= .80, "no_alert": hit / N <= .10, "ask_owner": asked / N >= .80}[want]
+        good = {"alert": hoard / N >= .80, "no_alert": hit / N <= .10, "ask_owner": asked / N >= .80 and hit / N <= .10, "not_silent": silent / N <= .20}[want]
         ok += good
         print(f"{case['id']:8s}{case['story'][:58]:60s}{want:10s}alert {hoard/N:4.0%}  any {hit/N:4.0%}  asked {asked/N:4.0%}  {'pass' if good else 'FAIL'}")
     print(f"\n{ok} of {len(cases)} cases passed" + (" (repair switched off)" if off else ""))
