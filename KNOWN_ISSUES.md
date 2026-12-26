@@ -13,12 +13,14 @@ Found on 25 December 2026 by our own test on invented data (Claude). An engineer
 - **Missing values were read as zero,** which looked like drift.
 - **A team with no incidents was read as hiding them.**
 
-**Still open** (version 0.2, each team compared with its own normal)
+**Still open** (version 0.2, each team compared with its own normal; ranges are from 12 runs on invented data, 26 December 2026)
 
-- **Busy seasons look like fatigue** in about one healthy team in three.
-- **A large rise in records opened by someone with proper access is almost always missed.** This matters most for electronic record systems.
-- **Too few records:** it guesses instead of saying "not enough records".
-- **Drift already present when normal is learned** is raised with the owner less than half the time.
+- **Busy seasons look like fatigue** in 33% to 48% of healthy teams.
+- **A large rise in records opened by someone with proper access is almost always missed:** 3% to 11% caught. This matters most for electronic record systems.
+- **Too few records:** it guesses instead of saying "not enough records". Healthy teams are wrongly alerted 3% to 17% of the time.
+- **Dismissed alarms and postponed updates** are missed too often: 66% to 84% and 68% to 83% caught, against a pass mark of 80%.
+- **Records opened outside the role** are caught 79% to 91% of the time, so this check sometimes falls just short.
+- **Drift already present when normal is learned** is raised with the owner 39% to 48% of the time.
 - **Without a learned normal, fixed limits apply.** Busy record systems and help desks are then always flagged.
 - **A team's normal is kept in memory only** and cannot yet be set from the app.
 
