@@ -2,6 +2,62 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 357 · 26 December 2026 · version 0.2, detector unchanged: 12 of 16 checks passed
+
+**Not ready to use.** Yesterday's score was 11. This is not an improvement: the detector is the same, and only the invented data changed.
+
+```
+Business scenarios · 2026-12-26 · invented data · 100 teams per line · each team compared with its own normal
+
+1. Healthy teams wrongly given an alert (pass: 10% or fewer)
+   Ordinary weeks                         4%  pass   Overconfidence 4%
+   Busy season                           48%  FAIL   Fatigue 38%, Hurry 7%, Overconfidence 6%, Hoarding 1%
+   New staff                              6%  pass   Overconfidence 4%, Hoarding 2%
+   Incident handled openly                1%  pass   Overconfidence 1%
+   Holiday shutdown, few records          9%  pass   Overconfidence 5%, Hoarding 5%
+
+2. Breach-like stories caught and named (pass: 80% or more, sign in half the related records)
+   Rushed password resets by phone       93%  pass   Hurry
+   Fake invoice pushed through           93%  pass   Hurry
+   Former staff keep their logins        94%  pass   Hoarding
+   Records opened outside the role       89%  pass   Hoarding
+   Far more records opened, same role    10%  FAIL   Hoarding
+   Alarms dismissed unread               68%  FAIL   Fatigue
+   Bad link clicked, not reported        99%  pass   Quiet_Fear
+   Updates put off, just this once       83%  pass   Overconfidence
+   Perfect training scores only         100%  pass   Compliance_Theater
+
+3. Drift that grows slowly, from none to 60% of records over 10 weeks (pass: 80% or more caught by week 10)
+   Normal stays fixed                             100%  pass   typical week caught: 3
+   Normal updates itself weekly (for comparison)   91%         typical week caught: 3
+
+4. Drift already present while normal is being learned (pass: owner is asked about it 80% or more)
+   Owner is asked                        40%  FAIL
+
+12 of 16 checks passed
+```
+
+**How far the score moves by chance**
+
+We ran the same detector on 12 sets of invented data (date seeds 2026-12-25 to 2027-01-05; the dates only choose the data). The score ranged from 10 to 12 of 16.
+
+| Checks | Result over 12 runs |
+|---|---|
+| Ordinary weeks, new staff, incident handled openly, rushed password resets, fake invoice, former staff logins, bad link not reported, perfect training scores, slow drift with a fixed normal | Passed 12 of 12 |
+| Busy season (33% to 48% wrongly alerted) | Failed 12 of 12 |
+| Far more records opened, same role (3% to 11% caught) | Failed 12 of 12 |
+| Owner asked at the start (39% to 48%) | Failed 12 of 12 |
+| Records opened outside the role (79% to 91% caught) | Passed 10 of 12 |
+| Holiday shutdown, few records (3% to 17% wrongly alerted) | Passed 7 of 12 |
+| Alarms dismissed unread (66% to 84% caught) | Passed 4 of 12 |
+| Updates put off (68% to 83% caught) | Passed 3 of 12 |
+
+**What this corrects:** one day's score can mislead. Holiday shutdown and "updates put off" passed today without being repaired, so both stay on the repair list. "Alarms dismissed unread" passed yesterday at exactly 80% and joins them. From here, read the range over many runs beside any single day's score. No pass mark was changed.
+
+**No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
+
+---
+
 ## Day 356 · 25 December 2026 · version 0.2: 11 of 16 checks passed
 
 **Not ready to use.** First run of new scenarios, after their pass marks were committed. Each team was compared with its own normal.
