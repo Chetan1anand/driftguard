@@ -61,6 +61,7 @@ def records(b, r, n, change=None, signs=None, share=0.0):
     return out
 
 async def names(sig):
+    PIPE.get_temporal_engine()._history.clear()  # each invented team starts fresh; keeps the run short
     return {c.pattern.value for c in (await PIPE.process(sig, team_id="t")).active_patterns}
 
 async def main(day):
