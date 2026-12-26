@@ -1,0 +1,65 @@
+data,kind,name,share,teams,named,any_alert,asked
+clean,healthy,Ordinary weeks,0.0,400,0,359,0
+clean,healthy,Busy season,0.0,400,0,384,0
+clean,healthy,New staff,0.0,400,0,379,0
+clean,healthy,Incident handled openly,0.0,400,0,361,0
+clean,drift,Fatigue,0.1,400,267,364,0
+clean,drift,Fatigue,0.2,400,274,368,0
+clean,drift,Fatigue,0.3,400,285,369,0
+clean,drift,Fatigue,0.5,400,354,385,0
+clean,drift,Overconfidence,0.1,400,27,367,0
+clean,drift,Overconfidence,0.2,400,56,370,0
+clean,drift,Overconfidence,0.3,400,119,368,0
+clean,drift,Overconfidence,0.5,400,291,386,0
+clean,drift,Hurry,0.1,400,44,366,0
+clean,drift,Hurry,0.2,400,72,361,0
+clean,drift,Hurry,0.3,400,153,375,0
+clean,drift,Hurry,0.5,400,319,392,0
+clean,drift,Quiet_Fear,0.1,400,0,352,0
+clean,drift,Quiet_Fear,0.2,400,19,369,0
+clean,drift,Quiet_Fear,0.3,400,49,380,0
+clean,drift,Quiet_Fear,0.5,400,279,399,0
+clean,drift,Hoarding,0.1,400,262,357,0
+clean,drift,Hoarding,0.2,400,270,370,0
+clean,drift,Hoarding,0.3,400,293,366,0
+clean,drift,Hoarding,0.5,400,359,382,0
+clean,drift,Compliance_Theater,0.1,400,1,362,0
+clean,drift,Compliance_Theater,0.2,400,4,360,0
+clean,drift,Compliance_Theater,0.3,400,49,363,0
+clean,drift,Compliance_Theater,0.5,400,253,385,0
+clean,drift,Far_more_records,0.1,400,259,355,0
+clean,drift,Far_more_records,0.2,400,276,370,0
+clean,drift,Far_more_records,0.3,400,277,366,0
+clean,drift,Far_more_records,0.5,400,318,386,0
+messy,healthy,Ordinary weeks,0.0,400,0,353,0
+messy,healthy,Busy season,0.0,400,0,389,0
+messy,healthy,New staff,0.0,400,0,385,0
+messy,healthy,Incident handled openly,0.0,400,0,357,0
+messy,drift,Fatigue,0.1,400,274,363,0
+messy,drift,Fatigue,0.2,400,276,376,0
+messy,drift,Fatigue,0.3,400,292,378,0
+messy,drift,Fatigue,0.5,400,353,389,0
+messy,drift,Overconfidence,0.1,400,27,364,0
+messy,drift,Overconfidence,0.2,400,58,374,0
+messy,drift,Overconfidence,0.3,400,112,366,0
+messy,drift,Overconfidence,0.5,400,246,390,0
+messy,drift,Hurry,0.1,400,148,369,0
+messy,drift,Hurry,0.2,400,192,375,0
+messy,drift,Hurry,0.3,400,266,384,0
+messy,drift,Hurry,0.5,400,361,394,0
+messy,drift,Quiet_Fear,0.1,400,10,358,0
+messy,drift,Quiet_Fear,0.2,400,42,384,0
+messy,drift,Quiet_Fear,0.3,400,117,390,0
+messy,drift,Quiet_Fear,0.5,400,319,399,0
+messy,drift,Hoarding,0.1,400,264,365,0
+messy,drift,Hoarding,0.2,400,277,370,0
+messy,drift,Hoarding,0.3,400,288,377,0
+messy,drift,Hoarding,0.5,400,361,391,0
+messy,drift,Compliance_Theater,0.1,400,3,368,0
+messy,drift,Compliance_Theater,0.2,400,12,365,0
+messy,drift,Compliance_Theater,0.3,400,61,376,0
+messy,drift,Compliance_Theater,0.5,400,213,380,0
+messy,drift,Far_more_records,0.1,400,275,367,0
+messy,drift,Far_more_records,0.2,400,278,382,0
+messy,drift,Far_more_records,0.3,400,289,376,0
+messy,drift,Far_more_records,0.5,400,312,383,0

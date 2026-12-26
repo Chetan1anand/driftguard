@@ -1,0 +1,4 @@
+simple clean best limit z=6.7: drifting 57.9%, healthy 45.6%, score 12.3%; {'Ordinary weeks': '23%', 'Busy season': '99%', 'New staff': '36%', 'Incident handled openly': '24%'}
+simple messy best limit z=8.9: drifting 55.7%, healthy 42.6%, score 13.1%; {'Ordinary weeks': '36%', 'Busy season': '60%', 'New staff': '38%', 'Incident handled openly': '37%'}
+welch clean best limit z=2.0: drifting 96.4%, healthy 93.8%, score 2.7%; {'Ordinary weeks': '75%', 'Busy season': '100%', 'New staff': '100%', 'Incident handled openly': '100%'}
+welch messy best limit z=2.1: drifting 90.7%, healthy 87.9%, score 2.8%; {'Ordinary weeks': '70%', 'Busy season': '100%', 'New staff': '83%', 'Incident handled openly': '99%'}
