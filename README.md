@@ -257,7 +257,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. Key areas:
 
 ## Research Foundation
 
-Based on the research papers included in this repository:
+The original project drew on two papers. They are not included in this repository, and we have not yet confirmed where they can be read:
 
 - *"Beyond the Breach: A Three-Layer Architecture for Human-State Drift Detection in Cybersecurity"*
 - *"The Human Firewall: Detecting Behavioral Drift Before the Breach"*
