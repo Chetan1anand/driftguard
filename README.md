@@ -129,7 +129,7 @@ Each pattern maps to **NIST SP 800-53** controls:
 ```
 Signals → Ingestion → Temporal Weighting → 6 Pattern Agents → Aggregation → Alerts
               ↓                                                       ↓
-        PII Anonymization                                    NI Calibration
+        Pseudonymization                                     NI Calibration
         (ethical guardrail)                                  (response delivery)
 ```
 
@@ -199,14 +199,14 @@ Add your own by uploading a YAML configuration file through the API or dashboard
 
 ## Ethical Boundaries (non-negotiable)
 
-These are hard-coded in the system — not configurable, not bypassable:
+These are the rules DriftGuard is designed to follow. The code does not yet fully enforce all of them. See [Privacy promises not yet kept by the code](KNOWN_ISSUES.md#privacy-promises-not-yet-kept-by-the-code).
 
 - **No individual profiling** — detections are organizational-level only
-- **PII anonymized at ingestion** — employee identifiers hashed before storage or classification
-- **180-day maximum data retention** — hard-coded, cannot be extended
+- **Identifiers pseudonymized at ingestion** — known identifier fields are hashed before storage or classification. This is not anonymization: someone with a list of names could match them
+- **Data retention configured, not enforced** — the setting accepts 180 days at most, but nothing deletes old data automatically
 - **Human review for Critical alerts** — no automated escalation without human approval
 - **Confidence + explanation required** — no alert without both
-- **Immutable audit trail** — every action logged, no modification or deletion possible
+- **Audit protection at the application level** — the app blocks changes to audit records in its database. This is not tamper-proof
 - **Permanent ethical banner** — every screen displays the constraint notice
 
 ---
@@ -223,12 +223,12 @@ DriftGuard/
 │   │   ├── drift_patterns.py      # 6 drift pattern definitions
 │   │   ├── nist_mapping.py        # NIST SP 800-53 mappings
 │   │   ├── severity.py            # Severity scoring
-│   │   └── ethical_guardrails.py  # PII anonymization & guardrails
+│   │   └── ethical_guardrails.py  # Pseudonymization & guardrails
 │   ├── pipeline/
 │   │   ├── orchestrator.py        # LangGraph state graph
 │   │   ├── classifier.py          # NLI + rule-based classification
 │   │   ├── agents/                # Per-pattern detection agents
-│   │   └── signal_ingestion.py    # Signal intake & anonymization
+│   │   └── signal_ingestion.py    # Signal intake & pseudonymization
 │   ├── calibration/
 │   │   ├── content_api.py         # NI response library
 │   │   ├── rag_retrieval.py       # FAISS/Qdrant vector search

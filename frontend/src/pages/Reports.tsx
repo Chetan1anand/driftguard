@@ -34,7 +34,7 @@ export default function Reports() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Reports</h1>
-        <p className="text-sm text-gray-500 mt-1">Live organizational reports powered by real drift data</p>
+        <p className="text-sm text-gray-500 mt-1">Research prototype: for simulated data only</p>
       </div>
       <div className="flex gap-1 bg-gray-100 p-1 rounded-lg w-fit">
         {tabs.map(({ key, label, icon: Icon }) => (
