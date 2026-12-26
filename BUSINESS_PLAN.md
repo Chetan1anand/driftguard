@@ -6,6 +6,8 @@
 
 > **Sourcing standard.** Every quantitative claim in this document is tagged with a numeric citation that resolves in [§14 Sources](#14-sources). Unverified industry estimates are marked **(est.)** with the reasoning shown. We do not include a number we cannot defend.
 
+> **Read this first (December 2026).** Most of this plan was drafted before we began testing. DriftGuard is a research prototype and is not ready to use. It has not been shown to detect real drift or to reduce breaches, and its connections to real security systems are switched off. Where this plan says more than that, the [README](README.md) and [Known Issues](KNOWN_ISSUES.md) are correct.
+
 ---
 
 ## Table of Contents
@@ -1740,9 +1742,9 @@ The Server-Sent Events stream at `/api/v1/stream/events` (production endpoint de
 
 ---
 
-## E.5 The breach-reduction model — quantified, not hand-waved
+## E.5 The breach-reduction model — an assumption, not yet measured
 
-We do not claim DriftGuard prevents every breach. We claim it converts a measurable share of human-element breaches into pre-incident interventions, and that the conversion rate is high enough to justify the licence cost at every tier in Appendix A.
+We do not claim that DriftGuard prevents or reduces breaches. No such effect has been measured. We hope that some human-element breaches can be turned into early interventions. The arithmetic below only shows what that would be worth *if* it proved true, and the pricing in Appendix A rests on that untested assumption.
 
 ### E.5.1 The arithmetic
 
