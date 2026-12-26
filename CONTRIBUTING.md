@@ -66,13 +66,13 @@ pytest
 
 ## Ethical Guidelines
 
-DriftGuard has non-negotiable ethical boundaries hard-coded into the system:
+DriftGuard is designed around these boundaries. The code does not yet fully enforce all of them; see [Known Issues](KNOWN_ISSUES.md#privacy-promises-not-yet-kept-by-the-code):
 
 1. **No individual profiling** — detections are organizational-level only
-2. **PII anonymization** — employee identifiers are hashed at ingestion
-3. **180-day max data retention** — hard-coded, not configurable
+2. **Pseudonymized identifiers** — known identifier fields are hashed at ingestion; this is not anonymization
+3. **Data retention** — configured up to 180 days, not enforced by automatic deletion
 4. **Human review for Critical alerts** — no automated escalation without human approval
-5. **Immutable audit log** — all system actions are permanently recorded
+5. **Audit log** — protected at the application level, not tamper-proof
 
 Do not submit PRs that weaken these boundaries.
 

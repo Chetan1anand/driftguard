@@ -110,7 +110,7 @@ DriftGuard ingests metadata from existing enterprise systems (SIEM, IAM, ticketi
 ```
 Enterprise data sources
     ↓
-Signal ingestion (PII anonymized at entry)
+Signal ingestion (identifiers pseudonymized at entry)
     ↓
 Temporal weighting (recency × frequency)
     ↓
@@ -127,10 +127,10 @@ Role-based dashboards (Admin, CISO, Compliance, NI Architect, Viewer)
 ### 3.3 Ethical Architecture (Non-Negotiable)
 
 - Organizational-level detection only — schema contains no PII fields
-- PII anonymized at ingestion — non-reversible
-- 180-day maximum data retention — hard-coded
+- Identifiers pseudonymized at ingestion — not anonymized; names can be matched from a list
+- Data retention configured up to 180 days — not enforced by automatic deletion
 - Human review required for all Critical alerts
-- Immutable audit trail — every action logged
+- Audit trail protected at the application level — not tamper-proof
 - Ethical banner on every screen — non-dismissible
 
 ---
@@ -987,7 +987,7 @@ flowchart TB
         S6[SDK / webhook]
     end
 
-    Sources --> ING[Signal Ingestion<br/>PII anonymized]
+    Sources --> ING[Signal Ingestion<br/>identifiers pseudonymized]
     ING --> TW[Temporal Weighting<br/>recency × frequency]
     TW --> LG[LangGraph 8-node pipeline]
 
@@ -1241,7 +1241,7 @@ mindmap
 
 ```mermaid
 flowchart TB
-    A[Raw event] -->|strip identifiers| B[Anonymized signal]
+    A[Raw event] -->|hash identifiers| B[Pseudonymized signal]
     B --> C[Aggregate by team / domain / role-class]
     C --> D[Pattern detection]
     D --> E[Org-level alert]
