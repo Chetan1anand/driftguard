@@ -6,6 +6,8 @@
 
 > **Sourcing standard.** Every quantitative claim in this document is tagged with a numeric citation that resolves in [§14 Sources](#14-sources). Unverified industry estimates are marked **(est.)** with the reasoning shown. We do not include a number we cannot defend.
 
+> **Read this first (December 2026).** Most of this plan was drafted before we began testing. DriftGuard is a research prototype and is not ready to use. It has not been shown to detect real drift or to reduce breaches, and its connections to real security systems are switched off. Where this plan says more than that, the [README](README.md) and [Known Issues](KNOWN_ISSUES.md) are correct.
+
 ---
 
 ## Table of Contents
@@ -108,7 +110,7 @@ DriftGuard ingests metadata from existing enterprise systems (SIEM, IAM, ticketi
 ```
 Enterprise data sources
     ↓
-Signal ingestion (PII anonymized at entry)
+Signal ingestion (identifiers pseudonymized at entry)
     ↓
 Temporal weighting (recency × frequency)
     ↓
@@ -125,10 +127,10 @@ Role-based dashboards (Admin, CISO, Compliance, NI Architect, Viewer)
 ### 3.3 Ethical Architecture (Non-Negotiable)
 
 - Organizational-level detection only — schema contains no PII fields
-- PII anonymized at ingestion — non-reversible
-- 180-day maximum data retention — hard-coded
+- Identifiers pseudonymized at ingestion — not anonymized; names can be matched from a list
+- Data retention configured up to 180 days — not enforced by automatic deletion
 - Human review required for all Critical alerts
-- Immutable audit trail — every action logged
+- Audit trail protected at the application level — not tamper-proof
 - Ethical banner on every screen — non-dismissible
 
 ---
@@ -985,7 +987,7 @@ flowchart TB
         S6[SDK / webhook]
     end
 
-    Sources --> ING[Signal Ingestion<br/>PII anonymized]
+    Sources --> ING[Signal Ingestion<br/>identifiers pseudonymized]
     ING --> TW[Temporal Weighting<br/>recency × frequency]
     TW --> LG[LangGraph 8-node pipeline]
 
@@ -1239,7 +1241,7 @@ mindmap
 
 ```mermaid
 flowchart TB
-    A[Raw event] -->|strip identifiers| B[Anonymized signal]
+    A[Raw event] -->|hash identifiers| B[Pseudonymized signal]
     B --> C[Aggregate by team / domain / role-class]
     C --> D[Pattern detection]
     D --> E[Org-level alert]
@@ -1740,9 +1742,9 @@ The Server-Sent Events stream at `/api/v1/stream/events` (production endpoint de
 
 ---
 
-## E.5 The breach-reduction model — quantified, not hand-waved
+## E.5 The breach-reduction model — an assumption, not yet measured
 
-We do not claim DriftGuard prevents every breach. We claim it converts a measurable share of human-element breaches into pre-incident interventions, and that the conversion rate is high enough to justify the licence cost at every tier in Appendix A.
+We do not claim that DriftGuard prevents or reduces breaches. No such effect has been measured. We hope that some human-element breaches can be turned into early interventions. The arithmetic below only shows what that would be worth *if* it proved true, and the pricing in Appendix A rests on that untested assumption.
 
 ### E.5.1 The arithmetic
 

@@ -560,7 +560,7 @@ function IngestResultDisplay({ result, error }: { result: IngestResult | null; e
               <span className="text-gray-400">{i + 1}.</span>
               <span>{r.signal_id.slice(0, 8)}...</span>
               <span className="px-1.5 py-0.5 bg-gray-100 rounded text-[10px]">{r.signal_type}</span>
-              {r.anonymized && <span className="text-green-600 text-[10px]">anonymized</span>}
+              {r.anonymized && <span className="text-green-600 text-[10px]">pseudonymized</span>}
             </div>
           ))}
         </div>

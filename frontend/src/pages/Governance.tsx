@@ -122,7 +122,7 @@ export default function Governance() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Governance</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Approval gates, NIST validation, and immutable audit log
+          Approval gates, NIST validation, and audit log
         </p>
       </div>
 
@@ -199,7 +199,7 @@ export default function Governance() {
       ) : (
         <div className="card">
           <div className="text-xs text-gray-400 mb-3 font-medium uppercase tracking-wider">
-            Immutable Audit Log
+            Audit Log
           </div>
           <div className="divide-y divide-gray-100">
             {auditLog.map((entry, i) => (
