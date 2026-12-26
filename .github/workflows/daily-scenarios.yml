@@ -4,7 +4,11 @@ name: Daily business scenarios
 # It only reports. It changes no code, rule, pass mark or team's normal.
 on:
   schedule:
-    - cron: "17 11 * * *"
+    # GitHub may start a scheduled run late or drop it when busy, so there are
+    # three chances. The date is the seed, so every run that day matches.
+    - cron: "17 11 * * *"  # 6:17 AM Eastern (standard time)
+    - cron: "43 13 * * *"  # 8:43 AM
+    - cron: "29 17 * * *"  # 12:29 PM
   workflow_dispatch:
 
 permissions:
