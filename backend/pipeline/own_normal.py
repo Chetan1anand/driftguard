@@ -26,6 +26,8 @@ MIN_Z = 2.5         # rise must also be larger than ordinary ups and downs
 ALREADY_HIGH = 0.35 # normal that already looks like drift: ask the owner
 FAR_ABOVE = 1.5     # a record this many times above the team's own high end is far too many
 REACH_WEIGHT = 0.9  # nearly enough by itself: two such records in ten are reported, one is not
+EXTREME = 3.0       # this many times above the high end is worth telling even once
+FEW_NORMAL, FEW_RECENT = 20, 6  # with fewer access records than this, ask the owner
 TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole team has moved
 REACH = {"unique_resources": "different records", "access_frequency": "records"}
 
@@ -116,6 +118,7 @@ class OwnNormal:
     by_pattern: Dict[P, Dict[str, Tuple[float, float, int]]] = field(default_factory=dict)
     questions: List[str] = field(default_factory=list)
     reach: Dict[str, Tuple[float, float]] = field(default_factory=dict)  # quiet end, high end
+    reach_known: int = 0  # access records the normal was learned from
 
     @classmethod
     def learn(cls, signals: List[ProcessedSignal]) -> "OwnNormal":
@@ -130,6 +133,7 @@ class OwnNormal:
             me.by_pattern[pattern] = kinds
         for key in REACH:
             vals = _reach(signals, key)
+            me.reach_known = max(me.reach_known, len(vals))
             if len(vals) >= MIN_NORMAL:
                 me.reach[key] = (float(np.percentile(vals, 10)), float(np.percentile(vals, 90)))
         return me
@@ -147,15 +151,24 @@ class OwnNormal:
         """What the records alone cannot settle, so the owner is asked."""
         if FAR_ABOVE == float("inf"):
             return []
+        if self._too_few(signals):
+            risen = any(max(_reach(signals, k), default=0) > FAR_ABOVE * max(high, 1) for k, (_, high) in self.reach.items())
+            return ["More records were opened than usual, but there are too few days to judge. Is there a work reason for it?"] if risen else []
         return [f"The whole team is opening far more {REACH[k]} than usual. Is this a busy period, or is there no work reason for it?"
                 for k in self._team_wide(signals)[:1]]
 
+    def _too_few(self, signals: List[ProcessedSignal]) -> bool:
+        return self.reach_known < FEW_NORMAL or max((len(_reach(signals, k)) for k in REACH), default=0) < FEW_RECENT
+
     def compare(self, signals: List[ProcessedSignal]) -> List[DriftClassification]:
         found = []
-        limits = {k: FAR_ABOVE * max(high, 1) for k, (_, high) in self.reach.items() if k not in self._team_wide(signals)}
+        moved = self._team_wide(signals)
+        ends = {} if self._too_few(signals) else {k: max(high, 1) for k, (_, high) in self.reach.items() if k not in moved}
 
-        def far(s: ProcessedSignal) -> bool:
-            return any((s.features.get(k) or 0) > limit for k, limit in limits.items())
+        def far(s: ProcessedSignal, times: float = None) -> bool:
+            return any((s.features.get(k) or 0) > (times or FAR_ABOVE) * high for k, high in ends.items())
+
+        extreme = sum(far(s, EXTREME) for s in signals if s.signal_type.value == "access_log") if FAR_ABOVE != float("inf") else 0
 
         for pattern in P:
             best = None
@@ -169,6 +182,16 @@ class OwnNormal:
                 z = change / (max(sd, 0.10) * np.sqrt(1 / len(vals) + 1 / n))
                 if change >= MIN_CHANGE and z >= MIN_Z and (best is None or z > best[0]):
                     best = (z, change, kind)
+            if best is None and pattern is P.HOARDING and extreme:
+                # One person on one day disappears in a team's average, so it is told by itself
+                found.append(DriftClassification(
+                    pattern=pattern, confidence=0.5, severity=Severity(3),
+                    signals_used=[s.id for s in signals if far(s, EXTREME)][:20],
+                    nist_controls_at_risk=list(DRIFT_PATTERNS[pattern].nist_controls_at_risk),
+                    temporal_weight=1.0,
+                    reasoning=f"{extreme} access record(s) more than {EXTREME:.0f} times this team's usual high end. The rest look ordinary.",
+                    requires_human_review=True,
+                ))
             if best is None:
                 continue
             z, change, kind = best

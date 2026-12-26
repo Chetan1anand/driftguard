@@ -16,9 +16,11 @@ N = 200
 def team(case, n, r, changed):
     lo_hi, out = case["normal"], []
     c = case.get("changed", {}) if changed else {}
+    # "changed_days" changes exactly that many days; "share" draws them by chance
+    exact = set(r.sample(range(n), min(n, c["changed_days"]))) if "changed_days" in c else None
     for i in range(n):
         d = {k: r.uniform(*v) for k, v in lo_hi.items()}
-        if c and r.random() < c["share"]:
+        if c and (i in exact if exact is not None else r.random() < c["share"]):
             for k, v in c.get("multiply", {}).items():
                 d[k] *= r.uniform(*v)
         d = {k: max(0, round(v)) for k, v in d.items()}

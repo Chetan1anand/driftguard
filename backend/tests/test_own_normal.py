@@ -64,3 +64,19 @@ def test_nothing_changed_asks_nothing():
     pipe = DriftGuardPipeline()
     pipe.learn_normal(_access(60), "t")
     assert asyncio.run(pipe.process(_access(60), team_id="t")).metadata["questions"] == []
+
+
+def test_one_extreme_day_is_told_even_though_the_rest_look_ordinary():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    rep = asyncio.run(pipe.process(_access(600, n=1) + _access(60, n=39), team_id="t"))
+    assert "Hoarding" in [c.pattern.value for c in rep.active_patterns]
+    assert rep.active_patterns[0].requires_human_review
+
+
+def test_too_few_records_asks_instead_of_alerting():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60, n=10), "t")
+    rep = asyncio.run(pipe.process(_access(180, n=4), team_id="t"))
+    assert "too few days" in rep.metadata["questions"][0]
+    assert "Hoarding" not in [c.pattern.value for c in rep.active_patterns]
