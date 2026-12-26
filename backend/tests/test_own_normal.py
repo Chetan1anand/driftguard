@@ -38,3 +38,29 @@ def test_reading_records_does_not_change_the_normal():
 def test_owner_is_asked_when_normal_already_looks_like_drift():
     questions = DriftGuardPipeline().learn_normal(_access(60, role_match=False), "t")
     assert any(q.startswith("Hoarding") for q in questions)
+
+
+def _mixed(far, usual):
+    return _access(180, n=far) + _access(60, n=usual)
+
+
+def test_some_records_far_above_usual_are_flagged_even_in_the_right_role():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    rep = asyncio.run(pipe.process(_mixed(6, 14), team_id="t"))
+    assert [c.pattern.value for c in rep.active_patterns] == ["Hoarding"]
+    assert "6 of 20 show far more records" in rep.active_patterns[0].reasoning
+
+
+def test_whole_team_rising_asks_the_owner_and_is_never_silent():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    rep = asyncio.run(pipe.process(_access(180), team_id="t"))
+    assert rep.active_patterns == []
+    assert "whole team" in rep.metadata["questions"][0]
+
+
+def test_nothing_changed_asks_nothing():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    assert asyncio.run(pipe.process(_access(60), team_id="t")).metadata["questions"] == []

@@ -24,6 +24,10 @@ MIN_RECENT = 4      # records of one kind needed to compare
 MIN_CHANGE = 0.12   # smallest rise in evidence worth telling an owner about
 MIN_Z = 2.5         # rise must also be larger than ordinary ups and downs
 ALREADY_HIGH = 0.35 # normal that already looks like drift: ask the owner
+FAR_ABOVE = 1.5     # a record this many times above the team's own high end is far too many
+REACH_WEIGHT = 0.9  # nearly enough by itself: two such records in ten are reported, one is not
+TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole team has moved
+REACH = {"unique_resources": "different records", "access_frequency": "records"}
 
 F = Dict
 def _over(k, n): return lambda f: f.get(k) is not None and f[k] > n
@@ -92,11 +96,18 @@ INDICATORS: Dict[P, List[Tuple[float, str, Callable[[F], bool]]]] = {
 }
 
 
-def _strengths(signals: List[ProcessedSignal], pattern: P) -> Dict[str, List[float]]:
+def _strengths(signals: List[ProcessedSignal], pattern: P, far=lambda s: False) -> Dict[str, List[float]]:
     out: Dict[str, List[float]] = defaultdict(list)
     for s in signals:
-        out[s.signal_type.value].append(min(sum(w for w, _, test in INDICATORS[pattern] if test(s.features)), 1.0))
+        total = sum(w for w, _, test in INDICATORS[pattern] if test(s.features))
+        if pattern is P.HOARDING and far(s):
+            total += REACH_WEIGHT
+        out[s.signal_type.value].append(min(total, 1.0))
     return out
+
+
+def _reach(signals: List[ProcessedSignal], key: str) -> List[float]:
+    return [s.features[key] for s in signals if s.signal_type.value == "access_log" and s.features.get(key) is not None]
 
 
 @dataclass
@@ -104,6 +115,7 @@ class OwnNormal:
     """One team's fixed picture of normal."""
     by_pattern: Dict[P, Dict[str, Tuple[float, float, int]]] = field(default_factory=dict)
     questions: List[str] = field(default_factory=list)
+    reach: Dict[str, Tuple[float, float]] = field(default_factory=dict)  # quiet end, high end
 
     @classmethod
     def learn(cls, signals: List[ProcessedSignal]) -> "OwnNormal":
@@ -116,13 +128,38 @@ class OwnNormal:
                     if np.mean(vals) >= ALREADY_HIGH:
                         me.questions.append(f"{pattern.value}: this is already common in the {kind.replace('_', ' ')} records used as normal. Is it proper here?")
             me.by_pattern[pattern] = kinds
+        for key in REACH:
+            vals = _reach(signals, key)
+            if len(vals) >= MIN_NORMAL:
+                me.reach[key] = (float(np.percentile(vals, 10)), float(np.percentile(vals, 90)))
         return me
+
+    def _team_wide(self, signals: List[ProcessedSignal]) -> List[str]:
+        """Measures where the whole team rose together, not only some records."""
+        out = []
+        for key, (quiet, _) in self.reach.items():
+            vals = _reach(signals, key)
+            if len(vals) >= MIN_RECENT and np.percentile(vals, 10) > TEAM_WIDE * max(quiet, 1):
+                out.append(key)
+        return out
+
+    def ask_owner(self, signals: List[ProcessedSignal]) -> List[str]:
+        """What the records alone cannot settle, so the owner is asked."""
+        if FAR_ABOVE == float("inf"):
+            return []
+        return [f"The whole team is opening far more {REACH[k]} than usual. Is this a busy period, or is there no work reason for it?"
+                for k in self._team_wide(signals)[:1]]
 
     def compare(self, signals: List[ProcessedSignal]) -> List[DriftClassification]:
         found = []
+        limits = {k: FAR_ABOVE * max(high, 1) for k, (_, high) in self.reach.items() if k not in self._team_wide(signals)}
+
+        def far(s: ProcessedSignal) -> bool:
+            return any((s.features.get(k) or 0) > limit for k, limit in limits.items())
+
         for pattern in P:
             best = None
-            for kind, vals in _strengths(signals, pattern).items():
+            for kind, vals in _strengths(signals, pattern, far).items():
                 known = self.by_pattern[pattern].get(kind)
                 if known is None or len(vals) < MIN_RECENT:
                     continue
@@ -137,6 +174,8 @@ class OwnNormal:
             z, change, kind = best
             recent = [s for s in signals if s.signal_type.value == kind]
             rates = [(sum(test(s.features) for s in recent) / len(recent), text) for _, text, test in INDICATORS[pattern]]
+            if pattern is P.HOARDING and any(far(s) for s in recent):
+                rates.append((1.0, f"{sum(far(s) for s in recent)} of {len(recent)} show far more records opened than this team's usual"))
             reasons = list(dict.fromkeys(t for r, t in sorted(rates, key=lambda x: -x[0]) if r > 0))[:3]
             confidence = float(min(0.4 + 0.08 * (z - MIN_Z) + change, 1.0))
             severity = 4 if change >= .6 else 3 if change >= .3 else 2
