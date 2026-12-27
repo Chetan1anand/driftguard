@@ -2,13 +2,25 @@
 
 What we know is wrong, so that no one relies on it by mistake.
 
-## The app does not use a team's own normal yet
+## Only Team Check uses a team's own normal
 
-Found on 26 December 2026 (Claude). **Not repaired.** This is the first thing to fix.
+Found on 26 December 2026 (Claude). **Partly repaired** on 27 December 2026.
 
-The engine can compare a team with its own normal, and our test results describe that. But nothing in the app ever teaches it a normal: only the tests do. A person using the app gets the older fixed limits.
+The app used fixed limits for everyone. Through its batch upload route it wrongly alerted **85 of 100 healthy invented teams in ordinary weeks and 94 of 100 in a busy season**.
 
-We sent records of 100 invented healthy teams through the app's own batch upload route. It wrongly alerted **85 of 100 in ordinary weeks and 94 of 100 in a busy season**. The original version alerted all of them.
+A new screen, **Team Check**, now lets an owner teach one team's normal and compare recent records with it. Tested through the app on 200 invented teams per line: 6% wrongly alerted in ordinary weeks, 9% in a busy season, 9.5% with new staff. The mark is 10%, so the last two were met narrowly. ([record](validation/repair_shop/R-002.md))
+
+**Still open**
+
+- For a team whose normal has not been taught, every other screen, webhook and scan still uses fixed limits.
+- Records must name their own kind (`signal_type`). Ordinary logs are not translated.
+- No person who runs a team has used the screen yet.
+
+## The latest repair has not been tested by anyone but its author
+
+Repair R-001 (records opened) was given three sets of hidden cases from other AI seats and failed each: 5 of 10, 5 of 10 and 3 of 7. It was changed after each set. It now handles those cases, except three that it answers with a question where the case asked for an alert. That is not proof, because the author had read them. A fresh set was asked for on 27 December and none came. ([record](validation/repair_shop/R-001.md))
+
+It was made live without that test because the version before it was clearly worse. If you can write a few cases, please do.
 
 ## Alerts are not reliable yet
 
@@ -21,16 +33,14 @@ Found on 25 December 2026 by our own test on invented data (Claude). An engineer
 - **Missing values were read as zero,** which looked like drift.
 - **A team with no incidents was read as hiding them.**
 
-**Still open** (version 0.2, each team compared with its own normal; ranges are from 12 runs on invented data, 26 December 2026)
+**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, 27 December 2026)
 
-- **Busy seasons look like fatigue** in 33% to 48% of healthy teams.
-- **A large rise in records opened by someone with proper access is almost always missed:** 3% to 11% caught. This matters most for electronic record systems.
-- **Too few records:** it guesses instead of saying "not enough records". Healthy teams are wrongly alerted 3% to 17% of the time.
-- **Dismissed alarms and postponed updates** are missed too often: 66% to 84% and 68% to 83% caught, against a pass mark of 80%.
-- **Records opened outside the role** are caught 79% to 91% of the time, so this check sometimes falls just short.
-- **Drift already present when normal is learned** is raised with the owner 39% to 48% of the time.
-- **Without a learned normal, fixed limits apply.** Busy record systems and help desks are then always flagged.
-- **A team's normal is kept in memory only** and cannot yet be set from the app.
+- **Busy seasons** are still sometimes read as drift: 3% to 16% of healthy teams wrongly alerted (before the repair, 33% to 48%). The owner is asked almost every time.
+- **Someone with proper access opening three to four times the usual** leads to a question, not an alert. The numbers cannot tell honest extra work from snooping, so the owner must take the question seriously. Only extreme openings raise an alert.
+- **Few records:** a holiday shutdown is wrongly alerted 3% to 16% of the time.
+- **Dismissed alarms and postponed updates** are missed too often: 71% to 88% and 68% to 83% caught, against a pass mark of 80%.
+- **Drift already present when normal is learned** is raised with the owner only 39% to 55% of the time.
+- **Early drift and messy data** remain weak. See [study S-001](validation/studies/S-001/REPORT.md).
 
 Full results: [validation/RESULTS.md](validation/RESULTS.md).
 
