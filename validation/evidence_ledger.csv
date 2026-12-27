@@ -87,3 +87,5 @@ CG-358-02,2026-12-27,invented data,1 Does the tool work?,Test 2 (DG-VAL-002): ea
 CG-358-02-R,2026-12-27,invented data,1 Does the tool work?,"Test 2, all conditions, repeated",ChatGPT,Claude,Every condition,120 of 324 drift; 10 of 18 busy season,fail,yes: early quiet fear and compliance theater never caught,waiting
 R3-358-01,2026-12-27,invented data,1 Does the tool work?,"Separate copy, repair R-003: quiet fear at 20%, compliance theater at 20% and 25%, complete records",ChatGPT,Claude,"80% or more, each","100%, each",pass,no,waiting
 R3-358-02,2026-12-27,invented data,1 Does the tool work?,"Separate copy, repair R-003: all of DG-VAL-002, new seeds",ChatGPT,Claude,Every condition,225 of 324 drift (127 before); 10 of 18 busy season (13 before),fail,no,waiting
+CG-358-03,2026-12-27,invented data,1 Does the tool work?,"DG-VAL-002-R1, four of nine stages, before and after repair R-003: marks passed",ChatGPT,ChatGPT,76 of 76,49 of 76 (29 before); not finished,fail,no,waiting
+CG-358-03-R,2026-12-27,invented data,1 Does the tool work?,"DG-VAL-002-R1, the same four stages, repeated: marks passed",ChatGPT,Claude,76 of 76,52 of 76 (30 before),fail,no,waiting
