@@ -404,3 +404,31 @@ export interface ScanSchedule {
   last_run: string | null
   next_run: string | null
 }
+
+export interface TeamNormalInfo {
+  team: string
+  learned_at: string
+  learned: Record<string, number>
+}
+
+export interface TaughtNormal {
+  team: string
+  records: number
+  learned: Record<string, number>
+  too_few: Record<string, number>
+  questions: string[]
+  unread: number
+  unread_examples: string[]
+}
+
+export interface TeamCheckResult {
+  team: string
+  compared: boolean
+  records: number
+  alerts: { pattern: string; why: string; severity: number }[]
+  questions: string[]
+  note: string
+  not_compared: Record<string, string>
+  unread: number
+  unread_examples: string[]
+}

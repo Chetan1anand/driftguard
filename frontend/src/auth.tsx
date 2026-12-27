@@ -65,6 +65,7 @@ export const NAV_ACCESS: Record<string, UserRole[]> = {
   '/drift-map':    ['admin', 'ciso', 'ni_architect', 'compliance_officer', 'viewer'],
   '/calibration':  ['admin', 'ciso', 'ni_architect', 'compliance_officer'],
   '/domains':      ['admin', 'ciso'],
+  '/team-check':   ['admin', 'ciso', 'ni_architect', 'compliance_officer'],
   '/data-collection': ['admin', 'ciso', 'ni_architect', 'compliance_officer'],
   '/live-scanner': ['admin', 'ciso', 'ni_architect', 'compliance_officer'],
   '/governance':   ['admin', 'ciso', 'ni_architect', 'compliance_officer'],

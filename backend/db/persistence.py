@@ -21,6 +21,7 @@ from db.database import (
     CalibrationRecord,
     DriftHistoryRecord,
     NISTMappingRecord,
+    TeamNormalRecord,
     async_session,
 )
 from models import Alert, AuditAction, AuditEntry, DriftClassification, DriftReport
@@ -98,6 +99,25 @@ class PersistenceService:
                 q = q.where(AlertRecord.status == status)
             result = await session.execute(q)
             return result.scalar() or 0
+
+    # ── Team normals ──────────────────────────────────
+
+    async def save_team_normal(self, team: str, normal: Dict, counts: Dict, actor: str) -> None:
+        async with async_session() as session:
+            await session.merge(TeamNormalRecord(
+                team_id=team, learned_at=datetime.utcnow(), learned_by=actor,
+                counts_json=json.dumps(counts), normal_json=json.dumps(normal)))
+            await session.commit()
+
+    async def list_team_normals(self) -> List[Dict]:
+        async with async_session() as session:
+            rows = (await session.execute(select(TeamNormalRecord).order_by(TeamNormalRecord.team_id))).scalars().all()
+        return [{"team": r.team_id, "learned_at": r.learned_at.isoformat(), "learned": json.loads(r.counts_json)} for r in rows]
+
+    async def load_team_normals(self) -> Dict[str, Dict]:
+        async with async_session() as session:
+            rows = (await session.execute(select(TeamNormalRecord))).scalars().all()
+        return {r.team_id: json.loads(r.normal_json) for r in rows}
 
     # ── Drift History ─────────────────────────────────
 

@@ -123,6 +123,18 @@ class OwnNormal:
     reach_known: int = 0  # access records the normal was learned from
     far_share: float = 0.0  # how often this team already had a much busier day, never taken as zero
 
+    def to_dict(self) -> Dict:
+        """Averages and counts only: no record is kept."""
+        return {"by_pattern": {p.value: {k: list(v) for k, v in kinds.items()} for p, kinds in self.by_pattern.items()},
+                "questions": self.questions, "reach": {k: list(v) for k, v in self.reach.items()},
+                "middle": self.middle, "reach_known": self.reach_known, "far_share": self.far_share}
+
+    @classmethod
+    def from_dict(cls, d: Dict) -> "OwnNormal":
+        return cls(by_pattern={P(p): {k: tuple(v) for k, v in kinds.items()} for p, kinds in d["by_pattern"].items()},
+                   questions=list(d["questions"]), reach={k: tuple(v) for k, v in d["reach"].items()},
+                   middle=dict(d["middle"]), reach_known=d["reach_known"], far_share=d["far_share"])
+
     @classmethod
     def learn(cls, signals: List[ProcessedSignal]) -> "OwnNormal":
         me = cls()
