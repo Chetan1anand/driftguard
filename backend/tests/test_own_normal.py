@@ -114,7 +114,16 @@ def test_too_little_to_compare_is_said_and_never_left_silent():
     assert "don't know enough" in OwnNormal.learn(_days(usual)).not_enough(_days(usual))
     assert "don't know enough" in OwnNormal.learn(_days(usual * 3)).not_enough(_days([25, 26]))
     assert "don't know enough" in OwnNormal.learn([]).not_enough([])
-    assert OwnNormal.learn(_days(usual * 3)).not_enough(_days(usual)) == ""
+    assert OwnNormal.learn(_days(usual * 4)).not_enough(_days(usual)) == ""
+
+
+def test_new_team_in_an_ordinary_week_gets_a_note_not_silence():
+    from pipeline.own_normal import OwnNormal
+    usual = [20, 22, 24, 26, 28, 30]
+    new = OwnNormal.learn(_days(usual * 2))
+    assert new.ask_owner(_days(usual)) == []
+    assert "early look" in new.not_enough(_days(usual))
+    assert "early look" in OwnNormal.learn(_days(usual * 4)).not_enough(_days(usual[:4]))
 
 
 def test_new_team_one_day_at_three_times_the_usual_is_asked():
