@@ -25,6 +25,13 @@ MIN_RECENT = 4      # records of one kind needed to compare
 MIN_CHANGE = 0.12   # smallest rise in evidence worth telling an owner about
 MIN_Z = 2.5         # rise must also be larger than ordinary ups and downs
 ALREADY_HIGH = 0.35 # normal that already looks like drift: ask the owner
+# A second way of looking (repair R-003). The rule above can never see a mild sign,
+# however steady it is. This one has no smallest rise. It asks for stronger certainty instead.
+STEADY_Z = 3.6      # certainty needed from one kind of record
+STEADY_Z_ALL = 3.0  # or from all kinds that can show the drift, taken together
+STEADY_CHANGE, STEADY_CHANGE_ALL = 0.05, 0.03
+NEVER_ZERO = 0.5    # a normal without one sign is still not taken as proof that it never happens
+MIN_KNOWN = 6       # earlier records in which the sign could be read at all
 FAR_ABOVE = 1.5     # this many times above the team's own high end: ask the owner
 # Extreme openings are told as an alert, even one day. Opening many *different*
 # records says more than reopening the same ones, so the second mark is higher.
@@ -37,10 +44,20 @@ TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole t
 REACH = {"unique_resources": "different records", "access_frequency": "records"}
 
 F = Dict
-def _over(k, n): return lambda f: f.get(k) is not None and f[k] > n
-def _under(k, n): return lambda f: f.get(k) is not None and f[k] < n
-def _yes(k): return lambda f: f.get(k) is True
-def _no(k): return lambda f: f.get(k) is False
+
+
+def _on(key: str, test: Callable) -> Callable[[F], bool]:
+    """A test on one entry. It remembers which entry it needs."""
+    def check(f: F) -> bool:
+        return f.get(key) is not None and test(f[key])
+    check.key = key
+    return check
+
+
+def _over(k, n): return _on(k, lambda v: v > n)
+def _under(k, n): return _on(k, lambda v: v < n)
+def _yes(k): return _on(k, lambda v: v is True)
+def _no(k): return _on(k, lambda v: v is False)
 
 # (weight, what the owner reads, test). How many records were opened is not here:
 # a fixed limit does not fit every team, so it is read against the team's own usual below.
@@ -102,6 +119,34 @@ INDICATORS: Dict[P, List[Tuple[float, str, Callable[[F], bool]]]] = {
 }
 
 
+# Some signs need two entries. When either is missing, the sign is unknown, not absent.
+_PAIRS = {
+    "exceptions granted": (("exception", "is_exception"),),
+    "high-risk action with one approver": (("approver_count",), ("risk_level",)),
+    "long silence around incidents": (("silence_duration_hours", "post_incident_silence_hours"),),
+    "concerns raised informally, never logged": (("informal_mentions",), ("formal_log_count",)),
+    "serious incident, no escalation": (("escalation_count",), ("severity_reported",)),
+    "training completed, behavior unchanged": (("completion_rate",), ("behavioral_change_score",)),
+    "no follow-up after incidents": (("follow_up_count",),),
+}
+
+
+def _readable(text: str, test: Callable[[F], bool], f: F) -> bool:
+    """Could this sign be read in this record?"""
+    groups = _PAIRS.get(text) or ((test.key,),)
+    return all(any(f.get(k) is not None for k in group) for group in groups)
+
+
+def _known_and_seen(signals: List[ProcessedSignal], pattern: P) -> Dict[str, List[Tuple[float, float]]]:
+    """For each record: the weight of the signs that could be read, and of those that were there."""
+    out: Dict[str, List[Tuple[float, float]]] = defaultdict(list)
+    for s in signals:
+        read = [(w, test(s.features)) for w, text, test in INDICATORS[pattern] if _readable(text, test, s.features)]
+        if read:
+            out[s.signal_type.value].append((sum(w for w, _ in read), sum(w for w, there in read if there)))
+    return out
+
+
 def _strengths(signals: List[ProcessedSignal], pattern: P) -> Dict[str, List[float]]:
     out: Dict[str, List[float]] = defaultdict(list)
     for s in signals:
@@ -117,6 +162,8 @@ def _reach(signals: List[ProcessedSignal], key: str) -> List[float]:
 class OwnNormal:
     """One team's fixed picture of normal."""
     by_pattern: Dict[P, Dict[str, Tuple[float, float, int]]] = field(default_factory=dict)
+    # for the second way of looking: total, total of squares, records, full weight
+    steady: Dict[P, Dict[str, Tuple[float, float, int, float]]] = field(default_factory=dict)
     questions: List[str] = field(default_factory=list)
     reach: Dict[str, Tuple[float, float]] = field(default_factory=dict)  # quiet end, high end
     middle: Dict[str, float] = field(default_factory=dict)
@@ -126,12 +173,15 @@ class OwnNormal:
     def to_dict(self) -> Dict:
         """Averages and counts only: no record is kept."""
         return {"by_pattern": {p.value: {k: list(v) for k, v in kinds.items()} for p, kinds in self.by_pattern.items()},
+                "steady": {p.value: {k: list(v) for k, v in kinds.items()} for p, kinds in self.steady.items()},
                 "questions": self.questions, "reach": {k: list(v) for k, v in self.reach.items()},
                 "middle": self.middle, "reach_known": self.reach_known, "far_share": self.far_share}
 
     @classmethod
     def from_dict(cls, d: Dict) -> "OwnNormal":
         return cls(by_pattern={P(p): {k: tuple(v) for k, v in kinds.items()} for p, kinds in d["by_pattern"].items()},
+                   # a normal taught before repair R-003 has no "steady" part: the first way still works
+                   steady={P(p): {k: tuple(v) for k, v in kinds.items()} for p, kinds in d.get("steady", {}).items()},
                    questions=list(d["questions"]), reach={k: tuple(v) for k, v in d["reach"].items()},
                    middle=dict(d["middle"]), reach_known=d["reach_known"], far_share=d["far_share"])
 
@@ -146,6 +196,12 @@ class OwnNormal:
                     if np.mean(vals) >= ALREADY_HIGH:
                         me.questions.append(f"{pattern.value}: this is already common in the {kind.replace('_', ' ')} records used as normal. Is it proper here?")
             me.by_pattern[pattern] = kinds
+            me.steady[pattern] = {}
+            for kind, pairs in _known_and_seen(signals, pattern).items():
+                if len(pairs) >= MIN_KNOWN:
+                    full = min(max(k for k, _ in pairs), 1.0)
+                    x = [min(t / k * full, 1.0) for k, t in pairs]
+                    me.steady[pattern][kind] = (float(sum(x)), float(sum(v * v for v in x)), len(x), full)
         for key in REACH:
             vals = _reach(signals, key)
             me.reach_known = max(me.reach_known, len(vals))
@@ -221,6 +277,29 @@ class OwnNormal:
     def _too_few(self, signals: List[ProcessedSignal]) -> bool:
         return self.reach_known < FEW_NORMAL or max((len(_reach(signals, k)) for k in REACH), default=0) < FEW_RECENT
 
+    def _steady_rise(self, signals: List[ProcessedSignal], pattern: P) -> Tuple[float, float, str] | None:
+        """A mild sign that is too steady to be chance: (certainty, rise, kind of record)."""
+        rises = []
+        for kind, pairs in _known_and_seen(signals, pattern).items():
+            known = self.steady.get(pattern, {}).get(kind)
+            if known is None or len(pairs) < MIN_RECENT:
+                continue
+            total, squares, n, full = known
+            m = n + NEVER_ZERO
+            mean = (total + NEVER_ZERO * full) / m
+            var = max((squares + NEVER_ZERO * full * full) / m - mean * mean, 0.05 ** 2)
+            change = float(np.mean([min(t / k * full, 1.0) for k, t in pairs])) - mean
+            rises.append((change / float(np.sqrt(var * (1 / len(pairs) + 1 / n))), change, kind))
+        if not rises:
+            return None
+        best = max(rises)
+        if best[0] >= STEADY_Z and best[1] >= STEADY_CHANGE:
+            return best
+        together = sum(z for z, _, _ in rises) / float(np.sqrt(len(rises)))
+        if len(rises) > 1 and together >= STEADY_Z_ALL and min(c for _, c, _ in rises) >= STEADY_CHANGE_ALL:
+            return (together, best[1], best[2])
+        return None
+
     def compare(self, signals: List[ProcessedSignal]) -> List[DriftClassification]:
         found = []
         extreme = self._extreme(signals)
@@ -237,6 +316,8 @@ class OwnNormal:
                 z = change / (max(sd, 0.10) * np.sqrt(1 / len(vals) + 1 / n))
                 if change >= MIN_CHANGE and z >= MIN_Z and (best is None or z > best[0]):
                     best = (z, change, kind)
+            if best is None:
+                best = self._steady_rise(signals, pattern)
             if best is None and pattern is P.HOARDING and extreme:
                 # One day disappears in a team's average, so it is told by itself
                 found.append(DriftClassification(
