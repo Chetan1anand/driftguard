@@ -2,6 +2,57 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 358 · 27 December 2026 · version 0.2, detector unchanged: 10 of 16 checks passed
+
+**Not ready to use.** Yesterday's score was 12. This is not a setback, just as yesterday was not progress: the detector is the same, and the score has always moved between 10 and 12.
+
+```
+Business scenarios · 2026-12-27 · invented data · 100 teams per line · each team compared with its own normal
+
+1. Healthy teams wrongly given an alert (pass: 10% or fewer)
+   Ordinary weeks                         2%  pass   Overconfidence 2%
+   Busy season                           42%  FAIL   Fatigue 37%, Hurry 4%, Overconfidence 1%
+   New staff                              2%  pass   Overconfidence 2%
+   Incident handled openly                2%  pass   Overconfidence 2%
+   Holiday shutdown, few records         14%  FAIL   Overconfidence 7%, Hoarding 6%, Hurry 1%
+
+2. Breach-like stories caught and named (pass: 80% or more, sign in half the related records)
+   Rushed password resets by phone       95%  pass   Hurry
+   Fake invoice pushed through           92%  pass   Hurry
+   Former staff keep their logins        98%  pass   Hoarding
+   Records opened outside the role       82%  pass   Hoarding
+   Far more records opened, same role     7%  FAIL   Hoarding
+   Alarms dismissed unread               66%  FAIL   Fatigue
+   Bad link clicked, not reported        99%  pass   Quiet_Fear
+   Updates put off, just this once       76%  FAIL   Overconfidence
+   Perfect training scores only         100%  pass   Compliance_Theater
+
+3. Drift that grows slowly, from none to 60% of records over 10 weeks (pass: 80% or more caught by week 10)
+   Normal stays fixed                             100%  pass   typical week caught: 3
+   Normal updates itself weekly (for comparison)   92%         typical week caught: 3
+
+4. Drift already present while normal is being learned (pass: owner is asked about it 80% or more)
+   Owner is asked                        39%  FAIL
+
+10 of 16 checks passed
+```
+
+**These results describe the engine in our tests, not the app.** The app does not use a team's own normal yet (see [Known Issues](../KNOWN_ISSUES.md)).
+
+**On a separate copy, not live**
+
+- On the same invented data, the repaired copy passed 12 of 16. One of those, "far more records opened", counts a question to the owner as well as an alert; only 5% were alerts.
+- A team with too few records now gets a note, "This is only an early look... This does not mean all is well." Before, teams with 10 to 19 earlier records got silence in ordinary weeks. The note changes no alert and finds no extra drift.
+- The repair is locked and waits for hidden cases from someone who has not seen it. DeepSeek was asked today; no cases were received.
+
+Nothing on the separate copy goes live before those cases and Dr. Agarwal's word. Records: pull requests [10](https://github.com/Chetan1anand/driftguard/pull/10) and [16](https://github.com/Chetan1anand/driftguard/pull/16).
+
+**No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
+
+**Added to the ledger today for 26 December:** the study, the test through the app and the three hidden sets. All five failed, and they had not been entered.
+
+---
+
 ## Day 357 · 26 December 2026 · version 0.2, detector unchanged: 12 of 16 checks passed
 
 **Not ready to use.** Yesterday's score was 11. This is not an improvement: the detector is the same, and only the invented data changed.
