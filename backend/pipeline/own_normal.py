@@ -169,11 +169,13 @@ class OwnNormal:
         return far if far >= MIN_FAR_DAYS and chance <= SELDOM else 0
 
     def not_enough(self, signals: List[ProcessedSignal]) -> str:
-        """Said when records opened cannot be compared at all, so that silence is never read as "all is well"."""
+        """Said when there are too few access records to judge, so that silence is never read as "all is well"."""
         recent = max((len(_reach(signals, k)) for k in self.reach), default=0)
-        if self.reach and recent >= MIN_RECENT:
-            return ""
         seen = f"{self.reach_known} earlier and {recent or len([s for s in signals if s.signal_type.value == 'access_log'])} recent"
+        if self.reach and recent >= MIN_RECENT:
+            if not self._too_few(signals):
+                return ""
+            return f"This is only an early look. I have too few records to know what is usual for this team ({seen} access records). This does not mean all is well."
         return f"I don't know enough yet to judge how many records this team opens ({seen} access records). This does not mean all is well."
 
     def _team_wide(self, signals: List[ProcessedSignal]) -> List[str]:
