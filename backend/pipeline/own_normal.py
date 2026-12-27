@@ -32,6 +32,7 @@ EXTREME = {"unique_resources": 4.0, "access_frequency": 10.0}
 MIN_FAR_DAYS = 2    # moderate rises on fewer days than this are left alone
 SELDOM = 0.10       # and so are rises this team's own past would explain more often than this
 FEW_NORMAL, FEW_RECENT = 20, 6  # with fewer access records than this, ask the owner
+FAR_ONE_DAY = 2.5   # with few records, one day this far above the usual is worth a question
 TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole team has moved
 REACH = {"unique_resources": "different records", "access_frequency": "records"}
 
@@ -155,6 +156,14 @@ class OwnNormal:
         chance = 1 - sum(comb(n, k) * p**k * (1 - p) ** (n - k) for k in range(far))
         return far if far >= MIN_FAR_DAYS and chance <= SELDOM else 0
 
+    def not_enough(self, signals: List[ProcessedSignal]) -> str:
+        """Said when records opened cannot be compared at all, so that silence is never read as "all is well"."""
+        recent = max((len(_reach(signals, k)) for k in self.reach), default=0)
+        if self.reach and recent >= MIN_RECENT:
+            return ""
+        seen = f"{self.reach_known} earlier and {recent or len([s for s in signals if s.signal_type.value == 'access_log'])} recent"
+        return f"I don't know enough yet to judge how many records this team opens ({seen} access records). This does not mean all is well."
+
     def _team_wide(self, signals: List[ProcessedSignal]) -> List[str]:
         """Measures where the whole team rose together, not only some records."""
         out = []
@@ -171,8 +180,8 @@ class OwnNormal:
             return []
         days = self._more_far_days(signals)
         if self._too_few(signals):
-            # One busier day is ordinary; one extreme day, or several busier ones, is worth a question
-            if days or self._beyond(signals):
+            # One busier day is ordinary; one far day, or several busier ones, is worth a question
+            if days or any(self._times_above(s) >= FAR_ONE_DAY for s in signals if s.signal_type.value == "access_log"):
                 return ["More records were opened than usual, but there are too few days to judge. Is there a work reason for it?"]
             return []
         moved = self._team_wide(signals)

@@ -162,6 +162,7 @@ class DriftGuardPipeline:
         report = self._generate_report(final_state)
         if normal is not None:
             report.metadata["questions"] = normal.ask_owner(processed)
+            report.metadata["not_enough"] = normal.not_enough(processed)
         return report
 
     async def _run_langgraph(self, state: AgentState) -> AgentState:

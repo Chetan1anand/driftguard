@@ -106,3 +106,18 @@ def test_busy_days_are_counted_against_the_teams_own_past():
     recent = _days([22, 25, 27, 60, 24, 60, 26, 28, 60, 21, 23, 25])
     assert steady.ask_owner(recent)
     assert uneven.ask_owner(recent) == []
+
+
+def test_too_little_to_compare_is_said_and_never_left_silent():
+    from pipeline.own_normal import OwnNormal
+    usual = [20, 22, 24, 26, 28, 30]
+    assert "don't know enough" in OwnNormal.learn(_days(usual)).not_enough(_days(usual))
+    assert "don't know enough" in OwnNormal.learn(_days(usual * 3)).not_enough(_days([25, 26]))
+    assert "don't know enough" in OwnNormal.learn([]).not_enough([])
+    assert OwnNormal.learn(_days(usual * 3)).not_enough(_days(usual)) == ""
+
+
+def test_new_team_one_day_at_three_times_the_usual_is_asked():
+    from pipeline.own_normal import OwnNormal
+    own = OwnNormal.learn(_days([2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3]))
+    assert own.ask_owner(_days([9, 2, 3]))
