@@ -2,6 +2,14 @@
 
 What we know is wrong, so that no one relies on it by mistake.
 
+## The app does not use a team's own normal yet
+
+Found on 26 December 2026 (Claude). **Not repaired.** This is the first thing to fix.
+
+The engine can compare a team with its own normal, and our test results describe that. But nothing in the app ever teaches it a normal: only the tests do. A person using the app gets the older fixed limits.
+
+We sent records of 100 invented healthy teams through the app's own batch upload route. It wrongly alerted **85 of 100 in ordinary weeks and 94 of 100 in a busy season**. The original version alerted all of them.
+
 ## Alerts are not reliable yet
 
 Found on 25 December 2026 by our own test on invented data (Claude). An engineer's review is still needed.
