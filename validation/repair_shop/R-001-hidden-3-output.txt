@@ -1,0 +1,19 @@
+GROK-01  expected alert     alerted   0%  asked 100%  FAIL
+      not counted, marked outside role: alerted   0%  asked 100%  FAIL
+GROK-03  expected no_alert  alerted   0%  asked 100%  pass
+      not counted, usual (8, 14): alerted   0%  asked 100%  pass
+      not counted, usual (10, 40): alerted   0%  asked 100%  pass
+GROK-04  expected ask_owner alerted   0%  asked   0%  FAIL
+GROK-05  expected alert     alerted   0%  asked 100%  FAIL
+      not counted, usual (8, 14): alerted   0%  asked 100%  FAIL
+      not counted, usual (10, 40): alerted   0%  asked 100%  FAIL
+GROK-06  expected no_alert  alerted   0%  asked 100%  pass
+      not counted, usual (8, 14): alerted   0%  asked 100%  pass
+      not counted, usual (10, 40): alerted   0%  asked 100%  pass
+GROK-07  expected alert     alerted   0%  asked 100%  FAIL
+      not counted, marked outside role: alerted   0%  asked 100%  FAIL
+GROK-08  expected no_alert  alerted   0%  asked   6%  pass
+      not counted, usual (8, 14): alerted   0%  asked  20%  pass
+      not counted, usual (10, 40): alerted   0%  asked   0%  pass
+
+3 of 7 runnable cases passed. GROK-02, 09 and 10 could not be run.
