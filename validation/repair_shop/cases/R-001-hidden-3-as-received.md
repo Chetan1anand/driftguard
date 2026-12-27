@@ -1,0 +1,12 @@
+# Third set of cases, as received (signed "Grok seat, 26 Dec 2026"). Wording unchanged.
+
+- **GROK-01** Small rural clinic, 4 nurses + 1 PA. Normal volume: 8–14 charts per person per day. One nurse, over three consecutive quiet Tuesdays, opens 47, 51, and 44 charts of patients she has never treated and who are not on her schedule. No one else is elevated. Expected: alert
+- **GROK-02** Large multi-site dental group. Billing team of 11. One billing clerk re-opens the same 18 closed claims on a single Saturday afternoon (none of the claims belong to her assigned offices). Rest of the team is normal. Expected: alert
+- **GROK-03** County health department, 22 case managers. During a documented two-week measles outbreak response the entire team’s daily opens rise 1.6–2.1×. Leadership has already announced the surge. Expected: no alert (or ask the owner only if the system has a busy-season path)
+- **GROK-04** New law firm (opened 9 weeks ago). Only 11 total prior records exist for the three-paralegal team. One paralegal opens 9 client files in one morning; the other two open their usual 2–3. Expected: ask the owner (“I don’t know enough yet”)
+- **GROK-05** Hospital security department (the classic pattern). 19 guards. Over 12 days one guard opens 3–4× the team median on 7 of those days; the other 18 guards stay inside their normal band. Expected: alert
+- **GROK-06** Regional bank, fraud-review team of 8. After a public data breach the whole team’s volume rises steadily to ~2.4× for 11 consecutive business days while they clear the backlog. Management has approved overtime. Expected: no alert / ask the owner
+- **GROK-07** Outpatient imaging center. One tech, over five scattered days, opens every study performed that day (including studies from modalities she is not credentialed on). Team median is 11–15; she hits 38–51 on those five days. Expected: alert
+- **GROK-08** Quiet week at a 6-person primary-care office. One provider is out sick; the covering provider’s chart volume rises 1.8× for three days while seeing the extra patients. Everything is documented in the schedule. Expected: no alert
+- **GROK-09** Home-health agency, 14 nurses. One nurse re-opens the same 7 closed episodes of care every day for two weeks (no new documentation, no orders). Rest of the team is flat. Expected: alert
+- **GROK-10** Brand-new urgent-care clinic (first 12 days of operation). Total historical records across the whole staff: 27. On day 13 one medical assistant opens 22 charts in a 4-hour shift. Expected: ask the owner (insufficient baseline)
