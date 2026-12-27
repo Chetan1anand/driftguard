@@ -16,7 +16,11 @@ A new screen, **Team Check**, now lets an owner teach one team's normal and comp
 - Records must name their own kind (`signal_type`). Ordinary logs are not translated.
 - No person who runs a team has used the screen yet.
 
-## The latest repair has not been tested by anyone but its author
+## Two early drifts are missed completely
+
+Found on 27 December 2026 by a test ChatGPT designed. **Not repaired.** With complete records, quiet fear shown in 20% of related records, and compliance theater shown in 20% or 25%, were caught **0%** of the time. A fixed minimum in the detector is larger than the evidence these can ever give. Missing records make all early drift harder to catch. ([report](validation/studies/chatgpt-tests/REPORT.md))
+
+## The latest repair has not been tested by anyone outside the Circle
 
 Repair R-001 (records opened) was given three sets of hidden cases from other AI seats and failed each: 5 of 10, 5 of 10 and 3 of 7. It was changed after each set. It now handles those cases, except three that it answers with a question where the case asked for an alert. That is not proof, because the author had read them. A fresh set was asked for on 27 December and none came. ([record](validation/repair_shop/R-001.md))
 
