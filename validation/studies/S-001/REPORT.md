@@ -1,5 +1,7 @@
 # Study S-001 · Report (26 December 2026)
 
+> **Correction, 26 December 2026:** "Live" and "published version" below mean the published *engine*, taught each team's normal by the study. The app does not teach it a normal yet, so a person using the app gets results closer to "fixed limits". See [KNOWN_ISSUES.md](../../../KNOWN_ISSUES.md).
+
 Invented data only. Plan: [PROTOCOL.md](PROTOCOL.md), committed in `a42e170` before the first full run. A trial of 3 teams per cell was run first, only to check that the code worked; its results were not read. All numbers: [ANALYSIS.txt](ANALYSIS.txt).
 
 **The published version did not pass. The repaired version (R-001, not merged) met P1, P2 and P3 on clean data. Neither met P4, messy data.**
