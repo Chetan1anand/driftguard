@@ -38,3 +38,95 @@ def test_reading_records_does_not_change_the_normal():
 def test_owner_is_asked_when_normal_already_looks_like_drift():
     questions = DriftGuardPipeline().learn_normal(_access(60, role_match=False), "t")
     assert any(q.startswith("Hoarding") for q in questions)
+
+
+def _mixed(far, usual):
+    return _access(180, n=far) + _access(60, n=usual)
+
+
+def test_a_moderate_rise_asks_the_owner_and_accuses_no_one():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    rep = asyncio.run(pipe.process(_mixed(6, 14), team_id="t"))
+    assert rep.active_patterns == []
+    assert rep.metadata["questions"] == ["On 6 days, more records than usual were opened. Is there a work reason for it?"]
+
+
+def test_whole_team_rising_asks_the_owner_and_is_never_silent():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    rep = asyncio.run(pipe.process(_access(180), team_id="t"))
+    assert rep.active_patterns == []
+    assert "whole team" in rep.metadata["questions"][0]
+
+
+def test_nothing_changed_asks_nothing():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    assert asyncio.run(pipe.process(_access(60), team_id="t")).metadata["questions"] == []
+
+
+def test_one_extreme_day_is_told_even_though_the_rest_look_ordinary():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60), "t")
+    rep = asyncio.run(pipe.process(_access(600, n=1) + _access(60, n=39), team_id="t"))
+    assert "Hoarding" in [c.pattern.value for c in rep.active_patterns]
+    assert rep.active_patterns[0].requires_human_review
+
+
+def test_too_few_records_asks_instead_of_alerting():
+    pipe = DriftGuardPipeline()
+    pipe.learn_normal(_access(60, n=10), "t")
+    rep = asyncio.run(pipe.process(_access(180, n=4), team_id="t"))
+    assert "too few days" in rep.metadata["questions"][0]
+    assert "Hoarding" not in [c.pattern.value for c in rep.active_patterns]
+
+
+def _days(counts):
+    from pipeline.signal_ingestion import SignalIngestionEngine
+    from datetime import datetime
+    from models import RawSignal, SignalType
+    return SignalIngestionEngine().ingest_batch([
+        RawSignal(signal_type=SignalType.ACCESS_LOG, source="invented", timestamp=datetime(2026, 12, 1), data={"unique_resources": c, "access_count": c, "role_match": True, "team_id": "t"})
+        for c in counts])
+
+
+def test_few_records_one_busier_day_is_left_alone_but_an_extreme_one_is_asked():
+    from pipeline.own_normal import OwnNormal
+    own = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30] * 2))
+    assert own.ask_owner(_days([22, 25, 50, 27])) == []
+    assert own.ask_owner(_days([22, 25, 300, 27]))
+    assert own.ask_owner(_days([55, 25, 50, 60]))
+
+
+def test_busy_days_are_counted_against_the_teams_own_past():
+    from pipeline.own_normal import OwnNormal
+    steady = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30] * 5))
+    uneven = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30, 25, 27, 23, 60, 21, 29] * 3))
+    recent = _days([22, 25, 27, 60, 24, 60, 26, 28, 60, 21, 23, 25])
+    assert steady.ask_owner(recent)
+    assert uneven.ask_owner(recent) == []
+
+
+def test_too_little_to_compare_is_said_and_never_left_silent():
+    from pipeline.own_normal import OwnNormal
+    usual = [20, 22, 24, 26, 28, 30]
+    assert "don't know enough" in OwnNormal.learn(_days(usual)).not_enough(_days(usual))
+    assert "don't know enough" in OwnNormal.learn(_days(usual * 3)).not_enough(_days([25, 26]))
+    assert "don't know enough" in OwnNormal.learn([]).not_enough([])
+    assert OwnNormal.learn(_days(usual * 4)).not_enough(_days(usual)) == ""
+
+
+def test_new_team_in_an_ordinary_week_gets_a_note_not_silence():
+    from pipeline.own_normal import OwnNormal
+    usual = [20, 22, 24, 26, 28, 30]
+    new = OwnNormal.learn(_days(usual * 2))
+    assert new.ask_owner(_days(usual)) == []
+    assert "early look" in new.not_enough(_days(usual))
+    assert "early look" in OwnNormal.learn(_days(usual * 4)).not_enough(_days(usual[:4]))
+
+
+def test_new_team_one_day_at_three_times_the_usual_is_asked():
+    from pipeline.own_normal import OwnNormal
+    own = OwnNormal.learn(_days([2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3]))
+    assert own.ask_owner(_days([9, 2, 3]))

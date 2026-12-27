@@ -109,6 +109,11 @@ export const api = {
     request<import('./types').IngestResult>('/signals/upload/csv', {
       method: 'POST', body: JSON.stringify({ csv_content: csvContent, domain: domain || 'enterprise' }),
     }),
+  teamNormals: () => request<{ teams: import('./types').TeamNormalInfo[] }>('/teams/normals'),
+  teachTeamNormal: (team: string, records: string, replace: boolean) =>
+    request<import('./types').TaughtNormal>('/teams/normal', { method: 'POST', body: JSON.stringify({ team, records, replace }) }),
+  checkTeam: (team: string, records: string) =>
+    request<import('./types').TeamCheckResult>('/teams/check', { method: 'POST', body: JSON.stringify({ team, records }) }),
   uploadJson: (jsonContent: string, domain?: string) =>
     request<import('./types').IngestResult>('/signals/upload/json', {
       method: 'POST', body: JSON.stringify({ json_content: jsonContent, domain: domain || 'enterprise' }),

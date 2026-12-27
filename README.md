@@ -25,7 +25,7 @@ It is designed to notice six human habits that can lead to security mistakes, so
 | **Hoarding** | Access and authority accumulating beyond role requirements |
 | **Compliance Theater** | High audit scores coexisting with elevated breach indicators |
 
-DriftGuard's detection engine can compare each team with its own normal, but so far only our tests use this. The app still uses fixed limits, which alert most healthy teams. It reads patterns at the level of the organization, not the individual, and people decide what a signal means.
+DriftGuard can compare each team with its own normal. In the app, the **Team Check** screen does this. The other screens use fixed limits, which alert most healthy teams, unless a normal has been taught. It reads patterns at the level of the organization, not the individual, and people decide what a signal means.
 
 ---
 
@@ -102,7 +102,7 @@ This is a design learned from Nature. It is not proof that Nature is in the algo
 
 DriftGuard has not yet been shown to reduce breaches in a real organization. **Our hypothesis:** some security breaches are preceded by human drift that can be noticed early. It has not yet been tested independently.
 
-**In simulation:** one fixed rule for everyone wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. **The app does not do this yet:** it still uses fixed limits, and wrongly alerted 85 of 100 healthy invented teams in ordinary weeks. Busy seasons, early drift and messy data are still weak. [Read the study](validation/studies/S-001/REPORT.md).
+**In simulation:** one fixed rule for everyone wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. In the app, the **Team Check** screen does this, once an owner has taught it an ordinary period: in our test it wrongly alerted 6 of 100 healthy invented teams in ordinary weeks. The older upload screens, webhooks and scans still use fixed limits unless a team's normal has been taught, and those wrongly alerted 85 of 100. Busy seasons, early drift and messy data are still weak. The latest repair has **not** passed a test by anyone but its author. [Read the study](validation/studies/S-001/REPORT.md).
 
 - **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
 - **Splunk, Sentinel and CloudTrail queries:** the app shows **simulated** results only, marked as demo mode. Real connections are switched off until they are fixed and tested. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).

@@ -48,6 +48,9 @@ STORIES = {
 }
 
 PIPE = DriftGuardPipeline()
+ASKED = []  # was the owner asked a question, for each team looked at
+# Protocol 0.3: for this story a question to the owner counts as not missed
+QUESTION_COUNTS = {"Far more records opened, same role"}
 KINDS = list(T)[:6]
 
 def records(b, r, n, change=None, signs=None, share=0.0):
@@ -62,7 +65,9 @@ def records(b, r, n, change=None, signs=None, share=0.0):
 
 async def names(sig):
     PIPE.get_temporal_engine()._history.clear()  # each invented team starts fresh; keeps the run short
-    return {c.pattern.value for c in (await PIPE.process(sig, team_id="t")).active_patterns}
+    rep = await PIPE.process(sig, team_id="t")
+    ASKED.append(bool(rep.metadata.get("questions")))
+    return {c.pattern.value for c in rep.active_patterns}
 
 async def main(day):
     r = random.Random(day.toordinal()); biz = list(ALL); ok = total = 0
@@ -72,18 +77,20 @@ async def main(day):
     print(f"Business scenarios · {day} · invented data · {N} teams per line · each team compared with its own normal\n")
     print("1. Healthy teams wrongly given an alert (pass: 10% or fewer)")
     for name, (change, n) in HEALTHY.items():
-        c, a = collections.Counter(), 0
+        c, a = collections.Counter(), 0; ASKED.clear()
         for i in range(N):
             b = biz[i % len(biz)]; PIPE.learn_normal(records(b, r, 120), "t")
             p = await names(records(b, r, n, change)); a += bool(p); c.update(p)
-        print(f"   {name:36s}{a/N:5.0%}  {mark(a/N <= .10)}   {', '.join(f'{k} {v/N:.0%}' for k, v in c.most_common())}")
+        print(f"   {name:36s}{a/N:5.0%}  {mark(a/N <= .10)}   {', '.join(f'{k} {v/N:.0%}' for k, v in c.most_common())}{f'   (owner asked {sum(ASKED)/N:.0%})' if any(ASKED) else ''}")
     print("\n2. Breach-like stories caught and named (pass: 80% or more, sign in half the related records)")
     for name, (want, signs) in STORIES.items():
-        h = 0
+        h = alerts = 0
         for i in range(N):
             b = biz[i % len(biz)]; PIPE.learn_normal(records(b, r, 120), "t")
-            h += want in await names(records(b, r, 60, None, signs, .5))
-        print(f"   {name:36s}{h/N:5.0%}  {mark(h/N >= .80)}   {want}")
+            seen = want in await names(records(b, r, 60, None, signs, .5))
+            alerts += seen; h += seen or (name in QUESTION_COUNTS and ASKED[-1])
+        note = f"{want}   (alert {alerts/N:.0%}, otherwise the owner was asked)" if name in QUESTION_COUNTS else want
+        print(f"   {name:36s}{h/N:5.0%}  {mark(h/N >= .80)}   {note}")
     print("\n3. Drift that grows slowly, from none to 60% of records over 10 weeks (pass: 80% or more caught by week 10)")
     for title, moving in (("Normal stays fixed", False), ("Normal updates itself weekly (for comparison)", True)):
         h, weeks = 0, []

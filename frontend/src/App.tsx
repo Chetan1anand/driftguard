@@ -10,6 +10,7 @@ import Domains from './pages/Domains'
 import Governance from './pages/Governance'
 import Reports from './pages/Reports'
 import Onboarding from './pages/Onboarding'
+import TeamCheck from './pages/TeamCheck'
 import DataCollection from './pages/DataCollection'
 import LiveScanner from './pages/LiveScanner'
 import ThreatIntel from './pages/ThreatIntel'
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/drift-map" element={<DriftMap />} />
           <Route path="/calibration" element={<Calibration />} />
           <Route path="/domains" element={<Domains />} />
+          <Route path="/team-check" element={<TeamCheck />} />
           <Route path="/data-collection" element={<DataCollection />} />
           <Route path="/live-scanner" element={<LiveScanner />} />
           <Route path="/governance" element={<Governance />} />

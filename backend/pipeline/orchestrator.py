@@ -159,7 +159,11 @@ class DriftGuardPipeline:
             final_state = {**final_state, "classifications": normal.compare(processed)}
 
         # Step 4: Generate drift report
-        return self._generate_report(final_state)
+        report = self._generate_report(final_state)
+        if normal is not None:
+            report.metadata["questions"] = normal.ask_owner(processed)
+            report.metadata["not_enough"] = normal.not_enough(processed)
+        return report
 
     async def _run_langgraph(self, state: AgentState) -> AgentState:
         """Run through LangGraph state graph."""

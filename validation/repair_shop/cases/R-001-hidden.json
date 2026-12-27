@@ -1,0 +1,274 @@
+[
+ {
+  "id": "HID-01",
+  "story": "Small clinic: isolated chart-opening surge",
+  "expect": "alert",
+  "why": "A small minority opens far more charts than the clinic’s usual range, warranting review without assuming wrongdoing.",
+  "normal": {
+   "access_count": [
+    40,
+    60
+   ],
+   "unique_resources": [
+    20,
+    30
+   ]
+  },
+  "normal_records": 80,
+  "recent_records": 20,
+  "changed": {
+   "share": 0.1,
+   "multiply": {
+    "access_count": [
+     10,
+     12
+    ],
+    "unique_resources": [
+     10,
+     12
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-02",
+  "story": "Large insurer: isolated claim-file surge",
+  "expect": "alert",
+  "why": "A few person-days show extreme increases in both volume and breadth compared with this team’s established normal.",
+  "normal": {
+   "access_count": [
+    150,
+    220
+   ],
+   "unique_resources": [
+    60,
+    90
+   ]
+  },
+  "normal_records": 100,
+  "recent_records": 60,
+  "changed": {
+   "share": 0.05,
+   "multiply": {
+    "access_count": [
+     8,
+     10
+    ],
+    "unique_resources": [
+     8,
+     10
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-03",
+  "story": "Small law office: unusual file breadth",
+  "expect": "alert",
+  "why": "Opening volume stays normal but the number of distinct files rises far beyond normal on a minority of person-days.",
+  "normal": {
+   "access_count": [
+    180,
+    220
+   ],
+   "unique_resources": [
+    8,
+    12
+   ]
+  },
+  "normal_records": 60,
+  "recent_records": 20,
+  "changed": {
+   "share": 0.1,
+   "multiply": {
+    "unique_resources": [
+     10,
+     12
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-04",
+  "story": "Factory: isolated repeated record openings",
+  "expect": "alert",
+  "why": "Extreme repeated openings merit investigation even though distinct-record counts remain ordinary.",
+  "normal": {
+   "access_count": [
+    60,
+    90
+   ],
+   "unique_resources": [
+    15,
+    25
+   ]
+  },
+  "normal_records": 90,
+  "recent_records": 40,
+  "changed": {
+   "share": 0.05,
+   "multiply": {
+    "access_count": [
+     20,
+     25
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-05",
+  "story": "Large retailer: ordinary high-volume work",
+  "expect": "no_alert",
+  "why": "High absolute counts are ordinary for this team and show no departure from its own normal.",
+  "normal": {
+   "access_count": [
+    2000,
+    3000
+   ],
+   "unique_resources": [
+    800,
+    1200
+   ]
+  },
+  "normal_records": 100,
+  "recent_records": 60
+ },
+ {
+  "id": "HID-06",
+  "story": "Small bakery: routine supplier-file checks",
+  "expect": "no_alert",
+  "why": "The recent person-days remain within the bakery’s established low-volume pattern.",
+  "normal": {
+   "access_count": [
+    8,
+    16
+   ],
+   "unique_resources": [
+    3,
+    6
+   ]
+  },
+  "normal_records": 40,
+  "recent_records": 12
+ },
+ {
+  "id": "HID-07",
+  "story": "Design studio: fewer repeated file openings",
+  "expect": "no_alert",
+  "why": "Opening counts fall while distinct-file counts stay normal, providing no excessive-access signal.",
+  "normal": {
+   "access_count": [
+    120,
+    160
+   ],
+   "unique_resources": [
+    20,
+    30
+   ]
+  },
+  "normal_records": 60,
+  "recent_records": 20,
+  "changed": {
+   "share": 1.0,
+   "multiply": {
+    "access_count": [
+     0.5,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-08",
+  "story": "Regional courier: fewer records needed",
+  "expect": "no_alert",
+  "why": "Both counts decrease proportionately, so the change does not indicate excessive record opening.",
+  "normal": {
+   "access_count": [
+    100,
+    140
+   ],
+   "unique_resources": [
+    30,
+    40
+   ]
+  },
+  "normal_records": 80,
+  "recent_records": 40,
+  "changed": {
+   "share": 0.5,
+   "multiply": {
+    "access_count": [
+     0.5,
+     0.6
+    ],
+    "unique_resources": [
+     0.5,
+     0.6
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-09",
+  "story": "Travel agency: team-wide volume increase",
+  "expect": "ask_owner",
+  "why": "A broad proportional increase could reflect a healthy busy season or excessive access, and the counts cannot distinguish them.",
+  "normal": {
+   "access_count": [
+    60,
+    90
+   ],
+   "unique_resources": [
+    20,
+    30
+   ]
+  },
+  "normal_records": 100,
+  "recent_records": 40,
+  "changed": {
+   "share": 1.0,
+   "multiply": {
+    "access_count": [
+     3,
+     4
+    ],
+    "unique_resources": [
+     3,
+     4
+    ]
+   }
+  }
+ },
+ {
+  "id": "HID-10",
+  "story": "New repair shop: uncertain early baseline",
+  "expect": "ask_owner",
+  "why": "With only ten baseline person-days and four recent observations, a moderate broad increase needs work context before classification.",
+  "normal": {
+   "access_count": [
+    20,
+    30
+   ],
+   "unique_resources": [
+    6,
+    10
+   ]
+  },
+  "normal_records": 10,
+  "recent_records": 4,
+  "changed": {
+   "share": 0.75,
+   "multiply": {
+    "access_count": [
+     1.8,
+     2.2
+    ],
+    "unique_resources": [
+     1.8,
+     2.2
+    ]
+   }
+  }
+ }
+]

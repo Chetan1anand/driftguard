@@ -19,8 +19,8 @@ Like the immune system, it is not perfect. One of those published principles is 
 
 ## What we have seen so far, in simulation
 
-- **One fixed rule for everyone fails.** It wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. **The app does not do this yet:** it still uses fixed limits, and wrongly alerted 85 of 100 healthy invented teams in ordinary weeks.
-- **It is not ready.** The published version still wrongly alerts 18% of healthy teams in a busy season, misses most early drift, and is weaker on messy data.
+- **One fixed rule for everyone fails.** It wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. In the app, the **Team Check** screen does this, once an owner has taught it an ordinary period: in our test it wrongly alerted 6 of 100 healthy invented teams in ordinary weeks. The older upload screens, webhooks and scans still use fixed limits unless a team's normal has been taught, and those wrongly alerted 85 of 100.
+- **It is not ready.** The current version wrongly alerts 3% to 16% of healthy teams in a busy season, misses most early drift, and is weaker on messy data. Its latest repair failed all three sets of hidden cases it was given, was changed after each, and has not yet passed a fresh one.
 
 All of this used invented data, and the same AI built and tested it. See the [full study](validation/studies/S-001/REPORT.md).
 

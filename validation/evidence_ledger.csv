@@ -80,3 +80,4 @@ SC-358-01,2026-12-27,invented data,1 Does the tool work?,Separate copy: the same
 NT-358-01,2026-12-27,invented data,1 Does the tool work?,Separate copy: a team with too few records gets a note or a question,Claude,Claude,"100%, every size","100%, every size",pass,no,waiting
 NT-358-02,2026-12-27,invented data,1 Does the tool work?,Separate copy: the new note changes no alert and no question,Claude,Claude,"3,000 of 3,000 the same","3,000 of 3,000 the same",pass,no,waiting
 HC-358-01,2026-12-27,invented data,1 Does the tool work?,Separate copy: fresh hidden cases for the locked repair,DeepSeek (asked),none,10 of 10,not run: no cases received,not run,no,waiting
+RG-358-01,2026-12-27,invented data,1 Does the tool work?,"Repaired version, now live, on 12 sets of invented data: checks passed of 16. A question counts for one check",Claude,Claude,16 of 16,12 to 14,fail,no,waiting

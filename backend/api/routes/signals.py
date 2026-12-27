@@ -112,6 +112,7 @@ async def ingest_batch(
         "report": report.model_dump(mode="json"),
         "alert": alert.model_dump(mode="json") if alert else None,
         "signals_processed": len(raw_signals),
+        "compared_with": "own_normal" if batch.team_id in app_state.pipeline._normals else "fixed_limits",
     }
 
 

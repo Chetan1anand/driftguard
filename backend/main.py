@@ -114,6 +114,11 @@ async def lifespan(app: FastAPI):
     await init_db()
     logger.info("Database initialized")
 
+    # Team normals taught earlier, so a restart never falls back to fixed limits
+    from pipeline.own_normal import OwnNormal
+    for team, saved in (await app_state.persistence.load_team_normals()).items():
+        app_state.pipeline._normals[team] = OwnNormal.from_dict(saved)
+
     # Seed default demo accounts (idempotent — skips existing)
     seeded = await seed_default_accounts()
     if seeded:
@@ -188,6 +193,7 @@ app.add_middleware(SecurityHeadersMiddleware)
 
 from api.routes.health import router as health_router
 from api.routes.signals import router as signals_router
+from api.routes.teams import router as teams_router
 from api.routes.alerts import router as alerts_router
 from api.routes.calibration import router as calibration_router
 from api.routes.domains import router as domains_router
@@ -208,6 +214,7 @@ from api.routes.ai_breach import router as ai_breach_router
 app.include_router(health_router, prefix=settings.api_prefix)
 app.include_router(auth_router, prefix=settings.api_prefix)
 app.include_router(signals_router, prefix=settings.api_prefix)
+app.include_router(teams_router, prefix=settings.api_prefix)
 app.include_router(alerts_router, prefix=settings.api_prefix)
 app.include_router(calibration_router, prefix=settings.api_prefix)
 app.include_router(domains_router, prefix=settings.api_prefix)

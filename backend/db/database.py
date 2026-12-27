@@ -175,6 +175,17 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         yield session
 
 
+class TeamNormalRecord(Base):
+    """One team's normal, as taught by its owner. Averages and counts only."""
+    __tablename__ = "team_normals"
+
+    team_id = Column(String(100), primary_key=True)
+    learned_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    learned_by = Column(String(255), nullable=False)
+    counts_json = Column(Text, nullable=False)
+    normal_json = Column(Text, nullable=False)
+
+
 async def init_db() -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)

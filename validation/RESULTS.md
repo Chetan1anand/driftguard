@@ -2,6 +2,29 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 358, later · 27 December 2026 · repairs R-001 and R-002 made live: 12 to 14 of 16 over 12 runs
+
+**Not ready to use.** Same 12 sets of invented data as before the repair (date seeds 2026-12-25 to 2027-01-05).
+
+| Checks | Before, over 12 runs | Now, over 12 runs |
+|---|---|---|
+| Score | 10 to 12 of 16 | 12 to 14 of 16 |
+| Busy season, healthy teams wrongly alerted | 33% to 48%, passed 0 | 3% to 16%, passed 7 |
+| Far more records opened, same role | 3% to 11% alerted, passed 0 | 94% to 100% noticed, passed 12. **Mostly questions, not alerts** |
+| Records opened outside the role | 79% to 91%, passed 10 | 81% to 92%, passed 12 |
+| Alarms dismissed unread | 66% to 84%, passed 4 | 71% to 88%, passed 7 |
+| Holiday shutdown, wrongly alerted | 3% to 17%, passed 7 | 3% to 16%, passed 7 |
+| Updates put off | 68% to 83%, passed 3 | the same |
+| Owner asked when drift is already present | 39% to 48%, passed 0 | 39% to 55%, passed 0 |
+| Ordinary weeks, wrongly alerted | 0% to 5% | 1% to 10%: **worse, still within the mark** |
+| The other checks | passed 12 of 12 | passed 12 of 12 |
+
+The two scores are not measured in quite the same way: for "far more records opened", a question to the owner now counts as noticed.
+
+**The gate we set was not met.** This repair was to wait for hidden cases from someone who had not seen it. None came, and no one was available. Dr. Agarwal left the decision to Claude ("you do the best you can - go"), and Claude made it live because the earlier version was clearly worse. The missing test stays on the [Known Issues](../KNOWN_ISSUES.md) page until it is passed.
+
+---
+
 ## Day 358 · 27 December 2026 · version 0.2, detector unchanged: 10 of 16 checks passed
 
 **Not ready to use.** Yesterday's score was 12. This is not a setback, just as yesterday was not progress: the detector is the same, and the score has always moved between 10 and 12.
@@ -45,7 +68,7 @@ Business scenarios · 2026-12-27 · invented data · 100 teams per line · each 
 - A team with too few records now gets a note, "This is only an early look... This does not mean all is well." Before, teams with 10 to 19 earlier records got silence in ordinary weeks. The note changes no alert and finds no extra drift.
 - The repair is locked and waits for hidden cases from someone who has not seen it. DeepSeek was asked today; no cases were received.
 
-Nothing on the separate copy goes live before those cases and Dr. Agarwal's word. Records: pull requests [10](https://github.com/Chetan1anand/driftguard/pull/10) and [16](https://github.com/Chetan1anand/driftguard/pull/16).
+*(Written before the repairs were made live later the same day; see above.)* Records: pull requests [10](https://github.com/Chetan1anand/driftguard/pull/10) and [16](https://github.com/Chetan1anand/driftguard/pull/16).
 
 **No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
 

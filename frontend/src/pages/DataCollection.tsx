@@ -43,6 +43,10 @@ export default function DataCollection() {
         </p>
       </div>
 
+      <p className="text-sm text-amber-900 bg-amber-50 border-l-4 border-amber-500 rounded p-3">
+        Records sent here are not compared with a team's own normal. For that, use Team Check.
+      </p>
+
       {/* Tab bar */}
       <div className="flex gap-1 bg-gray-100 p-1 rounded-lg overflow-x-auto">
         {TABS.map(({ key, label, icon: Icon }) => (
