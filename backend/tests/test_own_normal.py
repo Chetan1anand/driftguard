@@ -130,3 +130,39 @@ def test_new_team_one_day_at_three_times_the_usual_is_asked():
     from pipeline.own_normal import OwnNormal
     own = OwnNormal.learn(_days([2, 3, 2, 3, 3, 2, 3, 2, 3, 2, 3]))
     assert own.ask_owner(_days([9, 2, 3]))
+
+
+def _teach_and_check(kind, usual, sign, share, missing=None):
+    """20 ordinary records, then 20 in which a share carries the sign."""
+    from pipeline.own_normal import OwnNormal
+    from pipeline.signal_ingestion import SignalIngestionEngine
+    from models import RawSignal
+    def rows(n_sign):
+        out = []
+        for i in range(20):
+            d = {**usual, **(sign if i < n_sign else {})}
+            if missing and i % 5 == 4:
+                d.pop(missing)
+            out.append(RawSignal(signal_type=kind, source="invented", timestamp=datetime.utcnow(), data=d))
+        return SignalIngestionEngine().ingest_batch(out)
+    own = OwnNormal.learn(rows(0))
+    again = OwnNormal.from_dict(own.to_dict())
+    found = {c.pattern.value for c in own.compare(rows(round(20 * share)))}
+    assert found == {c.pattern.value for c in again.compare(rows(round(20 * share)))}
+    return found
+
+
+def test_a_mild_but_steady_sign_is_no_longer_invisible():
+    usual = dict(completion_rate=.9, behavioral_change=.5)
+    sign = dict(completion_rate=.99, behavioral_change=.1)
+    assert _teach_and_check(SignalType.TRAINING_COMPLETION, usual, sign, .25) == {"Compliance_Theater"}
+    assert _teach_and_check(SignalType.TRAINING_COMPLETION, usual, sign, .30, "completion_rate") == {"Compliance_Theater"}
+    assert _teach_and_check(SignalType.TRAINING_COMPLETION, usual, sign, 0) == set()
+    assert _teach_and_check(SignalType.TRAINING_COMPLETION, usual, sign, .05) == set()
+
+
+def test_a_normal_taught_before_the_repair_still_loads():
+    from pipeline.own_normal import OwnNormal
+    old = OwnNormal.learn(_days([20, 22, 24, 26, 28, 30] * 4)).to_dict()
+    old.pop("steady")
+    assert OwnNormal.from_dict(old).compare(_days([20, 22, 24, 26, 28, 30])) == []
