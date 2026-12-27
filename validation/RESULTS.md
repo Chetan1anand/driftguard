@@ -2,6 +2,12 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 358, evening · 27 December 2026 · repair R-003 made live: 12 to 14 of 16, unchanged
+
+**Not ready to use.** ChatGPT's hard test found two early drifts that could never be seen. Both are now seen, on invented data. Our 16 daily checks do not measure early drift, so their score is the same: 12 to 14 over 12 runs. ChatGPT's test as a whole is still failed: 225 of 324 drift conditions, against 127 before. Healthy busy teams are alerted slightly more often, 5.4% against 4.7%. [Full record](repair_shop/R-003.md)
+
+---
+
 ## Day 358, later · 27 December 2026 · repairs R-001 and R-002 made live: 12 to 14 of 16 over 12 runs
 
 **Not ready to use.** Same 12 sets of invented data as before the repair (date seeds 2026-12-25 to 2027-01-05).

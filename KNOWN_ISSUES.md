@@ -16,9 +16,15 @@ A new screen, **Team Check**, now lets an owner teach one team's normal and comp
 - Records must name their own kind (`signal_type`). Ordinary logs are not translated.
 - No person who runs a team has used the screen yet.
 
-## Two early drifts are missed completely
+## Early drift is still often missed
 
-Found on 27 December 2026 by a test ChatGPT designed. **Not repaired.** With complete records, quiet fear shown in 20% of related records, and compliance theater shown in 20% or 25%, were caught **0%** of the time. A fixed minimum in the detector is larger than the evidence these can ever give. Missing records make all early drift harder to catch. ([report](validation/studies/chatgpt-tests/REPORT.md))
+Found on 27 December 2026 by a [hard test ChatGPT designed](validation/studies/chatgpt-tests/REPORT.md). **Partly repaired** the same day ([record](validation/repair_shop/R-003.md)).
+
+- **Repaired:** with complete records, quiet fear in 20% of related records, and compliance theater in 20% or 25%, were caught 0% of the time. Now 100%, on invented data.
+- **ChatGPT's whole test is still failed:** 225 of 324 drift conditions pass, against 127 before. Overconfidence and hoarding did not improve.
+- **Healthy busy teams are alerted slightly more often:** 5.4% on average in that test, against 4.7% before, and up to 10%. The owner of every one is asked a question.
+- **Real false alerts could be higher.** Our invented healthy teams almost never show signs of quiet fear or compliance theater. Real offices may show them often.
+- A normal taught before this repair must be taught again to benefit.
 
 ## The latest repair has not been tested by anyone outside the Circle
 
@@ -44,7 +50,7 @@ Found on 25 December 2026 by our own test on invented data (Claude). An engineer
 - **Few records:** a holiday shutdown is wrongly alerted 3% to 16% of the time.
 - **Dismissed alarms and postponed updates** are missed too often: 71% to 88% and 68% to 83% caught, against a pass mark of 80%.
 - **Drift already present when normal is learned** is raised with the owner only 39% to 55% of the time.
-- **Early drift and messy data** remain weak. See [study S-001](validation/studies/S-001/REPORT.md).
+- **Early drift and messy data** remain weak; see above.
 
 Full results: [validation/RESULTS.md](validation/RESULTS.md).
 
