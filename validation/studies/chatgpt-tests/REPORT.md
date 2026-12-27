@@ -53,3 +53,82 @@ DriftGuard ignores any rise in evidence smaller than 0.12. The evidence in one q
 ## Files
 
 `test_001_repeat.py`, `dg_val_002_repeat.py` and `DG-VAL-002-repeat.csv` are Claude's. ChatGPT keeps its own scripts and raw results; its numbers here are as it reported them.
+
+---
+
+# ChatGPT's second check: before and after repair R-003 (DG-VAL-002-R1)
+
+27 December 2026 · commits `1328819` and `9dcc1a5` · seed 20261229 · invented data only
+
+**Not finished, and not passed.** ChatGPT ran four of its nine planned stages on both versions, with the same teams and its marks unchanged. Its answer came first; Claude then repeated the same four stages with other invented teams. This is **repeated by another seat, not independent validation**: both seats belong to the Circle.
+
+| | Before R-003 | After R-003 |
+|---|---|---|
+| ChatGPT: marks passed, of 76 | 29 | **49** |
+| Claude's repeat | 30 | **52** |
+
+The 76 marks are 72 drift conditions (80% or more) and 4 healthy busy-season conditions (5% or fewer).
+
+**How to read the tables:** percent caught, before → after. ChatGPT first, then Claude's repeat.
+
+**20% of whole records missing**
+
+| Drift | 20% of records | 25% | 30% |
+|---|---|---|---|
+| Fatigue | 77 → 77 / 81 → 81 | 93 → 93 / 94 → 94 | 98 → 98 / 96 → 96 |
+| Overconfidence | 60 → 60 / 53 → 53 | 77 → 77 / 80 → 80 | 86 → 86 / 91 → 91 |
+| Hurry | 39 → 68 / 46 → 71 | 72 → 82 / 68 → 81 | 84 → 87 / 85 → 89 |
+| Quiet fear | 43 → 95 / 45 → 96 | 85 → 99 / 83 → 100 | 100 → 100 / 96 → 100 |
+| Hoarding | 61 → 61 / 57 → 57 | 81 → 81 / 83 → 83 | 92 → 92 / 93 → 93 |
+| Compliance theater | 2 → 98 / 2 → 95 | 14 → 100 / 9 → 100 | 60 → 100 / 57 → 100 |
+
+**20% of entries missing**
+
+| Drift | 20% of records | 25% | 30% |
+|---|---|---|---|
+| Fatigue | 60 → 63 / 64 → 67 | 90 → 93 / 93 → 95 | 100 → 100 / 100 → 100 |
+| Overconfidence | 51 → 51 / 60 → 60 | 73 → 73 / 79 → 80 | 87 → 88 / 86 → 86 |
+| Hurry | 23 → 48 / 26 → 68 | 64 → 84 / 69 → 85 | 80 → 90 / 81 → 92 |
+| Quiet fear | 0 → 100 / 0 → 97 | 23 → 99 / 19 → 100 | 62 → 100 / 60 → 100 |
+| Hoarding | 45 → 48 / 40 → 44 | 65 → 65 / 68 → 69 | 78 → 78 / 80 → 81 |
+| Compliance theater | 0 → 71 / 0 → 65 | 0 → 92 / 0 → 96 | 6 → 99 / 3 → 98 |
+
+**Both missing**
+
+| Drift | 20% of records | 25% | 30% |
+|---|---|---|---|
+| Fatigue | 57 → 58 / 59 → 60 | 82 → 82 / 88 → 89 | 91 → 91 / 92 → 93 |
+| Overconfidence | 52 → 53 / 46 → 47 | 75 → 75 / 73 → 74 | 78 → 78 / 78 → 78 |
+| Hurry | 23 → 51 / 20 → 49 | 41 → 68 / 45 → 68 | 65 → 81 / 66 → 86 |
+| Quiet fear | 8 → 94 / 4 → 89 | 29 → 98 / 37 → 97 | 61 → 100 / 62 → 100 |
+| Hoarding | 39 → 41 / 44 → 45 | 60 → 61 / 57 → 58 | 70 → 70 / 68 → 70 |
+| Compliance theater | 0 → 63 / 0 → 58 | 3 → 82 / 3 → 86 | 5 → 95 / 15 → 90 |
+
+**Complete records** (Claude's repeat only; we do not have ChatGPT's figures for each drift)
+
+| Drift | 20% of records | 25% | 30% |
+|---|---|---|---|
+| Fatigue | 96 → 96 | 100 → 100 | 100 → 100 |
+| Overconfidence | 71 → 71 | 85 → 85 | 99 → 99 |
+| Hurry | 78 → 80 | 90 → 92 | 90 → 90 |
+| Quiet fear | 0 → 100 | 100 → 100 | 100 → 100 |
+| Hoarding | 74 → 74 | 92 → 92 | 94 → 94 |
+| Compliance theater | 0 → 100 | 0 → 100 | 100 → 100 |
+
+**Healthy busy teams wrongly alerted, before → after**
+
+| Stage | ChatGPT | Claude's repeat |
+|---|---|---|
+| Complete records | 6% → 6% | 7% → 7% |
+| 20% of records missing | 7% → 8% | 7% → 7% |
+| 20% of entries missing | 3% → 3% | 2% → 3% |
+| Both missing | 4% → 5% | 6% → 6% |
+
+- **Better:** quiet fear, compliance theater and hurry. Early hurry is still below the mark.
+- **Hardly changed:** overconfidence and hoarding, both often missed when the sign is mild.
+- **Slightly worse:** false alerts on healthy busy teams, by one team in 100 in some stages.
+- **Still a burden:** the owner of almost every healthy busy team is asked a question.
+- The two sets of figures differ by about 3 points on average. The largest gap was early hurry with entries missing: 48% and 68%. Five more sets of teams gave 48% to 63%, so this looks like chance.
+- No errors. The repair only adds a second way of finding drift, so it could not make any drift harder to catch.
+
+**Still to run, by ChatGPT:** five stages with 10% missing, seed 20261230, and the identical-input check. No new repair will be made until then.

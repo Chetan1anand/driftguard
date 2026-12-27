@@ -21,7 +21,7 @@ A new screen, **Team Check**, now lets an owner teach one team's normal and comp
 Found on 27 December 2026 by a [hard test ChatGPT designed](validation/studies/chatgpt-tests/REPORT.md). **Partly repaired** the same day ([record](validation/repair_shop/R-003.md)).
 
 - **Repaired:** with complete records, quiet fear in 20% of related records, and compliance theater in 20% or 25%, were caught 0% of the time. Now 100%, on invented data.
-- **ChatGPT's whole test is still failed:** 225 of 324 drift conditions pass, against 127 before. Overconfidence and hoarding did not improve.
+- **ChatGPT's whole test is still failed:** 225 of 324 drift conditions pass in Claude's repeat, against 127 before. In the four stages ChatGPT has run itself, 49 of 76 marks pass, against 29. Overconfidence and hoarding did not improve.
 - **Healthy busy teams are alerted slightly more often:** 5.4% on average in that test, against 4.7% before, and up to 10%. The owner of every one is asked a question.
 - **Real false alerts could be higher.** Our invented healthy teams almost never show signs of quiet fear or compliance theater. Real offices may show them often.
 - A normal taught before this repair must be taught again to benefit.
