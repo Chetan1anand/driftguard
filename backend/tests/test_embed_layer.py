@@ -189,10 +189,3 @@ def test_recommendations_list_and_decide_flow(client):
     log = client.get("/api/v1/ai-breach/recommendations/log/decisions?limit=50")
     assert log.status_code == 200
     assert any(e.get("id") == rec_id for e in log.json()["entries"])
-
-
-def test_collector_js_is_served(client):
-    r = client.get("/static/driftguard-collector.js")
-    assert r.status_code == 200
-    assert "javascript" in r.headers.get("content-type", "")
-    assert "DriftGuard" in r.text

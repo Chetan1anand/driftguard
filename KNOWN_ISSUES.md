@@ -4,17 +4,38 @@ What we know is wrong, so that no one relies on it by mistake.
 
 ## The AI Breach page scores individual people
 
-Found on 28 December 2026 by reading and running the code (Claude). **Not repaired.**
+Found on 28 December 2026 by reading and running the code (Claude). **Switched off the same day. Not yet reviewed by a human engineer.**
 
-DriftGuard's first rule is that no individual is profiled. The six-drift checks and Team Check work at the level of a team. The older **AI Breach** part of the app does not:
+DriftGuard's first rule is that no individual is profiled. The six-drift checks and Team Check work at the level of a team. The older **AI Breach** part of the app did not:
 
-- It keeps a running risk score for each `actor_id`, which can be a person. We sent it an invented email address, and it stored that address as given, scored it and flagged it.
+- It kept a running risk score for each `actor_id`, which can be a person. We sent it an invented email address, and it stored that address as given, scored it and flagged it.
 - We could read that score, and its history, **without signing in**. Sending events and calling the release of a quarantined user also needed no sign-in.
+- Whoever approved or rejected an alert stated their own role, and nothing checked it.
 - Its browser collector labels each user as a person unless told otherwise.
 
-**Until this is repaired:** do not use the AI Breach page, its routes or its browser collector with real people, and do not put this app where others can reach it.
+**What we did:** DriftGuard reads teams, not people. Every AI Breach route and the browser collector now refuse to answer, store nothing, and say that this does not mean all is well. The page shows only a notice. No setting turns them back on, and a test fails if any of them answers again.
 
-**To repair it:** require sign-in on every one of these routes, then either remove scoring of people or limit it to software agents. A human engineer reviews the result.
+**Still open:**
+
+- The old code is still here, switched off, so an engineer can review it. It should then be removed or limited to software agents, with sign-in.
+- Scores stored before today are not deleted by this change. Anyone who ran the app with real people should look in `backend/data/` and delete the audit, quarantine, approvals and classifier files.
+- Other copies, including the original project's site, are not changed by this.
+
+## "Breach probability" is not a probability
+
+Found on 28 December 2026 by reading the code (Claude). **Not repaired.**
+
+- The score comes from weights and starting values typed into the code. We found no test of it against real breaches.
+- The "confidence interval" is 0.15 divided by the square root of the number of alerts. It is not a statistical 95% interval.
+- The starting values differ tenfold from the archived plan: healthcare is 32% a year in the code and 3.2% in the plan.
+
+Read it only as an experimental score.
+
+## An entry left out of healthy records can hide a mild sign
+
+Found on 28 December 2026 by [test DG-359](validation/studies/DG-359/REPORT.md) (Claude). **Not repaired.**
+
+When earlier records never mention whether an alert was dismissed, alerts dismissed in 25% of access records are not noticed. When they say "not dismissed", they are. Both on invented data. Other entries may behave the same way.
 
 ## Only Team Check uses a team's own normal
 

@@ -132,3 +132,25 @@ The 76 marks are 72 drift conditions (80% or more) and 4 healthy busy-season con
 - No errors. The repair only adds a second way of finding drift, so it could not make any drift harder to catch.
 
 **Still to run, by ChatGPT:** five stages with 10% missing, seed 20261230, and the identical-input check. No new repair will be made until then.
+
+## The five remaining stages, run by Claude (28 December 2026)
+
+ChatGPT has not yet run these. Claude ran them first, with seed 20261230 and ChatGPT's marks unchanged, so there is nothing yet to compare them with. Versions `1328819` and `cf9d02e`, whose detector is the same as `9dcc1a5`.
+
+| | Before R-003 | After R-003 |
+|---|---|---|
+| Marks passed, five stages, of 95 | 34 | **63** |
+| With Claude's repeat of the first four, all nine, of 171 | 64 | **115** |
+
+**Still failed.** Drift conditions passed, of 15 for each drift:
+
+| Drift | Before | After |
+|---|---|---|
+| Quiet fear | 5 | 15 |
+| Compliance theater | 0 | 14 |
+| Fatigue | 12 | 12 |
+| Hurry | 3 | 9 |
+| Hoarding | 6 | 6 |
+| Overconfidence | 5 | 5 |
+
+Healthy busy teams were wrongly alerted 5% to 8% of the time in each stage, against a mark of 5%: 2 of 5 stages passed, against 3 before. The owner of every one was asked a question. No drift condition got worse. No errors. Results: `DG-VAL-002-R1-repeat-five-stages.csv`.

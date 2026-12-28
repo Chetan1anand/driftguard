@@ -269,18 +269,13 @@ import os
 
 _frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 
-# Always-on: serve the embeddable browser collector script. Works in
-# both dev and prod so any embedding host can pull it from the API.
-_COLLECTOR_JS = Path(__file__).resolve().parent / "sdk" / "driftguard-collector.js"
-
+# The browser collector is switched off: it recorded single people.
+# See KNOWN_ISSUES.md. The script stays in sdk/ for the engineer's review.
 @app.get("/static/driftguard-collector.js", include_in_schema=False)
 async def serve_collector_js():
-    from fastapi.responses import FileResponse
-    return FileResponse(
-        str(_COLLECTOR_JS),
-        media_type="application/javascript",
-        headers={"Cache-Control": "public, max-age=3600"},
-    )
+    from fastapi import HTTPException
+    from api.routes.ai_breach import SWITCHED_OFF
+    raise HTTPException(status_code=501, detail=SWITCHED_OFF)
 
 if _frontend_dist.exists() and os.environ.get("ENVIRONMENT") == "production":
     from fastapi.staticfiles import StaticFiles

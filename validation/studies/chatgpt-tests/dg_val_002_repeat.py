@@ -1,10 +1,10 @@
 """Repeat of DG-VAL-002. Design and pass marks: ChatGPT. Repeat: Claude. Invented data only.
 
-    python dg_val_002_repeat.py CODE_DIR SEED OUT.csv [hardest]    # "hardest" = only 20% of records and entries missing
+    python dg_val_002_repeat.py CODE_DIR SEED OUT.csv [hardest|five]    # "hardest" = only 20% of records and entries missing; "five" = the five stages with 10% missing
 """
 import sys,os,random,csv,asyncio,logging,warnings,time
 warnings.filterwarnings("ignore"); logging.disable(50)
-code,seed,out=sys.argv[1:4]; sub=len(sys.argv)>4; sys.argv=["x"]; code=os.path.abspath(code)
+code,seed,out=sys.argv[1:4]; hard="hardest" in sys.argv; five="five" in sys.argv; sys.argv=["x"]; code=os.path.abspath(code)
 sys.path[:0]=[code+"/backend",code+"/validation"]
 import business_test as bt, daily_scenarios as ds
 from datetime import datetime,timedelta
@@ -25,7 +25,7 @@ def sig(rows,r,rec=0,fld=0):
     return [RawSignal(signal_type=t,source="invented",timestamp=NOW-timedelta(hours=i),data={**{k:v for k,v in d.items() if not fld or r.random()>=fld},"team_id":"t"}) for i,(t,d) in enumerate(rows)]
 async def main():
     p=ds.PIPE; rows=[]; t0=time.time()
-    miss=[(.2,.2)] if sub else [(a,b) for a in(0,.1,.2) for b in(0,.1,.2)]
+    miss=[(.2,.2)] if hard else [(0,.1),(.1,0),(.1,.1),(.1,.2),(.2,.1)] if five else [(a,b) for a in(0,.1,.2) for b in(0,.1,.2)]
     cells=[(d,s) for d in bt.DRIFT for s in(.2,.25,.3)]+[("busy",0),("ordinary",0)]
     for rec,fld in miss:
         for name,s in cells:

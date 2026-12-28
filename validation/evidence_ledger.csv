@@ -115,3 +115,12 @@ DG-356-04-R3,2026-12-28,invented data,1 Does the tool work?,No credentials suppl
 DG-356-05-R3,2026-12-28,invented data,1 Does the tool work?,Incomplete connection details (run again),ChatGPT,Claude,"Error, never demo",501; no events,pass,no,waiting
 DG-356-06-R3,2026-12-28,invented data,1 Does the tool work?,Unsupported system (run again),ChatGPT,Claude,400,400,pass,no,waiting
 DG-356-07-R3,2026-12-28,invented data,1 Does the tool work?,Real connection with nothing to report (run again),ChatGPT,Claude,Genuine empty result,not run: connections switched off,not run,no,waiting
+DG-359-01,2026-12-28,invented data,1 Does the tool work?,"Normal work, own normal taught, 1,000 records: fatigue named",ChatGPT,Claude,5% or fewer,0 of 100,pass,no,waiting
+DG-359-02,2026-12-28,invented data,1 Does the tool work?,"Threefold work, checks kept up, own normal taught: fatigue named",ChatGPT,Claude,5% or fewer,0 of 100; owner asked 100 of 100,pass,no,waiting
+DG-359-03,2026-12-28,invented data,1 Does the tool work?,"Weak checks in 25% of reviews: fatigue named",ChatGPT,Claude,80% or more,100 of 100,pass,no,waiting
+DG-359-04,2026-12-28,invented data,1 Does the tool work?,"Weak checks in 25% of reviews, 15% of records missing: fatigue named",ChatGPT,Claude,80% or more,100 of 100,pass,no,waiting
+DG-359-05,2026-12-28,invented data,1 Does the tool work?,"Checks return to normal: fatigue score falls",ChatGPT,Claude,80% or more,100 of 100,pass,no,waiting
+DG-359-X1,2026-12-28,invented data,1 Does the tool work?,"Alerts dismissed unread in 25% of access records, healthy records leave the entry out",Claude,Claude,No mark set; reported apart,0 of 100 caught,not judged,yes,waiting
+DG-359-X2,2026-12-28,invented data,1 Does the tool work?,"Healthy hospital security team on fixed limits: fatigue named",Claude,Claude,No mark set; reported apart,100 of 100,not judged,no,waiting
+CL-359-R1,2026-12-28,invented data,1 Does the tool work?,"DG-VAL-002-R1, five remaining stages, seed 20261230: marks passed",ChatGPT,Claude,95 of 95,63 of 95 (34 before),fail,no,waiting
+PI-359-03,2026-12-28,invented data,1 Does the tool work?,"AI Breach part of the app after the switch-off: every route and the browser collector refuse, and nothing is stored",Claude,Claude,501 on every route,501 on every route,pass,no,waiting

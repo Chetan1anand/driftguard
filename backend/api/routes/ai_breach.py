@@ -1,5 +1,9 @@
 """AI Breach API — endpoints for the AI-era breach surface.
 
+SWITCHED OFF on 28 December 2026: every route below answers 501.
+This part keeps a risk score for single people and asks for no sign-in.
+DriftGuard reads teams, not people. See KNOWN_ISSUES.md.
+
 Routes:
   GET  /api/v1/ai-breach/patterns           List the seven AI breach pattern definitions
   POST /api/v1/ai-breach/scan               Run all detectors over a batch of signals
@@ -16,7 +20,7 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
-from fastapi import APIRouter, Body, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -64,7 +68,19 @@ from engine.learned_classifier import LearnedClassifier
 from engine.tenant_config import TenantApproverConfig
 
 
-router = APIRouter(prefix="/ai-breach", tags=["AI Breach"])
+SWITCHED_OFF = (
+    "Switched off: this part of DriftGuard scored individual people. "
+    "DriftGuard reads teams, not people. Nothing was checked or stored, "
+    "and this does not mean all is well."
+)
+
+
+def _switched_off() -> None:
+    """Runs before every route here. No setting turns it back on: that needs a reviewed code change."""
+    raise HTTPException(status_code=501, detail=SWITCHED_OFF)
+
+
+router = APIRouter(prefix="/ai-breach", tags=["AI Breach"], dependencies=[Depends(_switched_off)])
 
 # Module-level forecaster — keeps a 24h rolling buffer per process.
 # In a multi-worker deployment this would move to Redis; for the demo
