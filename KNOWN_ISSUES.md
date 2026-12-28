@@ -37,6 +37,12 @@ Found on 28 December 2026 by [test DG-359](validation/studies/DG-359/REPORT.md) 
 
 When earlier records never mention whether an alert was dismissed, alerts dismissed in 25% of access records are not noticed. When they say "not dismissed", they are. Both on invented data. Other entries may behave the same way.
 
+## Business measures are only partly built
+
+We treat healthcare as a business, so the clinical signs were retired on 28 December 2026. The first business measure, skipped checks, passed [our own test](validation/studies/BM-001/REPORT.md) but has not faced hidden cases from another seat. It misses most mild rises in a small office. Bank details changed without a call-back, warnings overridden without a check, late reports and checklists without evidence are proposed and **not yet built or tested**.
+
+In a very small team, even team numbers can point to one person. DriftGuard does not yet guard against this.
+
 ## Only Team Check uses a team's own normal
 
 Found on 26 December 2026 (Claude). **Partly repaired** on 27 December 2026.
