@@ -202,6 +202,6 @@ Requirements:
 ## 10. Support & next steps
 
 - API reference: served live at `https://driftguard-api-mbdj.onrender.com/docs` (FastAPI Swagger)
-- Architecture & governance details: [BUSINESS_PLAN.md](BUSINESS_PLAN.md), Appendices H–N
+- Architecture & governance details: [archived April 2026 plan](archive/BUSINESS_PLAN_2026-04.md), Appendices H–N (its business claims are out of date)
 - Contribution guide: [CONTRIBUTING.md](DriftGuard/CONTRIBUTING.md)
 - License: [LICENSE](DriftGuard/LICENSE)
