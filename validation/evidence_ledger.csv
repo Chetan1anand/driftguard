@@ -89,3 +89,5 @@ R3-358-01,2026-12-27,invented data,1 Does the tool work?,"Separate copy, repair 
 R3-358-02,2026-12-27,invented data,1 Does the tool work?,"Separate copy, repair R-003: all of DG-VAL-002, new seeds",ChatGPT,Claude,Every condition,225 of 324 drift (127 before); 10 of 18 busy season (13 before),fail,no,waiting
 CG-358-03,2026-12-27,invented data,1 Does the tool work?,"DG-VAL-002-R1, four of nine stages, before and after repair R-003: marks passed",ChatGPT,ChatGPT,76 of 76,49 of 76 (29 before); not finished,fail,no,waiting
 CG-358-03-R,2026-12-27,invented data,1 Does the tool work?,"DG-VAL-002-R1, the same four stages, repeated: marks passed",ChatGPT,Claude,76 of 76,52 of 76 (30 before),fail,no,waiting
+PI-359-01,2026-12-28,invented data,1 Does the tool work?,"AI Breach part of the app: no risk score is kept for a named person",Claude,Claude,No score for a person,"An invented email address was stored, scored and flagged",fail,no,waiting
+PI-359-02,2026-12-28,invented data,1 Does the tool work?,"AI Breach part of the app: sign-in needed to send events or read scores",Claude,Claude,Refused without sign-in,Allowed without sign-in,fail,no,waiting

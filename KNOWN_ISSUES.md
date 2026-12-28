@@ -2,6 +2,20 @@
 
 What we know is wrong, so that no one relies on it by mistake.
 
+## The AI Breach page scores individual people
+
+Found on 28 December 2026 by reading and running the code (Claude). **Not repaired.**
+
+DriftGuard's first rule is that no individual is profiled. The six-drift checks and Team Check work at the level of a team. The older **AI Breach** part of the app does not:
+
+- It keeps a running risk score for each `actor_id`, which can be a person. We sent it an invented email address, and it stored that address as given, scored it and flagged it.
+- We could read that score, and its history, **without signing in**. Sending events and calling the release of a quarantined user also needed no sign-in.
+- Its browser collector labels each user as a person unless told otherwise.
+
+**Until this is repaired:** do not use the AI Breach page, its routes or its browser collector with real people, and do not put this app where others can reach it.
+
+**To repair it:** require sign-in on every one of these routes, then either remove scoring of people or limit it to software agents. A human engineer reviews the result.
+
 ## Only Team Check uses a team's own normal
 
 Found on 26 December 2026 (Claude). **Partly repaired** on 27 December 2026.

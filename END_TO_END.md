@@ -327,7 +327,7 @@ What just happened, end to end:
 ## Part 6 — Where to dig deeper
 
 - **API reference** — Swagger at `/docs` (live in every deployment)
-- **Architecture & every "honest gap"** — [BUSINESS_PLAN.md](BUSINESS_PLAN.md) appendices H → N
+- **Architecture & every "honest gap"** — [archived April 2026 plan](archive/BUSINESS_PLAN_2026-04.md) appendices H → N (its business claims are out of date)
 - **Pattern definitions** — [backend/core/ai_drift_patterns.py](backend/core/ai_drift_patterns.py)
 - **Detection logic** — [backend/engine/ai_breach_detector.py](backend/engine/ai_breach_detector.py)
 - **Audit chain + anchors + receipts** — [backend/engine/ai_breach_governance.py](backend/engine/ai_breach_governance.py)

@@ -3,8 +3,8 @@ AI-ERA DRIFT PATTERNS — sits ON TOP of the immutable 6 human-drift patterns.
 ============================================================================
 
 Where `drift_patterns.py` covers the human-state breach surface, this module
-covers the AI-replacement breach surface defined in BUSINESS_PLAN.md
-Appendix F.2 (the seven AI-era breach classes).
+covers the AI-replacement breach surface defined in
+archive/BUSINESS_PLAN_2026-04.md Appendix F.2 (the seven AI-era breach classes).
 
 The human framework is sacred and untouched. AI patterns are additive:
 they extend the same probability + severity + NIST-mapping pipeline to

@@ -25,7 +25,9 @@ It is designed to notice six human habits that can lead to security mistakes, so
 | **Hoarding** | Access and authority accumulating beyond role requirements |
 | **Compliance Theater** | High audit scores coexisting with elevated breach indicators |
 
-DriftGuard can compare each team with its own normal. In the app, the **Team Check** screen does this. The other screens use fixed limits, which alert most healthy teams, unless a normal has been taught. It reads patterns at the level of the organization, not the individual, and people decide what a signal means.
+DriftGuard can compare each team with its own normal. In the app, the **Team Check** screen does this. The other screens use fixed limits, which alert most healthy teams, unless a normal has been taught. Team Check reads patterns at the level of the team, not the individual, and people decide what a signal means. One older part of the app [does score individuals](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people); do not use it with real people.
+
+We start with healthcare as a business: billing, front office and record security. DriftGuard is not for patient care.
 
 ---
 
@@ -112,7 +114,7 @@ DriftGuard has not yet been shown to reduce breaches in a real organization. **O
 
 ### Would You Help Us Find Out?
 
-**Read our [one-page invitation](INVITATION.md).**
+**Read our [one-page invitation](INVITATION.md)** and our [two-page plan](BUSINESS_PLAN.md).
 
 We invite researchers in security and human behavior to run one small, independent test on synthetic data, with success and failure both defined before it begins. How the test is run is the researcher's call. Contact: doctorchetan1@gmail.com
 
@@ -205,7 +207,7 @@ Add your own by uploading a YAML configuration file through the API or dashboard
 
 These are the rules DriftGuard is designed to follow. The code does not yet fully enforce all of them. See [Privacy promises not yet kept by the code](KNOWN_ISSUES.md#privacy-promises-not-yet-kept-by-the-code).
 
-- **No individual profiling** — detections are organizational-level only
+- **No individual profiling** — detections are meant to be organizational-level only. **The AI Breach part of the app breaks this rule today**: see [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people)
 - **Identifiers pseudonymized at ingestion** — known identifier fields are hashed before storage or classification. This is not anonymization: someone with a list of names could match them
 - **Data retention configured, not enforced** — the setting accepts 180 days at most, but nothing deletes old data automatically
 - **Human review for Critical alerts** — no automated escalation without human approval
