@@ -6,6 +6,8 @@ Newest first. Invented data only. Failures stay listed until they are repaired a
 
 **Not ready to use.** This is the top of the range we already knew, 12 to 14 of 16, and not an improvement. Today's invented data is one of the 12 sets already counted in that range, so today's score adds nothing new.
 
+**All 12 sets, run again after last night's repair (R-003):** still 12 to 14 of 16. Two published ranges had moved, and the public pages now say so: busy-season false alerts are 3% to 17% (we had said 16%), and the owner is asked about drift already present 37% to 50% of the time (we had said 39% to 55%).
+
 ```
 Business scenarios · 2026-12-28 · invented data · 100 teams per line · each team compared with its own normal
 
