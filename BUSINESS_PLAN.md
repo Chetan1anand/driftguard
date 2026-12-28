@@ -26,7 +26,7 @@ All results are on invented data. The Circle both repaired and tested it.
 |---|---|
 | Our 16 daily checks | 12 to 14 pass, over 12 runs |
 | Healthy teams wrongly alerted in ordinary weeks | 1% to 10%. Our limit is 10% |
-| Healthy teams wrongly alerted in a busy season | 3% to 16%: **over our limit in some runs** |
+| Healthy teams wrongly alerted in a busy season | 3% to 17%: **over our limit in some runs** |
 | A hard test designed by ChatGPT, one of our AI seats | **Failed:** 225 of 324 drift conditions pass |
 | Three sets of hidden cases for the record-opening repair | **None passed.** It was changed after each; no fresh set yet |
 | Does it help people? | Not yet measured |

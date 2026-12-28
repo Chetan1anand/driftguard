@@ -2,6 +2,51 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 359 · 28 December 2026 · detector unchanged since last night: 14 of 16 checks passed
+
+**Not ready to use.** This is the top of the range we already knew, 12 to 14 of 16, and not an improvement. Today's invented data is one of the 12 sets already counted in that range, so today's score adds nothing new.
+
+**All 12 sets, run again after last night's repair (R-003):** still 12 to 14 of 16. Two published ranges had moved, and the public pages now say so: busy-season false alerts are 3% to 17% (we had said 16%), and the owner is asked about drift already present 37% to 50% of the time (we had said 39% to 55%).
+
+```
+Business scenarios · 2026-12-28 · invented data · 100 teams per line · each team compared with its own normal
+
+1. Healthy teams wrongly given an alert (pass: 10% or fewer)
+   Ordinary weeks                         6%  pass   Overconfidence 4%, Hoarding 2%   (owner asked 2%)
+   Busy season                           10%  pass   Hurry 6%, Hoarding 3%, Overconfidence 1%   (owner asked 100%)
+   New staff                              3%  pass   Hoarding 2%, Overconfidence 1%   (owner asked 1%)
+   Incident handled openly                5%  pass   Overconfidence 3%, Hoarding 2%   (owner asked 1%)
+   Holiday shutdown, few records          4%  pass   Overconfidence 3%, Hurry 1%
+
+2. Breach-like stories caught and named (pass: 80% or more, sign in half the related records)
+   Rushed password resets by phone       91%  pass   Hurry
+   Fake invoice pushed through           95%  pass   Hurry
+   Former staff keep their logins        97%  pass   Hoarding
+   Records opened outside the role       87%  pass   Hoarding
+   Far more records opened, same role    99%  pass   Hoarding   (alert 5%, otherwise the owner was asked)
+   Alarms dismissed unread               79%  FAIL   Fatigue
+   Bad link clicked, not reported       100%  pass   Quiet_Fear
+   Updates put off, just this once       82%  pass   Overconfidence
+   Perfect training scores only         100%  pass   Compliance_Theater
+
+3. Drift that grows slowly, from none to 60% of records over 10 weeks (pass: 80% or more caught by week 10)
+   Normal stays fixed                             100%  pass   typical week caught: 3
+   Normal updates itself weekly (for comparison)   89%         typical week caught: 3
+
+4. Drift already present while normal is being learned (pass: owner is asked about it 80% or more)
+   Owner is asked                        47%  FAIL
+
+14 of 16 checks passed
+```
+
+**A fault these checks do not measure.** The older AI Breach part of the app keeps risk scores for individual people, by name, and does not ask for a sign-in. Found today by running it with an invented address. Not repaired. See [Known Issues](../KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people).
+
+**No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
+
+**Words:** the long April plan is archived and a [two-page plan](../BUSINESS_PLAN.md) takes its place (pull request [21](https://github.com/Chetan1anand/driftguard/pull/21)).
+
+---
+
 ## Day 358, evening · 27 December 2026 · repair R-003 made live: 12 to 14 of 16, unchanged
 
 **Not ready to use.** ChatGPT's hard test found two early drifts that could never be seen. Both are now seen, on invented data. Our 16 daily checks do not measure early drift, so their score is the same: 12 to 14 over 12 runs. ChatGPT's test as a whole is still failed: 225 of 324 drift conditions, against 127 before. Healthy busy teams are alerted slightly more often, 5.4% against 4.7%. [Full record](repair_shop/R-003.md)

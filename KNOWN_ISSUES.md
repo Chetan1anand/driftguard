@@ -57,13 +57,13 @@ Found on 25 December 2026 by our own test on invented data (Claude). An engineer
 - **Missing values were read as zero,** which looked like drift.
 - **A team with no incidents was read as hiding them.**
 
-**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, 27 December 2026)
+**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, repeated on 28 December 2026)
 
-- **Busy seasons** are still sometimes read as drift: 3% to 16% of healthy teams wrongly alerted (before the repair, 33% to 48%). The owner is asked almost every time.
+- **Busy seasons** are still sometimes read as drift: 3% to 17% of healthy teams wrongly alerted (before the repair, 33% to 48%). The owner is asked almost every time.
 - **Someone with proper access opening three to four times the usual** leads to a question, not an alert. The numbers cannot tell honest extra work from snooping, so the owner must take the question seriously. Only extreme openings raise an alert.
 - **Few records:** a holiday shutdown is wrongly alerted 3% to 16% of the time.
 - **Dismissed alarms and postponed updates** are missed too often: 71% to 88% and 68% to 83% caught, against a pass mark of 80%.
-- **Drift already present when normal is learned** is raised with the owner only 39% to 55% of the time.
+- **Drift already present when normal is learned** is raised with the owner only 37% to 50% of the time.
 - **Early drift and messy data** remain weak; see above.
 
 Full results: [validation/RESULTS.md](validation/RESULTS.md).
