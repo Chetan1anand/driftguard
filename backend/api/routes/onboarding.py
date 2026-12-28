@@ -75,7 +75,7 @@ async def get_available_domains():
             {
                 "id": "healthcare",
                 "name": "Healthcare",
-                "description": "Epic EMR, EHR access patterns, clinical incident reporting. HIPAA-compliant.",
+                "description": "Billing, claims, front office and record security. Not patient care.",
                 "icon": "🏥",
             },
             {

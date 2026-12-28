@@ -139,11 +139,11 @@ class EpicEMRConnector(BaseConnector):
 
             # Extract agent info (without PII — only role/department)
             agents = resource.get("agent", [])
-            dept = "clinical"
+            dept = "unknown"
             for agent in agents:
                 role_coding = agent.get("role", [{}])[0].get("coding", [{}])
                 if role_coding:
-                    dept = role_coding[0].get("display", "clinical")
+                    dept = role_coding[0].get("display", "unknown")
                     break
 
             # Determine signal type from FHIR audit event type

@@ -1,71 +1,79 @@
-# DriftGuard Domain Configuration — Healthcare
-# Primary vertical. HIPAA-compliant data handling required.
-# Highest drift risk: Fatigue and Hurry due to clinical workload pressure.
+# DriftGuard Domain Configuration — Healthcare as a business
+# Billing, claims, front office and record security. Not patient care.
+# Rule: observe the workflow, never judge the worker.
+# These entries describe what to collect. Only the ones marked "read today" are used by the detector.
 
 domain: healthcare
-display_name: Healthcare
+display_name: Healthcare (business office)
 description: >
-  Healthcare organizations including hospitals, clinics, and health systems.
-  Covers Epic EMR access, EHR patterns, prescription workflows, clinical
-  incident reporting. HIPAA-compliant data handling is mandatory.
+  The business side of healthcare: billing, claims, scheduling, front office and
+  record security. Reads teams, never individuals. Uses no treatment, diagnosis,
+  prescription or patient-outcome information.
 
 signals:
-  - type: emr_access_logs
-    maps_to: [Fatigue, Overconfidence]
-    nist_controls: [AU-6, AC-2]
-    description: Epic EMR access patterns — who accessed which patient records, when, frequency
-    source_connector: epic_emr
-
-  - type: ehr_access_patterns
-    maps_to: [Hoarding, Overconfidence]
-    nist_controls: [AC-2, CA-7]
-    description: Electronic Health Record access breadth and retention patterns
-    source_connector: epic_emr
-
-  - type: prescription_approval_chains
-    maps_to: [Hurry, Fatigue]
+  - type: billing_check_completion
+    maps_to: [Hurry]
     nist_controls: [AU-6, IR-6]
-    description: Prescription approval workflows — time to approve, override frequency
+    description: Share of claims and payments released without the required check (read today, study BM-001)
+    source_connector: custom
+
+  - type: payment_detail_changes
+    maps_to: [Hurry, Overconfidence]
+    nist_controls: [AC-2, AU-6]
+    description: Share of vendor bank-detail changes made without a call-back (proposed, not yet tested)
+    source_connector: custom
+
+  - type: billing_review_patterns
+    maps_to: [Fatigue]
+    nist_controls: [AU-6, CA-7]
+    description: Reviews that become very short and never vary (read today)
+    source_connector: custom
+
+  - type: warning_overrides
+    maps_to: [Overconfidence]
+    nist_controls: [AC-2, AU-6]
+    description: Share of system warnings overridden with no check written down (proposed, not yet tested)
+    source_connector: custom
+
+  - type: late_problem_reports
+    maps_to: [Quiet_Fear]
+    nist_controls: [IR-6]
+    description: Problems found another way and reported late (proposed; the hardest to measure fairly)
+    source_connector: custom
+
+  - type: record_access
+    maps_to: [Hoarding]
+    nist_controls: [AC-2, CA-7]
+    description: Access kept after a job change, and records opened outside the role (read today)
     source_connector: epic_emr
 
-  - type: clinical_incident_reporting
-    maps_to: [Quiet_Fear, Compliance_Theater]
-    nist_controls: [IR-6, CA-7]
-    description: Clinical incident reports — frequency, narrative depth, escalation patterns
-    source_connector: custom
-
-  - type: audit_review_patterns
-    maps_to: [Fatigue, Compliance_Theater]
-    nist_controls: [AU-6, CA-7]
-    description: HIPAA audit review completion, variance in outcomes, reviewer engagement
-    source_connector: custom
-
-  - type: incident_response_times
-    maps_to: [Hurry, Quiet_Fear]
-    nist_controls: [IR-6]
-    description: Time from detection to action, escalation frequency, silence duration
+  - type: checklist_evidence
+    maps_to: [Compliance_Theater]
+    nist_controls: [CA-7, AT-2]
+    description: Share of completed checklists with no evidence behind them (proposed, not yet tested)
     source_connector: custom
 
   - type: training_completion
-    maps_to: [Compliance_Theater, Fatigue]
+    maps_to: [Compliance_Theater]
     nist_controls: [AT-2, AU-6]
-    description: HIPAA training completion rates, repeat failures, behavioral change
+    description: Privacy and security training completed while habits stay the same (read today)
     source_connector: custom
 
-priority_controls: [AU-6, IR-6, CA-7]
+priority_controls: [AU-6, IR-6, AC-2]
 alert_sensitivity: balanced
 response_delivery: [dashboard, email]
 
 compliance:
+  # Settings asked for, not proof of compliance. See KNOWN_ISSUES.md.
   hipaa_compliant: true
   audit_trail_required: true
   phi_anonymization: true
 
 highest_drift_risks:
-  - Fatigue
   - Hurry
+  - Hoarding
 
 risk_notes: >
-  Clinical workload pressure creates the highest Fatigue and Hurry risk
-  in any industry. Alert overload from EMR systems compounds the problem.
-  Quiet Fear is elevated due to reporting culture in clinical environments.
+  A starting assumption, not a finding. Billing deadlines may lead to skipped checks,
+  and access may be kept after a job change. Each team is compared with its own normal,
+  never with a healthcare average.

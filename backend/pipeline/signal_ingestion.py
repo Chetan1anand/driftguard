@@ -168,6 +168,11 @@ class SignalIngestionEngine:
             "approval_window_hours": "approval_window_hours",
             "high_risk_action": "high_risk",
         })
+        # Who did the required check: "person", "automatic" or "none". An approved
+        # automatic check is a check. Any other word is not guessed at.
+        done = {"person": True, "automatic": True, "none": False}.get(str(data.get("check_by") or "").strip().lower())
+        if done is not None:
+            out["validation_complete"] = done
         if "approval_window_hours" in out:
             out["compressed_window"] = out["approval_window_hours"] < 4
         return out

@@ -40,6 +40,12 @@ MIN_FAR_DAYS = 2    # moderate rises on fewer days than this are left alone
 SELDOM = 0.10       # and so are rises this team's own past would explain more often than this
 FEW_NORMAL, FEW_RECENT = 20, 6  # with fewer access records than this, ask the owner
 FAR_ONE_DAY = 2.5   # with few records, one day this far above the usual is worth a question
+# Skipped checks (study BM-001): the share of items released without the required check.
+# It describes the workflow, never a worker.
+CHECKS_KNOWN = 30     # items needed in each period before the two shares are compared
+CHECKS_RISE, CHECKS_TIMES = 0.03, 1.75  # smallest rise, and how many times the usual share
+CHECKS_Z = 3.0        # certainty needed
+CHECKS_GONE = 0.90    # nearly every item: ask whether an automatic check took over
 TEAM_WIDE = 1.7     # when even the quietest records rise this much, the whole team has moved
 REACH = {"unique_resources": "different records", "access_frequency": "records"}
 
@@ -147,6 +153,12 @@ def _known_and_seen(signals: List[ProcessedSignal], pattern: P) -> Dict[str, Lis
     return out
 
 
+def _checks(signals: List[ProcessedSignal]) -> Tuple[int, int]:
+    """Items released without the required check, and items where this is known."""
+    known = [s.features["validation_complete"] for s in signals if isinstance(s.features.get("validation_complete"), bool)]
+    return known.count(False), len(known)
+
+
 def _strengths(signals: List[ProcessedSignal], pattern: P) -> Dict[str, List[float]]:
     out: Dict[str, List[float]] = defaultdict(list)
     for s in signals:
@@ -169,13 +181,15 @@ class OwnNormal:
     middle: Dict[str, float] = field(default_factory=dict)
     reach_known: int = 0  # access records the normal was learned from
     far_share: float = 0.0  # how often this team already had a much busier day, never taken as zero
+    checks: Tuple[int, int] = (0, 0)  # items released unchecked, and items where this was known
 
     def to_dict(self) -> Dict:
         """Averages and counts only: no record is kept."""
         return {"by_pattern": {p.value: {k: list(v) for k, v in kinds.items()} for p, kinds in self.by_pattern.items()},
                 "steady": {p.value: {k: list(v) for k, v in kinds.items()} for p, kinds in self.steady.items()},
                 "questions": self.questions, "reach": {k: list(v) for k, v in self.reach.items()},
-                "middle": self.middle, "reach_known": self.reach_known, "far_share": self.far_share}
+                "middle": self.middle, "reach_known": self.reach_known, "far_share": self.far_share,
+                "checks": list(self.checks)}
 
     @classmethod
     def from_dict(cls, d: Dict) -> "OwnNormal":
@@ -183,7 +197,8 @@ class OwnNormal:
                    # a normal taught before repair R-003 has no "steady" part: the first way still works
                    steady={P(p): {k: tuple(v) for k, v in kinds.items()} for p, kinds in d.get("steady", {}).items()},
                    questions=list(d["questions"]), reach={k: tuple(v) for k, v in d["reach"].items()},
-                   middle=dict(d["middle"]), reach_known=d["reach_known"], far_share=d["far_share"])
+                   middle=dict(d["middle"]), reach_known=d["reach_known"], far_share=d["far_share"],
+                   checks=tuple(d.get("checks", (0, 0))))
 
     @classmethod
     def learn(cls, signals: List[ProcessedSignal]) -> "OwnNormal":
@@ -208,6 +223,7 @@ class OwnNormal:
             if len(vals) >= MIN_NORMAL:
                 me.middle[key] = float(np.median(vals))
                 me.reach[key] = (float(np.percentile(vals, 10)), float(np.percentile(vals, 90)))
+        me.checks = _checks(signals)
         far, seen = me._far_days(signals)
         me.far_share = (far + 1) / (seen + 2)
         return me
@@ -300,6 +316,22 @@ class OwnNormal:
             return (together, best[1], best[2])
         return None
 
+    def _checks_skipped(self, signals: List[ProcessedSignal]) -> Tuple[float, float, str] | None:
+        """More items than usual released without the required check: (certainty, rise, words)."""
+        (was, n), (now, m) = self.checks, _checks(signals)
+        if n < CHECKS_KNOWN or m < CHECKS_KNOWN:
+            return None
+        usual, recent = (was + NEVER_ZERO) / (n + 2 * NEVER_ZERO), now / m
+        both = (was + now + NEVER_ZERO) / (n + m + 2 * NEVER_ZERO)
+        rise = recent - usual
+        z = rise / float(np.sqrt(max(both * (1 - both), 1e-9) * (1 / n + 1 / m)))
+        if rise < CHECKS_RISE or recent < CHECKS_TIMES * usual or z < CHECKS_Z:
+            return None
+        words = f"{recent:.0%} of items were released without the required check. This team's usual is {was / n:.0%}."
+        if recent >= CHECKS_GONE:
+            words += " Has an approved automatic check taken over? If so, please record it."
+        return z, rise, words
+
     def compare(self, signals: List[ProcessedSignal]) -> List[DriftClassification]:
         found = []
         extreme = self._extreme(signals)
@@ -328,6 +360,17 @@ class OwnNormal:
                     reasoning=f"{len(extreme)} day(s) with records opened far beyond this team's usual. A person should look before anything is concluded.",
                     requires_human_review=True,
                 ))
+            skipped = self._checks_skipped(signals) if pattern is P.HURRY else None
+            if skipped and (best is None or skipped[1] >= CHECKS_GONE):
+                z, change, words = skipped
+                found.append(DriftClassification(
+                    pattern=pattern, confidence=round(float(min(0.4 + 0.08 * (z - CHECKS_Z) + change, 1.0)), 4),
+                    severity=Severity(4 if change >= .6 else 3 if change >= .15 else 2),
+                    signals_used=[s.id for s in signals if s.features.get("validation_complete") is False][:20],
+                    nist_controls_at_risk=list(DRIFT_PATTERNS[pattern].nist_controls_at_risk),
+                    temporal_weight=1.0, reasoning=words, requires_human_review=True,
+                ))
+                continue
             if best is None:
                 continue
             z, change, kind = best

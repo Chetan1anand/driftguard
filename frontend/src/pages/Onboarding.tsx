@@ -25,7 +25,7 @@ const STEPS = [
 ]
 
 const DOMAINS = [
-  { id: 'healthcare', name: 'Healthcare', desc: 'HIPAA-aware clinical monitoring' },
+  { id: 'healthcare', name: 'Healthcare', desc: 'Billing, front office and record security' },
   { id: 'finance', name: 'Finance', desc: 'SOX/PCI DSS compliance' },
   { id: 'government', name: 'Government', desc: 'FedRAMP/FISMA alignment' },
   { id: 'retail', name: 'Retail', desc: 'PCI DSS retail monitoring' },

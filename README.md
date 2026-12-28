@@ -192,7 +192,7 @@ curl -X POST http://localhost:8000/api/v1/integrations/webhook \
 
 Pre-built YAML configurations for 6 industry verticals:
 
-- **Healthcare** — HIPAA/HITECH, Epic EMR integration, clinical signal mapping
+- **Healthcare** — as a business: billing, claims, front office and record security. Not patient care
 - **Finance** — SOX/PCI DSS, trading desk monitoring, audit resistance detection
 - **Government** — FedRAMP/FISMA, clearance-aware thresholds
 - **Retail** — PCI DSS, seasonal pattern awareness
@@ -207,6 +207,7 @@ Add your own by uploading a YAML configuration file through the API or dashboard
 
 These are the rules DriftGuard is designed to follow. The code does not yet fully enforce all of them. See [Privacy promises not yet kept by the code](KNOWN_ISSUES.md#privacy-promises-not-yet-kept-by-the-code).
 
+- **Observe the workflow, never judge the worker** — an alert says where a team's process may need support, not whom to blame (proposed by the ChatGPT seat, 28 December 2026)
 - **No individual profiling** — detections are meant to be organizational-level only. The AI Breach part of the app broke this rule and has been switched off since 28 December 2026: see [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people)
 - **Identifiers pseudonymized at ingestion** — known identifier fields are hashed before storage or classification. This is not anonymization: someone with a list of names could match them
 - **Data retention configured, not enforced** — the setting accepts 180 days at most, but nothing deletes old data automatically
