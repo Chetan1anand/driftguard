@@ -1,4 +1,4 @@
-/* Switched off on 28 December 2026: this page scored individual people. See KNOWN_ISSUES.md. */
+/* Switched off on 29 December 2026: this page scored individual people. See KNOWN_ISSUES.md. */
 export default function AIBreach() {
   return (
     <div className="max-w-xl mx-auto py-16 text-center">

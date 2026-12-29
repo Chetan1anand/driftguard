@@ -127,3 +127,32 @@ PI-359-03,2026-12-28,invented data,1 Does the tool work?,"AI Breach part of the 
 BM-001-H,2026-12-28,invented data,1 Does the tool work?,"Billing teams, 1,000 items: three healthy cases wrongly given a Hurry alert, after the change",ChatGPT and Claude,Claude,5% or fewer in each,"0, 0 and 0 of 100 (0, 0 and 100 before)",pass,no,waiting
 BM-001-D,2026-12-28,invented data,1 Does the tool work?,"Billing teams, 1,000 items: checks skipped on 25% and 10% of items, after the change",ChatGPT and Claude,Claude,80% or more in each,100 and 100 of 100 (100 and 0 before),pass,no,waiting
 BM-001-S,2026-12-28,invented data,1 Does the tool work?,"Small billing teams, 120 items: checks skipped on 10% of items",Claude,Claude,No mark set; reported apart,24 of 100 (0 before),not judged,yes: often missed,waiting
+BS-360-01,2026-12-29,invented data,1 Does the tool work?,Healthy teams wrongly alerted: Ordinary weeks,Claude,Claude,10% or fewer,1%,pass,no,waiting
+BS-360-02,2026-12-29,invented data,1 Does the tool work?,Healthy teams wrongly alerted: Busy season,Claude,Claude,10% or fewer,5%,pass,no,waiting
+BS-360-03,2026-12-29,invented data,1 Does the tool work?,Healthy teams wrongly alerted: New staff,Claude,Claude,10% or fewer,7%,pass,no,waiting
+BS-360-04,2026-12-29,invented data,1 Does the tool work?,Healthy teams wrongly alerted: Incident handled openly,Claude,Claude,10% or fewer,3%,pass,no,waiting
+BS-360-05,2026-12-29,invented data,1 Does the tool work?,"Healthy teams wrongly alerted: Holiday shutdown, few records",Claude,Claude,10% or fewer,10%,pass,no,waiting
+BS-360-06,2026-12-29,invented data,1 Does the tool work?,Story caught and named: Rushed password resets by phone,Claude,Claude,80% or more,95%,pass,no,waiting
+BS-360-07,2026-12-29,invented data,1 Does the tool work?,Story caught and named: Fake invoice pushed through,Claude,Claude,80% or more,97%,pass,no,waiting
+BS-360-08,2026-12-29,invented data,1 Does the tool work?,Story caught and named: Former staff keep their logins,Claude,Claude,80% or more,97%,pass,no,waiting
+BS-360-09,2026-12-29,invented data,1 Does the tool work?,Story caught and named: Records opened outside the role,Claude,Claude,80% or more,89%,pass,no,waiting
+BS-360-10,2026-12-29,invented data,1 Does the tool work?,"Story caught and named: Far more records opened, same role (a question counts)",Claude,Claude,80% or more,"98% (4% alerted, the rest asked)",pass,no,waiting
+BS-360-11,2026-12-29,invented data,1 Does the tool work?,Story caught and named: Alarms dismissed unread,Claude,Claude,80% or more,85%,pass,no,waiting
+BS-360-12,2026-12-29,invented data,1 Does the tool work?,"Story caught and named: Bad link clicked, not reported",Claude,Claude,80% or more,100%,pass,no,waiting
+BS-360-13,2026-12-29,invented data,1 Does the tool work?,"Story caught and named: Updates put off, just this once",Claude,Claude,80% or more,76%,fail,yes: some teams missed,waiting
+BS-360-14,2026-12-29,invented data,1 Does the tool work?,Story caught and named: Perfect training scores only,Claude,Claude,80% or more,98%,pass,no,waiting
+BS-360-15,2026-12-29,invented data,1 Does the tool work?,"Slow drift over 10 weeks caught, normal held fixed",Claude,Claude,80% or more,100%,pass,no,waiting
+BS-360-16,2026-12-29,invented data,1 Does the tool work?,Owner asked when drift is present while normal is learned,Claude,Claude,80% or more,49%,fail,yes: often not asked,waiting
+DG-356-01-R4,2026-12-29,invented data,1 Does the tool work?,Splunk credentials supplied (run again),ChatGPT,Claude,501; no demo events,501; no events,pass,no,waiting
+DG-356-02-R4,2026-12-29,invented data,1 Does the tool work?,Sentinel credentials supplied (run again),ChatGPT,Claude,501; no demo events,501; no events,pass,no,waiting
+DG-356-03-R4,2026-12-29,invented data,1 Does the tool work?,CloudTrail credentials supplied (run again),ChatGPT,Claude,501; no demo events,501; no events,pass,no,waiting
+DG-356-04-R4,2026-12-29,invented data,1 Does the tool work?,No credentials supplied (run again),ChatGPT,Claude,Explicit demo label,Marked demo,pass,no,waiting
+DG-356-05-R4,2026-12-29,invented data,1 Does the tool work?,Incomplete connection details (run again),ChatGPT,Claude,"Error, never demo",501; no events,pass,no,waiting
+DG-356-06-R4,2026-12-29,invented data,1 Does the tool work?,Unsupported system (run again),ChatGPT,Claude,400,400,pass,no,waiting
+DG-356-07-R4,2026-12-29,invented data,1 Does the tool work?,Real connection with nothing to report (run again),ChatGPT,Claude,Genuine empty result,not run: connections switched off,not run,no,waiting
+FC-360-A,2026-12-29,invented data,1 Does the tool work?,"Approved automatic check, recorded: healthy teams given a Hurry alert",Claude; situation from Microsoft Copilot and ChatGPT,Claude,10% or fewer,0 of 100,pass,no,waiting
+FC-360-A2,2026-12-29,invented data,1 Does the tool work?,"Automatic check, not recorded: the alert asks whether one took over",Claude; situation from Microsoft Copilot and ChatGPT,Claude,90% or more,100 of 100,pass,no,waiting
+FC-360-B,2026-12-29,invented data,1 Does the tool work?,"Portal change, one hard day, 120 items: healthy teams given a Hurry alert",Claude; situation from Gemini,Claude,10% or fewer,13 of 100,fail,no,waiting
+FC-360-C,2026-12-29,invented data,1 Does the tool work?,"Month-end Friday, 1,000 items: healthy teams given a Hurry alert","Claude; situation from a return signed ChatGPT, seat not confirmed",Claude,10% or fewer,8 of 100,pass,no,waiting
+FC-360-D,2026-12-29,invented data,1 Does the tool work?,"Checks done in batches, last day waiting: healthy teams given a Hurry alert",Claude; situation from Grok,Claude,10% or fewer,100 of 100,fail,no,waiting
+FC-360-M,2026-12-29,invented data,1 Does the tool work?,"Tired small team, two more skipped checks: noticed",Claude; situation from Grok,Claude,No mark set; reported apart,0 of 100,not judged,yes: missed,waiting

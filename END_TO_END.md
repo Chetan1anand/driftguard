@@ -1,6 +1,6 @@
 # DriftGuard — End-to-End Guide
 
-> **Switched off since 28 December 2026.** Everything below under `/ai-breach`, and the browser collector, now refuses to answer, because it scored individual people. See [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people).
+> **Switched off since 29 December 2026.** Everything below under `/ai-breach`, and the browser collector, now refuses to answer, because it scored individual people. See [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people).
 
 How to use the prototype from scratch, how it collects data, and how it is designed to respond across **AI** and **classical cybersecurity** surfaces.
 

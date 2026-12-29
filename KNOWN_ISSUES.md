@@ -4,7 +4,7 @@ What we know is wrong, so that no one relies on it by mistake.
 
 ## The AI Breach page scores individual people
 
-Found on 28 December 2026 by reading and running the code (Claude). **Switched off the same day. Not yet reviewed by a human engineer.**
+Found on 28 December 2026 by reading and running the code (Claude). **Switched off on 29 December 2026. Not yet reviewed by a human engineer.**
 
 DriftGuard's first rule is that no individual is profiled. The six-drift checks and Team Check work at the level of a team. The older **AI Breach** part of the app did not:
 
@@ -18,7 +18,7 @@ DriftGuard's first rule is that no individual is profiled. The six-drift checks 
 **Still open:**
 
 - The old code is still here, switched off, so an engineer can review it. It should then be removed or limited to software agents, with sign-in.
-- Scores stored before today are not deleted by this change. Anyone who ran the app with real people should look in `backend/data/` and delete the audit, quarantine, approvals and classifier files.
+- Scores stored before the switch-off are not deleted by this change. Anyone who ran the app with real people should look in `backend/data/` and delete the audit, quarantine, approvals and classifier files.
 - Other copies, including the original project's site, are not changed by this.
 
 ## "Breach probability" is not a probability
@@ -39,7 +39,12 @@ When earlier records never mention whether an alert was dismissed, alerts dismis
 
 ## Business measures are only partly built
 
-We treat healthcare as a business, so the clinical signs were retired on 28 December 2026. The first business measure, skipped checks, passed [our own test](validation/studies/BM-001/REPORT.md) but has not faced hidden cases from another seat. It misses most mild rises in a small office. Bank details changed without a call-back, warnings overridden without a check, late reports and checklists without evidence are proposed and **not yet built or tested**.
+We treat healthcare as a business, so the clinical signs were retired on 29 December 2026. The first business measure, skipped checks, passed [our own test](validation/studies/BM-001/REPORT.md) but has not faced hidden cases from another seat. It misses most mild rises in a small office. Bank details changed without a call-back, warnings overridden without a check, late reports and checklists without evidence are proposed and **not yet built or tested**.
+
+**A healthy team can still be alerted for one unusual day.** Found on 29 December 2026 by [study FC-360](validation/studies/FC-360/REPORT.md) (situations from other seats, test by Claude). **Not repaired.**
+
+- When a team checks its work in batches, items still waiting look like items that were skipped: 100 of 100 healthy teams were alerted. A record needs a third answer, "not checked yet".
+- When an outside system changed and a small team worked around it for one day, 13 of 100 healthy teams were alerted. Our limit is 10.
 
 In a very small team, even team numbers can point to one person. DriftGuard does not yet guard against this.
 
@@ -84,7 +89,7 @@ Found on 25 December 2026 by our own test on invented data (Claude). An engineer
 - **Missing values were read as zero,** which looked like drift.
 - **A team with no incidents was read as hiding them.**
 
-**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, repeated on 28 December 2026)
+**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, repeated on 29 December 2026)
 
 - **Busy seasons** are still sometimes read as drift: 3% to 17% of healthy teams wrongly alerted (before the repair, 33% to 48%). The owner is asked almost every time.
 - **Someone with proper access opening three to four times the usual** leads to a question, not an alert. The numbers cannot tell honest extra work from snooping, so the owner must take the question seriously. Only extreme openings raise an alert.

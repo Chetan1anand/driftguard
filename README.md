@@ -208,7 +208,7 @@ Add your own by uploading a YAML configuration file through the API or dashboard
 These are the rules DriftGuard is designed to follow. The code does not yet fully enforce all of them. See [Privacy promises not yet kept by the code](KNOWN_ISSUES.md#privacy-promises-not-yet-kept-by-the-code).
 
 - **Observe the workflow, never judge the worker** — an alert says where a team's process may need support, not whom to blame (proposed by the ChatGPT seat, 28 December 2026)
-- **No individual profiling** — detections are meant to be organizational-level only. The AI Breach part of the app broke this rule and has been switched off since 28 December 2026: see [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people)
+- **No individual profiling** — detections are meant to be organizational-level only. The AI Breach part of the app broke this rule and has been switched off since 29 December 2026: see [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people)
 - **Identifiers pseudonymized at ingestion** — known identifier fields are hashed before storage or classification. This is not anonymization: someone with a list of names could match them
 - **Data retention configured, not enforced** — the setting accepts 180 days at most, but nothing deletes old data automatically
 - **Human review for Critical alerts** — no automated escalation without human approval

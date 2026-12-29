@@ -1,6 +1,6 @@
 """AI Breach API — endpoints for the AI-era breach surface.
 
-SWITCHED OFF on 28 December 2026: every route below answers 501.
+SWITCHED OFF on 29 December 2026: every route below answers 501.
 This part keeps a risk score for single people and asks for no sign-in.
 DriftGuard reads teams, not people. See KNOWN_ISSUES.md.
 
