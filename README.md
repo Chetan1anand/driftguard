@@ -4,6 +4,8 @@
 
 It is designed to notice six human habits that can lead to security mistakes, so the team's owner can decide how to help.
 
+It is meant as a mirror, not a judge: *what small shortcut are we repeating, and where could it lead?*
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](https://python.org)
 [![Node 18+](https://img.shields.io/badge/node-18+-green.svg)](https://nodejs.org)
