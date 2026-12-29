@@ -31,11 +31,11 @@ All results are on invented data. The Circle both repaired and tested it.
 | Three sets of hidden cases for the record-opening repair | **None passed.** It was changed after each; no fresh set yet |
 | Does it help people? | Not yet measured |
 
-Other faults matter just as much. Only the Team Check screen uses a team's own normal. Connections to real security systems are switched off. Three privacy promises are not yet kept by the code, and one older part of the app still scores individual people. All are listed in [Known Issues](KNOWN_ISSUES.md).
+Other faults matter just as much. Only the Team Check screen uses a team's own normal. Connections to real security systems are switched off. Three privacy promises are not yet kept by the code, and one older part of the app, which scored individual people, is switched off until an engineer reviews it. All are listed in [Known Issues](KNOWN_ISSUES.md).
 
 ## What must happen, in this order
 
-1. **Repair what could harm people.** Remove or lock the scoring of individuals, and keep the three privacy promises. A human engineer reviews the work.
+1. **Repair what could harm people.** The scoring of individuals is now switched off; next, review and remove it, and keep the three privacy promises. A human engineer reviews the work.
 2. **Let someone outside test it.** One small test on invented data, with success and failure named before it begins.
 3. **Ask people about the words.** Do volunteers find our questions kind, and would they speak up sooner?
 4. **Only then, one small office.** The owner and staff agree first, a privacy review comes first, and any member of staff can ask what is collected.

@@ -4,17 +4,49 @@ What we know is wrong, so that no one relies on it by mistake.
 
 ## The AI Breach page scores individual people
 
-Found on 28 December 2026 by reading and running the code (Claude). **Not repaired.**
+Found on 28 December 2026 by reading and running the code (Claude). **Switched off on 29 December 2026. Not yet reviewed by a human engineer.**
 
-DriftGuard's first rule is that no individual is profiled. The six-drift checks and Team Check work at the level of a team. The older **AI Breach** part of the app does not:
+DriftGuard's first rule is that no individual is profiled. The six-drift checks and Team Check work at the level of a team. The older **AI Breach** part of the app did not:
 
-- It keeps a running risk score for each `actor_id`, which can be a person. We sent it an invented email address, and it stored that address as given, scored it and flagged it.
+- It kept a running risk score for each `actor_id`, which can be a person. We sent it an invented email address, and it stored that address as given, scored it and flagged it.
 - We could read that score, and its history, **without signing in**. Sending events and calling the release of a quarantined user also needed no sign-in.
+- Whoever approved or rejected an alert stated their own role, and nothing checked it.
 - Its browser collector labels each user as a person unless told otherwise.
 
-**Until this is repaired:** do not use the AI Breach page, its routes or its browser collector with real people, and do not put this app where others can reach it.
+**What we did:** DriftGuard reads teams, not people. Every AI Breach route and the browser collector now refuse to answer, store nothing, and say that this does not mean all is well. The page shows only a notice. No setting turns them back on, and a test fails if any of them answers again.
 
-**To repair it:** require sign-in on every one of these routes, then either remove scoring of people or limit it to software agents. A human engineer reviews the result.
+**Still open:**
+
+- The old code is still here, switched off, so an engineer can review it. It should then be removed or limited to software agents, with sign-in.
+- Scores stored before the switch-off are not deleted by this change. Anyone who ran the app with real people should look in `backend/data/` and delete the audit, quarantine, approvals and classifier files.
+- Other copies, including the original project's site, are not changed by this.
+
+## "Breach probability" is not a probability
+
+Found on 28 December 2026 by reading the code (Claude). **Not repaired.**
+
+- The score comes from weights and starting values typed into the code. We found no test of it against real breaches.
+- The "confidence interval" is 0.15 divided by the square root of the number of alerts. It is not a statistical 95% interval.
+- The starting values differ tenfold from the archived plan: healthcare is 32% a year in the code and 3.2% in the plan.
+
+Read it only as an experimental score.
+
+## An entry left out of healthy records can hide a mild sign
+
+Found on 28 December 2026 by [test DG-359](validation/studies/DG-359/REPORT.md) (Claude). **Not repaired.**
+
+When earlier records never mention whether an alert was dismissed, alerts dismissed in 25% of access records are not noticed. When they say "not dismissed", they are. Both on invented data. Other entries may behave the same way.
+
+## Business measures are only partly built
+
+We treat healthcare as a business, so the clinical signs were retired on 29 December 2026. The first business measure, skipped checks, passed [our own test](validation/studies/BM-001/REPORT.md) but has not faced hidden cases from another seat. It misses most mild rises in a small office. Bank details changed without a call-back, warnings overridden without a check, late reports and checklists without evidence are proposed and **not yet built or tested**.
+
+**A healthy team can still be alerted for one unusual day.** Found on 29 December 2026 by [study FC-360](validation/studies/FC-360/REPORT.md) (situations from other seats, test by Claude). **Not repaired.**
+
+- When a team checks its work in batches, items still waiting look like items that were skipped: 100 of 100 healthy teams were alerted. A record needs a third answer, "not checked yet".
+- When an outside system changed and a small team worked around it for one day, 13 of 100 healthy teams were alerted. Our limit is 10.
+
+In a very small team, even team numbers can point to one person. DriftGuard does not yet guard against this.
 
 ## Only Team Check uses a team's own normal
 
@@ -57,7 +89,7 @@ Found on 25 December 2026 by our own test on invented data (Claude). An engineer
 - **Missing values were read as zero,** which looked like drift.
 - **A team with no incidents was read as hiding them.**
 
-**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, repeated on 28 December 2026)
+**Still open** (each team compared with its own normal; ranges are from 12 runs on invented data, repeated on 29 December 2026)
 
 - **Busy seasons** are still sometimes read as drift: 3% to 17% of healthy teams wrongly alerted (before the repair, 33% to 48%). The owner is asked almost every time.
 - **Someone with proper access opening three to four times the usual** leads to a question, not an alert. The numbers cannot tell honest extra work from snooping, so the owner must take the question seriously. Only extreme openings raise an alert.

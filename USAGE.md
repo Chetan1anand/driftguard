@@ -1,5 +1,7 @@
 # Using DriftGuard — Platforms & How-To
 
+> **Switched off since 29 December 2026.** Everything below under `/ai-breach`, and the browser collector, now refuses to answer, because it scored individual people. See [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people).
+
 DriftGuard is an open-source research prototype designed to notice human drift and AI-related risk. Use synthetic data only; it has not yet been shown to reduce breaches. This guide covers **where** you can use it and **how** to get going on each surface.
 
 ---

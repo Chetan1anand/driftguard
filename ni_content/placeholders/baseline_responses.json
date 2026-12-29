@@ -55,7 +55,7 @@
     "organizational_context": "healthcare",
     "role_context": "system administrator",
     "moment_context": "access privilege escalation",
-    "response_text": "Access privileges have expanded beyond role requirements through accumulated exceptions. In clinical environments, this creates patient data exposure that compounds with each additional access point. The correction is not punitive — it is a return to the principle of least privilege that protects both the organization and the individuals within it.",
+    "response_text": "Access privileges have expanded beyond role requirements through accumulated exceptions. In a billing or front office, this exposes private records, and the exposure compounds with each additional access point. The correction is not punitive — it is a return to the principle of least privilege that protects both the organization and the individuals within it.",
     "is_placeholder": true,
     "approval_status": "pending"
   },
@@ -73,9 +73,9 @@
     "drift_pattern": "Hurry",
     "severity_range": [3, 5],
     "organizational_context": "healthcare",
-    "role_context": "clinical IT",
+    "role_context": "IT",
     "moment_context": "system migration",
-    "response_text": "System migration timelines have overridden the validation steps designed to protect clinical data integrity. In healthcare, rushed configurations do not just create technical debt — they create patient safety risk. The migration timeline must accommodate validation, not the other way around. Pause, validate what has been deployed, then proceed with the remaining migration in a cadence that allows genuine review.",
+    "response_text": "System migration timelines have overridden the validation steps designed to protect billing and record data. Rushed configurations do not just create technical debt — they leave private records exposed. The migration timeline must accommodate validation, not the other way around. Pause, validate what has been deployed, then proceed with the remaining migration in a cadence that allows genuine review.",
     "is_placeholder": true,
     "approval_status": "pending"
   },
@@ -163,9 +163,9 @@
     "drift_pattern": "Quiet_Fear",
     "severity_range": [1, 3],
     "organizational_context": "healthcare",
-    "role_context": "clinical staff",
+    "role_context": "office staff",
     "moment_context": "incident under-reporting",
-    "response_text": "Clinical incident reporting frequency is lower than expected given the access volume and operational complexity. In clinical environments, this often reflects concern about professional consequences rather than absence of reportable events. Establish a reporting mechanism that separates learning from blame. The goal is complete visibility into what is happening — not attribution for who caused it.",
+    "response_text": "Incident reporting is lower than expected given the access volume and operational complexity. This often reflects concern about professional consequences rather than absence of reportable events. Establish a reporting mechanism that separates learning from blame. The goal is complete visibility into what is happening — not attribution for who caused it.",
     "is_placeholder": true,
     "approval_status": "pending"
   },

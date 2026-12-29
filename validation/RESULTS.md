@@ -2,6 +2,54 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 360 · 29 December 2026 · 14 of 16 checks passed; the scoring of individuals is switched off
+
+**Not ready to use.** This is again the top of the range we already knew, 12 to 14 of 16, and not an improvement. Today's invented data is one of the 12 sets already counted. All 12 sets were run again with today's version, and every range is unchanged.
+
+```
+Business scenarios · 2026-12-29 · invented data · 100 teams per line · each team compared with its own normal
+
+1. Healthy teams wrongly given an alert (pass: 10% or fewer)
+   Ordinary weeks                         1%  pass   Overconfidence 1%
+   Busy season                            5%  pass   Hurry 2%, Overconfidence 2%, Hoarding 1%   (owner asked 100%)
+   New staff                              7%  pass   Overconfidence 3%, Hoarding 2%, Hurry 2%   (owner asked 1%)
+   Incident handled openly                3%  pass   Overconfidence 2%, Hoarding 1%
+   Holiday shutdown, few records         10%  pass   Overconfidence 5%, Hurry 2%, Hoarding 2%, Fatigue 1%
+
+2. Breach-like stories caught and named (pass: 80% or more, sign in half the related records)
+   Rushed password resets by phone       95%  pass   Hurry
+   Fake invoice pushed through           97%  pass   Hurry
+   Former staff keep their logins        97%  pass   Hoarding
+   Records opened outside the role       89%  pass   Hoarding
+   Far more records opened, same role    98%  pass   Hoarding   (alert 4%, otherwise the owner was asked)
+   Alarms dismissed unread               85%  pass   Fatigue
+   Bad link clicked, not reported       100%  pass   Quiet_Fear
+   Updates put off, just this once       76%  FAIL   Overconfidence
+   Perfect training scores only          98%  pass   Compliance_Theater
+
+3. Drift that grows slowly, from none to 60% of records over 10 weeks (pass: 80% or more caught by week 10)
+   Normal stays fixed                             100%  pass   typical week caught: 3
+   Normal updates itself weekly (for comparison)   85%         typical week caught: 2
+
+4. Drift already present while normal is being learned (pass: owner is asked about it 80% or more)
+   Owner is asked                        49%  FAIL
+
+14 of 16 checks passed
+```
+
+**Live today**
+
+- **Teams only.** The older AI Breach part, which scored individual people, is switched off. Every one of its routes, and the browser collector, refuses to answer and stores nothing. A human engineer has not reviewed it yet.
+- **Healthcare as a business.** The clinical signs are gone. The first business measure compares the share of items released without the required check with the same team's usual share: [BM-001](studies/BM-001/REPORT.md).
+
+**Four ordinary days (FC-360).** The Circle's other seats described ordinary days in a healthy billing office. Three of five marks were met and two missed: teams that check in batches were wrongly alerted 100 of 100 times, and small teams with one hard day 13 of 100. [Full record](studies/FC-360/REPORT.md). Not repaired.
+
+**Added from 28 December:** five fatigue tests passed for a team whose normal has been taught ([DG-359](studies/DG-359/REPORT.md)), and ChatGPT's five remaining stages, run by Claude: 63 of 95 marks, still failed ([record](studies/chatgpt-tests/REPORT.md)).
+
+**No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
+
+---
+
 ## Day 359 · 28 December 2026 · detector unchanged since last night: 14 of 16 checks passed
 
 **Not ready to use.** This is the top of the range we already knew, 12 to 14 of 16, and not an improvement. Today's invented data is one of the 12 sets already counted in that range, so today's score adds nothing new.

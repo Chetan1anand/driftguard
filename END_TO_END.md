@@ -1,5 +1,7 @@
 # DriftGuard — End-to-End Guide
 
+> **Switched off since 29 December 2026.** Everything below under `/ai-breach`, and the browser collector, now refuses to answer, because it scored individual people. See [Known Issues](KNOWN_ISSUES.md#the-ai-breach-page-scores-individual-people).
+
 How to use the prototype from scratch, how it collects data, and how it is designed to respond across **AI** and **classical cybersecurity** surfaces.
 
 > DriftGuard is a research prototype. It has not yet been shown to reduce breaches. Use synthetic data only, and read [KNOWN_ISSUES.md](KNOWN_ISSUES.md) first.
