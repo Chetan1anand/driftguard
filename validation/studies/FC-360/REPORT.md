@@ -25,3 +25,7 @@ No other drift was named for any team.
 ## Limits
 
 Claude knows the detector, chose the numbers and ran the test. The situations came from other seats of the Circle. This is not a hidden test and not independent validation. Nothing was repaired today.
+
+## Name corrected after the run
+
+Story C came from DeepSeek. Its return was signed ChatGPT, so the [plan](PROTOCOL.md) calls that seat "not confirmed". The plan stays as it was saved. No number changed.
