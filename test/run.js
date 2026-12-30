@@ -1,4 +1,4 @@
-// Invented data only. Marks: PROTOCOL.md.   node test/run.js [cycle]   (cycle 1 or 2, default 2)
+// Invented data only. Marks: PROTOCOL.md.   node test/run.js [cycle]   (1, 2 or 3; default 3)
 const { MEASURES, learn, compare } = require("../driftguard.js");
 function rng(s) { let a = 0; for (const c of s) a = (Math.imul(a, 31) + c.charCodeAt(0)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
@@ -21,9 +21,9 @@ function day(r, t, size, o = {}) {
   return d;
 }
 const days = (r, t, size, n, f = () => ({})) => Array.from({ length: n }, (_, i) => day(r, t, size, f(i)));
-const CYCLE = +(process.argv[2] || 2), N = 500, REG = 100, SMALL = 12; let good = 0, all = 0; const table = [];
+const CYCLE = +(process.argv[2] || 3), N = 500, REG = 100, SMALL = 12; let good = 0, all = 0; const table = [];
 function line(name, value, ok, note = "") { if (ok !== null) { all++; good += ok; } table.push([name, value, ok]); console.log(`${name.padEnd(84)}${(100 * value).toFixed(1).padStart(6)}%  ${ok === null ? "no mark" : ok ? "met" : "MISSED"}  ${note}`); }
-function trial(name, size, f, test, past = 30, now = 10) { let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : "cycle2 ") + name + i), t = team(r), base = learn(days(r, t, size, past), 6); c += !!test(compare(base, days(r, t, size, now, f))); } return c / N; }
+function trial(name, size, f, test, past = 30, now = 10) { let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : `cycle${CYCLE} `) + name + i), t = team(r), base = learn(days(r, t, size, past), 6); c += !!test(compare(base, days(r, t, size, now, f))); } return c / N; }
 const alerted = o => o.alerts.length > 0, asked = o => o.questions.length > 0;
 const healthy = (name, size, f, max) => { const a = trial(name, size, f, alerted); line(name + " · alerted", a, a <= max); };
 console.log("Healthy teams");
@@ -51,7 +51,28 @@ else {
   }
   for (const [n, s] of [["regular", REG], ["small", SMALL]]) { const a = trial("long ordinary " + n, s, undefined, alerted, 60, 40); line(`40 ordinary days, ${n} office · alerted`, a, a <= .05); }
 }
-{ let c = 0, wk = []; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : "cycle2 ") + "slow" + i), t = team(r), m = MEASURES[i % 8], base = learn(days(r, t, REG, 30), 6); for (let w = 1; w <= 10; w++) if (named(m.id)(compare(base, days(r, t, REG, 10, () => ({ sign: m.id, rise: .015 * w }))))) { c++; wk.push(w); break; } } wk.sort((a, b) => a - b); line("Slow drift, caught by week 10", c / N, c / N >= .8, `typical week ${wk[wk.length >> 1]}`); }
-{ let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : "cycle2 ") + "start" + i), t = team(r), m = MEASURES[i % 8]; c += learn(days(r, t, REG, 30, () => ({ set: { [m.id]: .5 } })), 6).questions.some(q => q.measure === m.id); } line("Strain already there at the start · owner asked", c / N, c / N >= .8); }
+{ let c = 0, wk = []; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : `cycle${CYCLE} `) + "slow" + i), t = team(r), m = MEASURES[i % 8], base = learn(days(r, t, REG, 30), 6); for (let w = 1; w <= 10; w++) if (named(m.id)(compare(base, days(r, t, REG, 10, () => ({ sign: m.id, rise: .015 * w }))))) { c++; wk.push(w); break; } } wk.sort((a, b) => a - b); line("Slow drift, caught by week 10", c / N, c / N >= .8, `typical week ${wk[wk.length >> 1]}`); }
+{ let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : `cycle${CYCLE} `) + "start" + i), t = team(r), m = MEASURES[i % 8]; c += learn(days(r, t, REG, 30, () => ({ set: { [m.id]: .5 } })), 6).questions.some(q => q.measure === m.id); } line("Strain already there at the start · owner asked", c / N, c / N >= .8); }
+if (CYCLE === 3) {
+  console.log("\nTrying to break it");
+  const plain = (n, f = () => ({})) => Array.from({ length: n }, (_, i) => ({ day: `Day ${i + 1}`, items_finished: 100, checks_skipped: 2, ...f(i) }));
+  const refused = f => { try { f(); return 0; } catch { return 1; } }, must = (n, ok) => line(n, +ok, !!ok), b = learn(plain(30), 6);
+  must("A name in a later row is refused", refused(() => learn(plain(20, i => (i === 3 ? { employee: "Mary" } : {})), 6)));
+  must("A name in the day column is refused", ["Mary Smith", "Mary", "Day Mary", "Sunday Mary", "M. Smith"].every(x => refused(() => learn(plain(20, () => ({ day: x })), 6))));
+  must("Dates and weekdays are accepted", ["2026-12-30", "12/30/2026", "30.12.2026", "12/30", "Monday", "tue", "Day 7"].every(x => !refused(() => learn(plain(20, () => ({ day: x })), 6))));
+  must("Half an item is refused", refused(() => learn(plain(20, () => ({ checks_skipped: 1.5 })), 6)));
+  must("A column given on some days only is refused", refused(() => compare(b, plain(10, i => (i > 4 ? { checks_skipped: undefined } : {})))));
+  const gone = compare(b, plain(10, () => ({ checks_skipped: undefined })));
+  must("A column that stops is 'not counted', never zero", gone.unknown.includes("checks") && !gone.counted.length);
+  must("A column never given is 'not counted'", compare(b, plain(10)).unknown.includes("mistakes"));
+  const big = learn(plain(30, () => ({ items_finished: 1000, checks_skipped: 0 })), 6);
+  must("0% to 0.3% in a large office: no alert", !compare(big, plain(10, () => ({ items_finished: 1000, checks_skipped: 3 }))).alerts.length);
+  const two = compare(b, plain(2, () => ({ checks_skipped: 30 }))); must("Two recent days: a question, never an alert", !two.alerts.length && two.questions.length === 1);
+  for (const [n, s] of [["regular", REG], ["small", SMALL]]) {
+    let hit = 0, need = 0;
+    for (let i = 0; i < N; i++) { const r = rng("cycle3 bad" + n + i), t = team(r); hit += learn(days(r, t, s, 30, j => (j === 7 ? { set: { checks: .8 } } : {})), 6).questions.some(q => q.measure === "checks" && q.day === 7); need += learn(days(r, t, s, 30), 6).questions.length > 0; }
+    line(`A very bad day inside "normal", ${n} office · owner asked`, hit / N, hit / N >= .8); line(`Asked needlessly about ordinary days, ${n} office`, need / N, need / N <= .1);
+  }
+}
 console.log(`\n${good} of ${all} marks met`);
 if (typeof module !== "undefined") module.exports = { rng, team, day, days };

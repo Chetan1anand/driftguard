@@ -14,16 +14,24 @@
   ];
   const EXTRA = ["day", "items_waiting"];
   const COLUMNS = [...new Set(["day", ...MEASURES.flatMap(m => [m.of, m.sign]), "items_waiting"])];
-  const LIMIT = 3, CLEAR = 0.10, SMALLEST_TEAM = 5, FEWEST_DAYS = 15, HIGH_START = 0.25;
+  const LIMIT = 3, CLEAR = 0.10, SMALLEST_TEAM = 5, FEWEST_DAYS = 15, HIGH_START = 0.25, SMALL_RISE = 0.02, SHORT = 5;
+  const DAY = /^(day \d{1,4}|\d{1,4}([-\/.]\d{1,2}){1,2}([-\/.]\d{2,4})?|(mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)$/i;
   const sum = (days, k) => days.reduce((t, d) => t + (d[k] || 0), 0);
+
+  const given = (days, m) => days[0][m.sign] !== undefined && days[0][m.of] !== undefined;
 
   function read(rows) {
     if (!rows.length) throw new Error("No days were given.");
-    for (const k of Object.keys(rows[0])) if (!COLUMNS.includes(k))
-      throw new Error(`"${k}" is not accepted. DriftGuard takes team totals only, never names or single records.`);
     rows.forEach((d, i) => {
-      for (const k of COLUMNS) if (k !== "day" && d[k] !== undefined && !(Number.isFinite(d[k]) && d[k] >= 0)) throw new Error(`Row ${i + 1}: "${k}" must be a count.`);
-      for (const m of MEASURES) if ((d[m.sign] || 0) > (d[m.of] || 0)) throw new Error(`Row ${i + 1}: "${m.sign}" is larger than "${m.of}".`);
+      const at = `Row ${i + 1}: `;
+      for (const k of Object.keys(d)) if (!COLUMNS.includes(k)) throw new Error(`${at}a column that is not on the list was found. DriftGuard takes team totals only, never names or single records.`);
+      if (d.day !== undefined && !DAY.test(String(d.day).trim())) throw new Error(`${at}"day" must be a date, a weekday or "Day 12".`);
+      for (const k of COLUMNS) {
+        if (k === "day") continue;
+        if ((d[k] === undefined) !== (rows[0][k] === undefined)) throw new Error(`${at}"${k}" is given on some days and missing on others.`);
+        if (d[k] !== undefined && !(Number.isInteger(d[k]) && d[k] >= 0)) throw new Error(`${at}"${k}" must be a whole number.`);
+      }
+      for (const m of MEASURES) if (given([d], m) && d[m.sign] > d[m.of]) throw new Error(`${at}"${m.sign}" is larger than "${m.of}".`);
     });
     return rows;
   }
@@ -42,8 +50,13 @@
     if (days.length < FEWEST_DAYS) throw new Error(`Please give at least ${FEWEST_DAYS} ordinary days.`);
     const normal = { days: days.length, items: sum(days, "items_finished") / days.length, opened: sum(days, "records_opened") / days.length, waiting: sum(days, "items_waiting") / days.length, measures: {}, questions: [] };
     for (const m of MEASURES) {
-      const n = sum(days, m.of), k = sum(days, m.sign), p = (k + 0.5) / (n + 1);
+      const n = given(days, m) ? sum(days, m.of) : 0, k = n ? sum(days, m.sign) : 0, p = (k + 0.5) / (n + 1);
       normal.measures[m.id] = { n, p, spread: n ? spread(days, m, p) : 1 };
+      if (n) days.forEach((d, i) => {               // one day unlike all the others, inside the chosen "normal"
+        const rest = days.filter((_, j) => j !== i), rn = n - d[m.of], rp = (k - d[m.sign] + 0.5) / (rn + 1), b = { n: rn, p: rp, spread: rn ? spread(rest, m, rp) : 1 };
+        if (rn > 0 && d[m.sign] >= 3 && (d[m.sign] - 0.5) / d[m.of] > b.p + 1.7 * (upper(b, d[m.of]) - b.p) + SMALL_RISE)
+          normal.questions.push({ measure: m.id, day: i, text: `Among the ordinary days you chose, ${d.day || `day ${i + 1}`} is unlike the rest: ${pct(d[m.sign] / d[m.of])} of the time ${m.say}. Should it be left out?` });
+      });
       if (n >= 20 && k / n >= HIGH_START) normal.questions.push({ measure: m.id, text: `In the ordinary days you chose, ${pct(k / n)} of the time ${m.say}. Is that truly how you want it to be? ${m.ask}` });
     }
     return normal;
@@ -61,14 +74,15 @@
   function compare(normal, rows) {
     const days = read(rows), out = { alerts: [], questions: [], unknown: [], faint: [], counted: [] };
     for (const m of MEASURES) {
-      const b = normal.measures[m.id], n = sum(days, m.of), k = sum(days, m.sign);
-      if (b.n < 20 || n < 5) { out.unknown.push(m.id); continue; }
+      const b = normal.measures[m.id], n = sum(days, m.of) || 0, k = sum(days, m.sign) || 0;
+      if (b.n < 20 || !given(days, m) || n < 5) { out.unknown.push(m.id); continue; }
       const rate = k / n, row = { measure: m.id, drift: m.drift, usual: b.p, now: rate, limit: upper(b, n), reach: reach(b, n) };
       out.counted.push(row);
       if (row.reach > CLEAR) out.faint.push({ ...row, text: `Too few to judge yet: only a rise of about ${Math.ceil(100 * row.reach)} points would show in how often ${m.say}. More days will make it clearer.` });
-      if (!beyond(days, m, b)) continue;
+      if (!beyond(days, m, b) || rate - b.p < SMALL_RISE) continue;
       const facts = `Usually ${pct(b.p)} of the time ${m.say}. In these ${days.length} days it was ${pct(rate)}.`;
       if (m.id === "checks" && rate >= 0.9) { out.questions.push({ ...row, text: `${facts} Did an automatic check take over?` }); continue; }
+      if (days.length < SHORT) { out.questions.push({ ...row, text: `${facts} That is a short time to judge. Is something unusual happening?` }); continue; }
       // Leave out the day that adds most: is it still beyond the limit?
       const worst = days.reduce((w, d, i) => (d[m.sign] - b.p * d[m.of] > days[w][m.sign] - b.p * days[w][m.of] ? i : w), 0);
       if (days.length > 1 && beyond(days.filter((_, i) => i !== worst), m, b)) out.alerts.push({ ...row, text: `${facts} ${m.ask}` });
