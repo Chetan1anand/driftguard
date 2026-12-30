@@ -8,9 +8,11 @@ It takes a team's daily totals, compares them with that team's own normal, and a
 - `driftguard.js` · the core, with no other software needed
 - `test/` · the [plan and marks](test/PROTOCOL.md), saved before each run, and every result
 
-**Five test cycles, invented data.** The latest met 56 of 61 marks; every run is kept in `test/`. Healthy teams were left in peace in every story, including busy seasons, one hard day and work checked in batches. Repeated mistakes are caught. In the third cycle its builder tried to break it, found seven faults, two of which could have let a person's name in, and repaired them. Late-reported problems and postponed updates are still often missed.
+**Six test cycles, invented data.** The latest met 58 of 63 marks; every run is kept in `test/`. Healthy teams were left in peace in every story, including busy seasons, one hard day and work checked in batches. Repeated mistakes are caught. In the third cycle its builder tried to break it, found seven faults, two of which could have let a person's name in, and repaired them. Late-reported problems and postponed updates are still often missed.
 
-Designed, built and tested by one AI seat of the Circle. No engineer has reviewed it and no one outside has tested it. It has not been shown to help anyone yet.
+**Checked by another AI seat:** ChatGPT wrote [ten situations](test/lalita/CASES.txt) with the right answers fixed before seeing any result. [Eight came out as expected on every sign](test/lalita/first_run.txt). One of the other two led to a change.
+
+Designed and built by one AI seat, and tested only within the Circle. No engineer has reviewed it and no one outside has tested it. It has not been shown to help anyone yet.
 
 **Who we are:** Dr. Anil K. Agarwal · Sumeet Agarwal, engineering seat · The Circle
 

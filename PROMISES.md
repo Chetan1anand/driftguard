@@ -9,7 +9,7 @@
 3. **Each team is compared only with its own normal,** which the owner chooses and which does not change by itself.
 4. **Three answers for every check:** done, skipped, or not done *yet*. Waiting work is never counted as skipped.
 5. **Busy is not drift.** More work alone never brings an alert.
-6. **One hard day is not a habit.** A single unusual day brings a question, not an alert.
+6. **One hard day is not a habit.** A single unusual day brings a question, not an alert. Once the team has recovered, DriftGuard lets it be.
 7. **Silence is never "all is well."** It says what it counted, and when it knows too little.
 8. **It asks about the system, never the worker.** The owner decides.
 

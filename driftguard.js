@@ -14,7 +14,7 @@
   ];
   const EXTRA = ["day", "items_waiting"];
   const COLUMNS = [...new Set(["day", ...MEASURES.flatMap(m => [m.of, m.sign]), "items_waiting"])];
-  const LIMIT = 3, CLEAR = 0.10, SMALLEST_TEAM = 5, FEWEST_DAYS = 15, HIGH_START = 0.25, SMALL_RISE = 0.02, SHORT = 5;
+  const LIMIT = 3, CLEAR = 0.10, SMALLEST_TEAM = 5, FEWEST_DAYS = 15, HIGH_START = 0.25, SMALL_RISE = 0.02, SHORT = 5, RECOVERED = 3;
   const DAY = /^(day \d{1,4}|\d{1,4}([-\/.]\d{1,2}){1,2}([-\/.]\d{2,4})?|(mon|tues|wednes|thurs|fri|satur|sun)day|mon|tue|wed|thu|fri|sat|sun)$/i;
   const sum = (days, k) => days.reduce((t, d) => t + (d[k] || 0), 0);
 
@@ -72,7 +72,7 @@
   }
 
   function compare(normal, rows) {
-    const days = read(rows), out = { alerts: [], questions: [], unknown: [], faint: [], counted: [] };
+    const days = read(rows), out = { alerts: [], questions: [], unknown: [], faint: [], settled: [], counted: [] };
     for (const m of MEASURES) {
       const b = normal.measures[m.id], n = sum(days, m.of) || 0, k = sum(days, m.sign) || 0;
       if (b.n < 20 || !given(days, m) || n < 5) { out.unknown.push(m.id); continue; }
@@ -86,6 +86,7 @@
       // Leave out the day that adds most: is it still beyond the limit?
       const worst = days.reduce((w, d, i) => (d[m.sign] - b.p * d[m.of] > days[w][m.sign] - b.p * days[w][m.of] ? i : w), 0);
       if (days.length > 1 && beyond(days.filter((_, i) => i !== worst), m, b)) out.alerts.push({ ...row, text: `${facts} ${m.ask}` });
+      else if (days.length - 1 - worst >= RECOVERED && !beyond(days.slice(worst + 1), m, b)) out.settled.push({ ...row, text: `One hard day${days[worst].day ? ` (${days[worst].day})` : ""}, since recovered.` });
       else out.questions.push({ ...row, text: `${facts} Most of it came on one day${days[worst].day ? ` (${days[worst].day})` : ""}. What happened that day?` });
     }
     const opened = sum(days, "records_opened") / days.length, last = days[days.length - 1].items_waiting || 0;
