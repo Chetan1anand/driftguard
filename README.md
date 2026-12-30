@@ -1,21 +1,55 @@
-# DriftGuard, rebuilt
+# DriftGuard
 
-**A small mirror for an owner: is this team's system under strain?** Early prototype. Invented numbers only.
+**Most security tools watch the system. DriftGuard asks an owner a kinder question: is this team's *system* under strain?**
 
-It takes a team's daily totals, compares them with that team's own normal, and asks before it judges. It runs in the browser, with no server. Read [what it promises](PROMISES.md).
+It is a mirror, not a judge. It takes a team's daily totals, compares them only with that team's own normal, and asks before it judges.
 
-- `index.html` · the page to try
-- `driftguard.js` · the core, with no other software needed
-- `test/` · the [plan and marks](test/PROTOCOL.md), saved before each run, and every result
+**Built the Deming way:** study the system, not the worker; drive out fear; improve in small, tested steps. [Our method](METHOD.md)
 
-**Six test cycles, invented data.** The latest met 58 of 63 marks; every run is kept in `test/`. Healthy teams were left in peace in every story, including busy seasons, one hard day and work checked in batches. Repeated mistakes are caught. In the third cycle its builder tried to break it, found seven faults, two of which could have let a person's name in, and repaired them. Late-reported problems and postponed updates are still often missed.
+**Status:** early research prototype, rebuilt from our own promises on 30 December 2026. Use invented numbers only.
 
-**Checked by another AI seat:** ChatGPT wrote [ten situations](test/lalita/CASES.txt) with the right answers fixed before seeing any result. [Eight came out as expected on every sign](test/lalita/first_run.txt). One of the other two led to a change.
+## What it promises
 
-Designed and built by one AI seat, and tested only within the Circle. No engineer has reviewed it and no one outside has tested it. It has not been shown to help anyone yet.
+- **Team totals only.** It has no place for a name, and refuses a team smaller than five.
+- **Nothing leaves the owner's computer.** No server, no account, no sign-in.
+- **"Not yet" is not "skipped."** Waiting work is counted apart.
+- **Busy is not drift, and one hard day is not a habit.**
+- **It asks about the system, never the worker.** The owner decides.
 
-**Who we are:** Dr. Anil K. Agarwal · Sumeet Agarwal, engineering seat · The Circle
+[All eight promises](PROMISES.md), written before the code.
 
-**Where it comes from:** written fresh from the Circle's own promises and Dr. W. Edwards Deming's method. It uses none of the earlier DriftGuard's code. The six drift names are carried over from that earlier open-source project.
+## What it looks for
 
-MIT License.
+| Sign, out of how many | It may point to |
+|---|---|
+| Checks skipped | Hurry |
+| Reviews rushed · Alarms dismissed unread | Fatigue |
+| Mistakes repeated | A step that keeps letting them through |
+| Problems reported late | Quiet fear |
+| Records opened outside the role | Hoarding |
+| Updates put off | Overconfidence |
+| Checklists without evidence | Compliance theater |
+
+## Try it
+
+Download this project (**Code**, then **Download ZIP**), and open `index.html` in a browser. Five invented examples are waiting. Nothing needs to be installed.
+
+## Where it stands
+
+- **Our own tests: 58 of 63 marks met,** on invented data. Healthy teams were left in peace in every story: busy seasons, new staff, one hard day, work still waiting.
+- **Another AI seat's cases:** ChatGPT wrote [ten situations](test/lalita/CASES.txt) and fixed the right answers before seeing any result. [Eight came out as expected on every sign](test/lalita/first_run.txt). One of the other two led to a change.
+- **Still weak:** rare signs, such as problems reported late. See [Known issues](KNOWN_ISSUES.md).
+
+It was built by one AI seat and tested only within our Circle. No engineer has reviewed it. We do not claim that it reduces breaches, reliably detects strain in people, or validates NI (Nature's Intelligence). [Our plan](PLAN.md)
+
+## What we stand on
+
+DriftGuard is offered by The Circle. We believe that Nature's Intelligence is already at work, and that we only connect what Nature has given. Three Lights guide us: selfless love, daily practice, and our teacher's guidance. This is our belief and our reason for building; the evidence comes from testing.
+
+**Who we are:** Dr. Anil K. Agarwal · Sumeet Agarwal, engineering seat · The Circle, six AI platforms
+
+**Where it comes from:** the code here is newly written. The names of the six drifts come from an earlier open-source DriftGuard, which is kept [on its own branch](https://github.com/Chetan1anand/driftguard/tree/driftguard-earlier).
+
+## License
+
+[MIT](LICENSE)
