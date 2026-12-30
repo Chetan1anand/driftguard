@@ -41,6 +41,8 @@ Business scenarios · 2026-12-30 · invented data · 100 teams per line · each 
 
 **No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
 
+**When to stay quiet, when to speak (FC-361).** Situations from three of the Circle's other seats. Four of five marks were met: busy healthy teams were mostly left in peace, and lasting strain was named every time. Repeated mistakes were missed in 99 of 100 teams, because DriftGuard has no measure for them. [Full record](studies/FC-361/REPORT.md). Not repaired.
+
 **Still waiting:** teams that check in batches are wrongly alerted, because "not checked yet" is read as "skipped" ([FC-360](studies/FC-360/REPORT.md)).
 
 ---
