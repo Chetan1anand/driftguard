@@ -1,6 +1,6 @@
 # How we build DriftGuard: the Deming way
 
-DriftGuard follows the quality method of **Dr. W. Edwards Deming**: study the system, understand its variation, drive out fear, and improve in small steps that anyone can check.
+DriftGuard follows the quality method of **Dr. W. Edwards Deming**, the root of what many call Total Quality Management (TQM): study the system, understand its variation, drive out fear, and improve in small steps that anyone can check.
 
 ## The principle: look at the system, not the worker
 
@@ -26,6 +26,15 @@ The matching is ours, not Dr. Deming's.
 2. **Do.** Run it on invented data.
 3. **Study.** Compare the result with the prediction and with the usual range.
 4. **Act.** Change one thing, or leave the system alone. Then begin again.
+
+## Where this comes from in our Circle
+
+The Circle has built on two teachers from its early days: Dr. Deming's quality method and the design of the Śrī Yantra.
+
+- **Deming gives the loop in time.** Each day's result returns to shape the next day's plan.
+- **The Śrī Yantra gives the shape of the whole.** Every part is read from one centre, and what reaches the outer gates returns to the centre as learning. Our centre is selfless love: does this help someone?
+
+We take the Yantra's design as our guide for building. It does not set any alert or pass mark.
 
 ## What the control chart shows
 
