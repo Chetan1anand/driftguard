@@ -76,3 +76,17 @@ All marks of the second cycle are run again on fresh teams. The five missed ther
 30 December 2026 · Saved before the change · Fresh invented teams
 
 **Studied:** the fourth change did not help (12% and 26%), because the cause had been guessed. Counted this time: nearly all the needless questions came from the older question about a high starting rate, for teams whose true rate lies just under the 25% line. **The one change:** ask only when the rate is above 25% by more than two standard errors. The fourth change stays: it did no harm, and strange-day questions are now rare. **Marks:** the same 61. No more changes today, whatever the result.
+
+# Sixth cycle: let a recovered team be
+
+30 December 2026 · Saved before the change · Fresh invented teams · Decided by Dr. Agarwal, from ChatGPT's test 4
+
+**Studied:** ChatGPT (Lalita) wrote ten cases without seeing any result: 8 of 10 came out as she expected on every sign ([her words and the results](lalita/)). In test 4 DriftGuard asked about one hard day from which the team had already recovered. **The one change:** when one day explains everything and at least 3 ordinary days have followed, there is no alert and no question, only a small note beside the sign. If the hard day is more recent, the owner is still asked.
+
+| Story | Mark |
+|---|---|
+| One hard day, then 5 ordinary days | alerted 5% or less; asked about it 5% or less |
+| One hard day, and it is the latest one | alerted 5% or less; asked about it 80% or more |
+
+All other marks stay. **Kept as they are, on his word:** the question at three times the usual records, and "too few to judge" when only three days are given.
+**A limit said in advance:** a hard day that returns every few weeks could pass unseen, one period at a time.
