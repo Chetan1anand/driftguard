@@ -179,3 +179,8 @@ DG-356-04-R5,2026-12-30,invented data,1 Does the tool work?,No credentials suppl
 DG-356-05-R5,2026-12-30,invented data,1 Does the tool work?,Incomplete connection details (run again),ChatGPT,Claude,"Error, never demo",501; no events,pass,no,waiting
 DG-356-06-R5,2026-12-30,invented data,1 Does the tool work?,Unsupported system (run again),ChatGPT,Claude,400,400,pass,no,waiting
 DG-356-07-R5,2026-12-30,invented data,1 Does the tool work?,Real connection with nothing to report (run again),ChatGPT,Claude,Genuine empty result,not run: connections switched off,not run,no,waiting
+FC-361-1,2026-12-30,invented data,1 Does the tool work?,"Month-end, 20% more work: healthy teams alerted",Claude; situation from Gemini,Claude,10% or fewer,3 of 100,pass,no,waiting
+FC-361-2,2026-12-30,invented data,1 Does the tool work?,One busy day in ten: healthy teams alerted,Claude; situation from Microsoft Copilot,Claude,10% or fewer,6 of 100,pass,no,waiting
+FC-361-3,2026-12-30,invented data,1 Does the tool work?,"Planned catch-up, twice the work: healthy teams alerted",Claude; situation from ChatGPT,Claude,10% or fewer,3 of 100 (owner asked for all 100),pass,no,waiting
+FC-361-4,2026-12-30,invented data,1 Does the tool work?,"Lasting strain, half the reviews rushed: Fatigue named",Claude; situation from Microsoft Copilot,Claude,80% or more,100 of 100,pass,no,waiting
+FC-361-5,2026-12-30,invented data,1 Does the tool work?,Repeated mistakes left uncorrected: alert or question,Claude; situation from ChatGPT and Gemini,Claude,80% or more,1 of 100,fail,yes: almost always missed,waiting

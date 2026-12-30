@@ -46,6 +46,8 @@ We treat healthcare as a business, so the clinical signs were retired on 29 Dece
 - When a team checks its work in batches, items still waiting look like items that were skipped: 100 of 100 healthy teams were alerted. A record needs a third answer, "not checked yet".
 - When an outside system changed and a small team worked around it for one day, 13 of 100 healthy teams were alerted. Our limit is 10.
 
+**Repeated mistakes are not seen.** Found on 30 December 2026 by [study FC-361](validation/studies/FC-361/REPORT.md) (situation from other seats, test by Claude). **Not repaired.** When duplicate, uncorrected approvals rose from 2% to 30%, 99 of 100 teams brought neither an alert nor a question. DriftGuard has no measure for this. Its silence does not mean the work is sound.
+
 In a very small team, even team numbers can point to one person. DriftGuard does not yet guard against this.
 
 ## Only Team Check uses a team's own normal
