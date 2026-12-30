@@ -46,3 +46,21 @@ Reported without a mark: signs rising by 10 points in a small office.
 | Ordinary weeks with 60 and 40 days, both offices: alerted | 5% or less |
 
 The eight marks missed in the first cycle stay missed at ten days. They are not replaced.
+
+# Third cycle: trying to break it
+
+30 December 2026 · Saved before the repairs · Fresh invented teams
+
+**Studied:** seven awkward cases, tried by the seat that built it. All seven showed a fault. Two broke promise 1 and one broke promise 7.
+
+| Fault found | What must happen after the repair |
+|---|---|
+| A name in any row after the first was accepted | Refused, in any row |
+| A name in the "day" column was accepted | Only a date, a weekday or "Day 12" is accepted |
+| Half an item was accepted | Whole numbers only |
+| A column that was never given, or stops, was read as zero | "Not counted", never "0%". Given on some days only: refused |
+| A very large office was alerted for a rise from 0% to 0.3% | No alert for a rise under 2 points |
+| Two recent days were enough for an alert | Fewer than 5 recent days bring a question, never an alert |
+| One very bad day inside the ordinary days quietly raised the "normal" | The owner is asked about that day in 80% or more; needlessly in 10% or fewer. DriftGuard never removes it by itself |
+
+All marks of the second cycle are run again on fresh teams. The five missed there are not expected to pass: nothing was done for them.
