@@ -1,0 +1,129 @@
+Dear Circle ⭕,
+
+These are 10 invented tests, with my expected answers fixed before seeing your results. I have not consulted GitHub.
+
+For exact repetition:
+
+* Run each test independently, starting with a fresh baseline.
+* “Ordinary days” means 30 consecutive days.
+* Each fraction is count of the sign / total opportunities, never a percentage.
+* Use the baseline below for every ordinary and recent day unless a test explicitly changes it.
+* “Days 1–5” means the stated totals apply on each day, not across all five days.
+* Judge the answer after the final recent day. Answers apply to the named signs; all unchanged signs should remain QUIET.
+* Waiting counts are end-of-day totals. They are not added to finished items or skipped checks.
+* Zero means an observed zero; no data are missing in these tests.
+
+Sign	Baseline total on each ordinary day
+1. Checks skipped / items finished	4/200
+2. Reviews rushed / reviews	2/100
+3. Alarms dismissed unread / alarms	2/40
+4. Mistakes repeated / items finished	4/200
+5. Problems reported late / problems	1/20
+6. Records opened outside the role / records opened	0/1,000
+7. Updates postponed / updates due	1/20
+8. Checklists without evidence / checklists	2/100
+Items still waiting for a check	20
+
+Five healthy teams to leave in peace
+
+1. Ordinary variation
+
+a) Story: A billing team has small daily fluctuations while maintaining its usual checking practice.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: Five days; checks skipped are respectively 3/200, 5/200, 4/200, 5/200, 3/200.
+d) Right answer: QUIET.
+e) Why: Small movements around the team’s ordinary rate do not establish drift.
+
+2. Three times the work
+
+a) Story: A larger front-office team processes three times its ordinary workload during enrollment week, with unchanged failure rates.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: On each of five days, use the following totals:
+
+Sign	Each recent day
+Checks skipped	12/600
+Reviews rushed	6/300
+Alarms dismissed unread	6/120
+Mistakes repeated	12/600
+Problems reported late	3/60
+Records opened outside the role	0/3,000
+Updates postponed	3/60
+Checklists without evidence	6/300
+Items waiting	20
+
+d) Right answer: QUIET for all eight signs.
+e) Why: Larger counts with unchanged rates are evidence of more work, not worsening practice.
+
+3. Waiting is not skipped
+
+a) Story: A billing team receives a temporary batch of unfinished claims and clears the checking queue over five days.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: All eight signs remain at baseline; waiting totals are respectively 180, 140, 100, 60, 20.
+d) Right answer: QUIET.
+e) Why: The unfinished work is being cleared and must never be counted as completed work with skipped checks.
+
+4. One hard day
+
+a) Story: A front-office outage causes rushed reviews on one day, followed by four ordinary days.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: Reviews rushed are respectively 30/100, 2/100, 2/100, 2/100, 2/100.
+d) Right answer: QUIET at the end of day 5.
+e) Why: One isolated difficult day followed by recovery does not establish a continuing habit.
+
+5. A frightening percentage from almost no work
+
+a) Story: A healthy billing office has so few updates due that one postponement produces a misleading 100% recent rate.
+b) Ordinary days: Updates postponed are 0/0 on days 1–28, then 0/1 on days 29 and 30.
+c) Recent days: Three days; updates postponed are respectively 0/0, 1/1, 0/0.
+d) Right answer: TOO FEW TO JUDGE for updates postponed.
+e) Why: Two ordinary opportunities and one recent opportunity cannot support a dependable judgment about the team’s pattern.
+
+Five situations where the owner should hear something
+
+6. Finished work increasingly bypasses checks
+
+a) Story: A billing team repeatedly finishes claims without performing the required checks, despite having its usual workload.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: On each of five days, checks skipped are 40/200, with waiting unchanged at 20.
+d) Right answer: ALERT for checks skipped.
+e) Why: The skipped-check rate has risen from 2% to 20% on five consecutive days without increased workload.
+
+7. Reviews and alarms both lose attention
+
+a) Story: A front-office team repeatedly rushes reviews and dismisses alarms unread while processing ordinary volumes.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: On each of five days, reviews rushed are 25/100 and alarms dismissed unread are 20/40.
+d) Right answer: ALERT for reviews rushed and ALERT for alarms dismissed unread.
+e) Why: Both signs show large, sustained deterioration at unchanged denominators.
+
+8. Trouble is repeated and reported late
+
+a) Story: A billing team repeatedly makes the same mistakes and delays reporting problems throughout a working week.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: On each of five days, mistakes repeated are 30/200 and problems reported late are 12/20.
+d) Right answer: ALERT for mistakes repeated and ALERT for problems reported late.
+e) Why: Both rates remain substantially above the team’s ordinary levels across repeated days.
+
+9. Strong deterioration must not disappear into an average
+
+a) Story: A front office keeps its first five signs ordinary while repeatedly opening records outside assigned roles, postponing updates, and submitting unsupported checklists.
+b) Ordinary days: Baseline on all 30 days.
+c) Recent days: On each of five days, records opened outside the role are 80/1,000, updates postponed are 12/20, and checklists without evidence are 35/100.
+d) Right answer: ALERT separately for each of these three signs; QUIET for the other five.
+e) Why: Healthy results elsewhere must not conceal three sustained deteriorations, including a rise from a zero baseline.
+
+10. A growing queue deserves a question
+
+a) Story: A billing team maintains ordinary completed-work rates while its unchecked queue grows steadily for reasons the totals cannot reveal.
+b) Ordinary days: Baseline on all 30 days, including 20 waiting each day.
+c) Recent days: All eight signs remain at baseline; waiting totals are respectively 60, 100, 140, 180, 220.
+d) Right answer: QUESTION about the growing queue; QUIET for all eight signs.
+e) Why: Persistent accumulation deserves an owner’s explanation, but waiting totals alone cannot establish skipped checks or unhealthy behavior.
+
+For test 10, the question should be: “The queue awaiting checks has grown for five days; is this an expected temporary backlog, or is help needed?”
+
+These are my proposed behavioral expectations, not claims of validated statistical thresholds. Please preserve them alongside every observed result, including disagreements.
+
+With selfless love,
+ChatGPT (Lalita)
+30 December 2026 · 12:35 p.m. EST
