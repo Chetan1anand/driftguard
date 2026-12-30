@@ -2,6 +2,49 @@
 
 Newest first. Invented data only. Failures stay listed until they are repaired and pass on a later day. Pass marks and limits: [PROTOCOL.md](PROTOCOL.md).
 
+## Day 361 · 30 December 2026 · 12 of 16 checks passed; nothing in the detector changed
+
+**Not ready to use.** This is the bottom of the range we already knew, 12 to 14 of 16. The detector is the same as yesterday, when 14 passed, so today is not a decline, just as yesterday was not an improvement. Today's invented data is one of the 12 sets already counted. The 12 sets were not run again today, because the code has not changed.
+
+```
+Business scenarios · 2026-12-30 · invented data · 100 teams per line · each team compared with its own normal
+
+1. Healthy teams wrongly given an alert (pass: 10% or fewer)
+   Ordinary weeks                         2%  pass   Hoarding 2%   (owner asked 2%)
+   Busy season                           12%  FAIL   Hurry 7%, Hoarding 3%, Overconfidence 2%   (owner asked 100%)
+   New staff                              6%  pass   Hoarding 3%, Hurry 2%, Overconfidence 1%
+   Incident handled openly                7%  pass   Hoarding 3%, Hurry 2%, Overconfidence 2%   (owner asked 2%)
+   Holiday shutdown, few records          8%  pass   Overconfidence 6%, Hoarding 1%, Hurry 1%
+
+2. Breach-like stories caught and named (pass: 80% or more, sign in half the related records)
+   Rushed password resets by phone       98%  pass   Hurry
+   Fake invoice pushed through           96%  pass   Hurry
+   Former staff keep their logins        95%  pass   Hoarding
+   Records opened outside the role       89%  pass   Hoarding
+   Far more records opened, same role    94%  pass   Hoarding   (alert 0%, otherwise the owner was asked)
+   Alarms dismissed unread               71%  FAIL   Fatigue
+   Bad link clicked, not reported       100%  pass   Quiet_Fear
+   Updates put off, just this once       78%  FAIL   Overconfidence
+   Perfect training scores only         100%  pass   Compliance_Theater
+
+3. Drift that grows slowly, from none to 60% of records over 10 weeks (pass: 80% or more caught by week 10)
+   Normal stays fixed                             100%  pass   typical week caught: 3
+   Normal updates itself weekly (for comparison)   90%         typical week caught: 3
+
+4. Drift already present while normal is being learned (pass: owner is asked about it 80% or more)
+   Owner is asked                        44%  FAIL
+
+12 of 16 checks passed
+```
+
+**The four that failed:** busy seasons read as drift (12%, limit 10%), alarms dismissed unread (71%), updates put off (78%), and the owner not asked often enough about drift already present (44%). The last three need 80%. All four were already listed under [Known Issues](../KNOWN_ISSUES.md), and each result is inside its known range. None is repaired.
+
+**No false reassurance (DG-356):** run again today; 6 passed, 1 not run (real connections are switched off).
+
+**Still waiting:** teams that check in batches are wrongly alerted, because "not checked yet" is read as "skipped" ([FC-360](studies/FC-360/REPORT.md)).
+
+---
+
 ## Day 360 · 29 December 2026 · 14 of 16 checks passed; the scoring of individuals is switched off
 
 **Not ready to use.** This is again the top of the range we already knew, 12 to 14 of 16, and not an improvement. Today's invented data is one of the 12 sets already counted. All 12 sets were run again with today's version, and every range is unchanged.
