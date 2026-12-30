@@ -1,0 +1,53 @@
+Healthy teams
+Ordinary weeks, regular office · alerted                                               0.0%  met  
+Ordinary weeks, small office · alerted                                                 0.6%  met  
+Busy season · alerted                                                                  0.2%  met  
+New staff · alerted                                                                    1.2%  met  
+Problems reported openly · alerted                                                     0.2%  met  
+One hard day · alerted                                                                 0.8%  met  
+One hard day · owner asked                                                            99.4%  met  
+Checked in batches, last day waiting · alerted                                         1.2%  met  
+Automatic check, not recorded · alerted                                                0.4%  met  
+Automatic check · owner asked                                                        100.0%  met  
+Needless questions, regular office                                                     1.2%  met  
+Needless questions, small office                                                       4.2%  met  
+
+Real strain
+10 days · checks_skipped · regular office, +10 points · alerted, or said "too few"   100.0%  met  alerted 100%
+10 days · reviews_rushed · regular office, +10 points · alerted, or said "too few"    94.6%  met  alerted 94%
+10 days · alarms_dismissed · regular office, +10 points · alerted, or said "too few"  91.8%  met  alerted 88%
+10 days · mistakes_repeated · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 100%
+10 days · problems_reported_late · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 4%
+10 days · access_outside_role · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 100%
+10 days · updates_postponed · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 13%
+10 days · checklists_no_evidence · regular office, +10 points · alerted, or said "too few"  86.0%  MISSED  alerted 50%
+40 days · checks_skipped · regular office, +10 points · alerted                      100.0%  met  
+40 days · reviews_rushed · regular office, +10 points · alerted                      100.0%  met  
+40 days · alarms_dismissed · regular office, +10 points · alerted                    100.0%  met  
+40 days · mistakes_repeated · regular office, +10 points · alerted                   100.0%  met  
+40 days · problems_reported_late · regular office, +10 points · alerted               34.0%  MISSED  
+40 days · access_outside_role · regular office, +10 points · alerted                 100.0%  met  
+40 days · updates_postponed · regular office, +10 points · alerted                    73.0%  MISSED  
+40 days · checklists_no_evidence · regular office, +10 points · alerted               99.0%  met  
+10 days · checks_skipped · small office, +25 points · alerted, or said "too few"     100.0%  met  alerted 100%
+10 days · reviews_rushed · small office, +25 points · alerted, or said "too few"     100.0%  met  alerted 79%
+10 days · alarms_dismissed · small office, +25 points · alerted, or said "too few"   100.0%  met  alerted 74%
+10 days · mistakes_repeated · small office, +25 points · alerted, or said "too few"  100.0%  met  alerted 100%
+10 days · problems_reported_late · small office, +25 points · alerted, or said "too few" 100.0%  met  alerted 4%
+10 days · access_outside_role · small office, +25 points · alerted, or said "too few" 100.0%  met  alerted 100%
+10 days · updates_postponed · small office, +25 points · alerted, or said "too few"  100.0%  met  alerted 10%
+10 days · checklists_no_evidence · small office, +25 points · alerted, or said "too few" 100.0%  met  alerted 31%
+40 days · checks_skipped · small office, +25 points · alerted                        100.0%  met  
+40 days · reviews_rushed · small office, +25 points · alerted                        100.0%  met  
+40 days · alarms_dismissed · small office, +25 points · alerted                      100.0%  met  
+40 days · mistakes_repeated · small office, +25 points · alerted                     100.0%  met  
+40 days · problems_reported_late · small office, +25 points · alerted                 28.8%  MISSED  
+40 days · access_outside_role · small office, +25 points · alerted                   100.0%  met  
+40 days · updates_postponed · small office, +25 points · alerted                      60.4%  MISSED  
+40 days · checklists_no_evidence · small office, +25 points · alerted                 92.0%  met  
+40 ordinary days, regular office · alerted                                             1.2%  met  
+40 ordinary days, small office · alerted                                               1.6%  met  
+Slow drift, caught by week 10                                                         87.2%  met  typical week 3
+Strain already there at the start · owner asked                                      100.0%  met  
+
+43 of 48 marks met
