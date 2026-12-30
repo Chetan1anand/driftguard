@@ -64,3 +64,9 @@ The eight marks missed in the first cycle stay missed at ten days. They are not 
 | One very bad day inside the ordinary days quietly raised the "normal" | The owner is asked about that day in 80% or more; needlessly in 10% or fewer. DriftGuard never removes it by itself |
 
 All marks of the second cycle are run again on fresh teams. The five missed there are not expected to pass: nothing was done for them.
+
+# Fourth cycle: ask less
+
+30 December 2026 · Saved before the change · Fresh invented teams
+
+**Studied:** the new question about a strange day inside the ordinary days came needlessly in 13% (regular) and 23% (small) of teams. **The one change:** that day must also stand at least 25 points above the rest, with at least 5 signs. **Marks:** the same 61 as in the third cycle.
