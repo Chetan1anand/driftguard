@@ -57,7 +57,7 @@
         if (rn > 0 && d[m.sign] >= 5 && d[m.sign] / d[m.of] - rp >= 0.25 && (d[m.sign] - 0.5) / d[m.of] > b.p + 1.7 * (upper(b, d[m.of]) - b.p))
           normal.questions.push({ measure: m.id, day: i, text: `Among the ordinary days you chose, ${d.day || `day ${i + 1}`} is unlike the rest: ${pct(d[m.sign] / d[m.of])} of the time ${m.say}. Should it be left out?` });
       });
-      if (n >= 20 && k / n >= HIGH_START) normal.questions.push({ measure: m.id, text: `In the ordinary days you chose, ${pct(k / n)} of the time ${m.say}. Is that truly how you want it to be? ${m.ask}` });
+      if (n >= 20 && k / n - 2 * normal.measures[m.id].spread * Math.sqrt(HIGH_START * (1 - HIGH_START) / n) >= HIGH_START) normal.questions.push({ measure: m.id, text: `In the ordinary days you chose, ${pct(k / n)} of the time ${m.say}. Is that truly how you want it to be? ${m.ask}` });
     }
     return normal;
   }

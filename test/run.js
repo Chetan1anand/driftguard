@@ -1,4 +1,4 @@
-// Invented data only. Marks: PROTOCOL.md.   node test/run.js [cycle]   (1 to 4; default 4)
+// Invented data only. Marks: PROTOCOL.md.   node test/run.js [cycle]   (1 to 5; default 5)
 const { MEASURES, learn, compare } = require("../driftguard.js");
 function rng(s) { let a = 0; for (const c of s) a = (Math.imul(a, 31) + c.charCodeAt(0)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
@@ -21,7 +21,7 @@ function day(r, t, size, o = {}) {
   return d;
 }
 const days = (r, t, size, n, f = () => ({})) => Array.from({ length: n }, (_, i) => day(r, t, size, f(i)));
-const CYCLE = +(process.argv[2] || 4), N = 500, REG = 100, SMALL = 12; let good = 0, all = 0; const table = [];
+const CYCLE = +(process.argv[2] || 5), N = 500, REG = 100, SMALL = 12; let good = 0, all = 0; const table = [];
 function line(name, value, ok, note = "") { if (ok !== null) { all++; good += ok; } table.push([name, value, ok]); console.log(`${name.padEnd(84)}${(100 * value).toFixed(1).padStart(6)}%  ${ok === null ? "no mark" : ok ? "met" : "MISSED"}  ${note}`); }
 function trial(name, size, f, test, past = 30, now = 10) { let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : `cycle${CYCLE} `) + name + i), t = team(r), base = learn(days(r, t, size, past), 6); c += !!test(compare(base, days(r, t, size, now, f))); } return c / N; }
 const alerted = o => o.alerts.length > 0, asked = o => o.questions.length > 0;

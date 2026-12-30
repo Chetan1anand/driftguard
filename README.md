@@ -8,7 +8,7 @@ It takes a team's daily totals, compares them with that team's own normal, and a
 - `driftguard.js` · the core, with no other software needed
 - `test/` · the [plan and marks](test/PROTOCOL.md), saved before each run, and every result
 
-**Four test cycles, invented data.** The latest met 54 of 61 marks; every run is kept in `test/`. Healthy teams were left in peace in every story, including busy seasons, one hard day and work checked in batches. Repeated mistakes are caught. In the third cycle its builder tried to break it, found seven faults, two of which could have let a person's name in, and repaired them. Late-reported problems and postponed updates are still often missed.
+**Five test cycles, invented data.** The latest met 56 of 61 marks; every run is kept in `test/`. Healthy teams were left in peace in every story, including busy seasons, one hard day and work checked in batches. Repeated mistakes are caught. In the third cycle its builder tried to break it, found seven faults, two of which could have let a person's name in, and repaired them. Late-reported problems and postponed updates are still often missed.
 
 Designed, built and tested by one AI seat of the Circle. No engineer has reviewed it and no one outside has tested it. It has not been shown to help anyone yet.
 
