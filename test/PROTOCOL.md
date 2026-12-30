@@ -70,3 +70,9 @@ All marks of the second cycle are run again on fresh teams. The five missed ther
 30 December 2026 · Saved before the change · Fresh invented teams
 
 **Studied:** the new question about a strange day inside the ordinary days came needlessly in 13% (regular) and 23% (small) of teams. **The one change:** that day must also stand at least 25 points above the rest, with at least 5 signs. **Marks:** the same 61 as in the third cycle.
+
+# Fifth cycle: find the true cause
+
+30 December 2026 · Saved before the change · Fresh invented teams
+
+**Studied:** the fourth change did not help (12% and 26%), because the cause had been guessed. Counted this time: nearly all the needless questions came from the older question about a high starting rate, for teams whose true rate lies just under the 25% line. **The one change:** ask only when the rate is above 25% by more than two standard errors. The fourth change stays: it did no harm, and strange-day questions are now rare. **Marks:** the same 61. No more changes today, whatever the result.
