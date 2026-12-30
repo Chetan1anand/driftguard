@@ -34,6 +34,17 @@ It is a mirror, not a judge. It takes a team's daily totals, compares them only 
 
 Download this project (**Code**, then **Download ZIP**), and open `index.html` in a browser. Five invented examples are waiting. Nothing needs to be installed.
 
+## Open to all
+
+- **Read it.** The code, the promises, every test plan and every result are here, failures included.
+- **Use it, change it, share it.** It is free under the [MIT License](LICENSE). Please keep the license notice.
+- **It needs nothing closed to run.** Any browser will do: no account, no server, no other software. Opening the page contacts no one.
+- **Your numbers stay with you.** Nothing you type is sent or stored.
+
+To be exact: commercial AI systems helped us build and test it, and GitHub hosts it. DriftGuard needs neither to run, and it can be moved anywhere.
+
+*Power given away: the method is open, the records stay in the users' hands, and no one can seize it.*
+
 ## Where it stands
 
 - **Our own tests: 58 of 63 marks met,** on invented data. Healthy teams were left in peace in every story: busy seasons, new staff, one hard day, work still waiting.
