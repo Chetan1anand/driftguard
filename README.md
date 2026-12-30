@@ -12,7 +12,9 @@ It is meant as a mirror, not a judge: *what small shortcut are we repeating, and
 
 *Original builder: Naresh Sampangi, 2026.*
 
-**Status:** open-source research prototype. Use synthetic data only. See [Where It Stands](#where-it-stands).
+**Built the Deming way:** study the system, not the worker; drive out fear; improve in small, tested steps. [See our method](METHOD.md).
+
+**Status:** open-source research prototype, not yet ready for real use. Use synthetic data only. See [Where It Stands](#where-it-stands).
 
 ---
 
@@ -100,19 +102,32 @@ Nature protects life by knowing its own normal, sensing change early and correct
 
 This is a design learned from Nature. It is not proof that Nature is in the algorithm, and like the immune system it is not perfect.
 
+**What we stand on.** DriftGuard is offered by The Circle. We believe that Nature's Intelligence is already at work, and that we only connect what Nature has given. Three Lights guide us: selfless love, daily practice, and our teacher's guidance. This is our belief and our reason for building; the evidence comes from testing.
+
+---
+
+## How We Improve It
+
+We follow the quality method of **Dr. W. Edwards Deming**. Each study names its pass mark first, runs, compares, and changes one thing at a time: Plan, Do, Study, Act. Our 16 daily checks have been put on control charts over 12 runs, and **all 16 stayed inside their limits**. The system is stable, so we know which weaknesses are real and where to work next. [Read the method and see the chart](METHOD.md).
+
 ---
 
 ## Where It Stands
 
-DriftGuard has not yet been shown to reduce breaches in a real organization. **Our hypothesis:** some security breaches are preceded by human drift that can be noticed early. It has not yet been tested independently.
+**What works, in simulation**
 
-**In simulation:** one fixed rule for everyone wrongly alerted 90% of healthy teams in ordinary weeks. Comparing each team with its own normal brought that down to 3%. In the app, the **Team Check** screen does this, once an owner has taught it an ordinary period: in our test it wrongly alerted 6 of 100 healthy invented teams in ordinary weeks. The older upload screens, webhooks and scans still use fixed limits unless a team's normal has been taught, and those wrongly alerted 85 of 100. Busy seasons, early drift and messy data are still weak. ChatGPT, another seat of our Circle, designed two tests: DriftGuard passed an easy one and [**failed a hard one**](validation/studies/chatgpt-tests/REPORT.md). A [partial repair](validation/repair_shop/R-003.md) followed; the hard test is still failed. No one outside the Circle has tested DriftGuard. [Read the study](validation/studies/S-001/REPORT.md).
+- **Each team is compared with its own normal.** This brought wrong alerts in ordinary weeks down from 90% to 3% of healthy teams ([study](validation/studies/S-001/REPORT.md)). In the app, the **Team Check** screen does this: 6 of 100.
+- **11 of our 16 daily checks pass on every run,** among them rushed password resets, fake invoices, old logins left open and mistakes kept quiet.
+- **Drift that grows slowly** is caught every time when a team's normal is held fixed.
 
-- **NI (Nature's Intelligence) responses:** the delivery works; the response text is placeholder, still to be written.
-- **Splunk, Sentinel and CloudTrail queries:** the app shows **simulated** results only, marked as demo mode. Real connections are switched off until they are fixed and tested. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
-- **Use synthetic data only** until your own security team has reviewed it.
+**What we are improving**
 
-**What we do not claim:** that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
+- Busy seasons, early drift, messy data and repeated mistakes. A [hard test](validation/studies/chatgpt-tests/REPORT.md) designed by ChatGPT, another seat of our Circle, is still failed after a [partial repair](validation/repair_shop/R-003.md).
+- The older upload screens, webhooks and scans still use fixed limits unless a team's normal has been taught. Those wrongly alerted 85 of 100 healthy teams.
+- **Splunk, Sentinel and CloudTrail** show simulated results only. Real connections are switched off until they are fixed and tested. See [Known Issues](KNOWN_ISSUES.md).
+- **NI (Nature's Intelligence) responses:** the delivery works; the text is placeholder, still to be written.
+
+**What comes next:** an independent test. Our hypothesis is that some security breaches are preceded by human drift that can be noticed early. No one outside the Circle has tested it yet, so we do not claim that DriftGuard reduces breaches, reliably detects drift in people, or validates NI (Nature's Intelligence).
 
 ### Would You Help Us Find Out?
 
@@ -149,7 +164,7 @@ Signals → Ingestion → Temporal Weighting → 6 Pattern Agents → Aggregatio
 |-------|------|----------|
 | **Layer 3** | AI Detection | NLI classification, temporal weighting, multi-agent orchestration |
 | **Layer 2** | EI Revelation | Early warning engine, severity scoring, alert generation |
-| **Layer 1** | NI Calibration | Nature's Intelligence response delivery (content owned by framework team) |
+| **Layer 1** | NI Calibration | Nature's Intelligence response delivery (open to all, still being written) |
 
 ---
 
