@@ -1,0 +1,70 @@
+Healthy teams
+Ordinary weeks, regular office · alerted                                               0.6%  met  
+Ordinary weeks, small office · alerted                                                 0.4%  met  
+Busy season · alerted                                                                  0.8%  met  
+New staff · alerted                                                                    0.6%  met  
+Problems reported openly · alerted                                                     0.6%  met  
+One hard day · alerted                                                                 0.6%  met  
+One hard day, since recovered · asked about it                                         0.0%  met  
+One hard day, the latest · alerted                                                     0.6%  met  
+One hard day, the latest · owner asked                                                99.4%  met  
+Checked in batches, last day waiting · alerted                                         0.8%  met  
+Automatic check, not recorded · alerted                                                0.4%  met  
+Automatic check · owner asked                                                        100.0%  met  
+Needless questions, regular office                                                     1.4%  met  
+Needless questions, small office                                                       0.0%  met  
+
+Real strain
+10 days · checks_skipped · regular office, +10 points · alerted, or said "too few"   100.0%  met  alerted 100%
+10 days · reviews_rushed · regular office, +10 points · alerted, or said "too few"    95.8%  met  alerted 95%
+10 days · alarms_dismissed · regular office, +10 points · alerted, or said "too few"  91.0%  met  alerted 86%
+10 days · mistakes_repeated · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 100%
+10 days · problems_reported_late · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 4%
+10 days · access_outside_role · regular office, +10 points · alerted, or said "too few" 100.0%  met  alerted 100%
+10 days · updates_postponed · regular office, +10 points · alerted, or said "too few"  99.6%  met  alerted 14%
+10 days · checklists_no_evidence · regular office, +10 points · alerted, or said "too few"  84.0%  MISSED  alerted 47%
+40 days · checks_skipped · regular office, +10 points · alerted                      100.0%  met  
+40 days · reviews_rushed · regular office, +10 points · alerted                      100.0%  met  
+40 days · alarms_dismissed · regular office, +10 points · alerted                    100.0%  met  
+40 days · mistakes_repeated · regular office, +10 points · alerted                   100.0%  met  
+40 days · problems_reported_late · regular office, +10 points · alerted               35.4%  MISSED  
+40 days · access_outside_role · regular office, +10 points · alerted                 100.0%  met  
+40 days · updates_postponed · regular office, +10 points · alerted                    75.8%  MISSED  
+40 days · checklists_no_evidence · regular office, +10 points · alerted               99.4%  met  
+10 days · checks_skipped · small office, +25 points · alerted, or said "too few"     100.0%  met  alerted 100%
+10 days · reviews_rushed · small office, +25 points · alerted, or said "too few"     100.0%  met  alerted 78%
+10 days · alarms_dismissed · small office, +25 points · alerted, or said "too few"   100.0%  met  alerted 74%
+10 days · mistakes_repeated · small office, +25 points · alerted, or said "too few"  100.0%  met  alerted 100%
+10 days · problems_reported_late · small office, +25 points · alerted, or said "too few" 100.0%  met  alerted 3%
+10 days · access_outside_role · small office, +25 points · alerted, or said "too few" 100.0%  met  alerted 100%
+10 days · updates_postponed · small office, +25 points · alerted, or said "too few"  100.0%  met  alerted 10%
+10 days · checklists_no_evidence · small office, +25 points · alerted, or said "too few" 100.0%  met  alerted 28%
+40 days · checks_skipped · small office, +25 points · alerted                        100.0%  met  
+40 days · reviews_rushed · small office, +25 points · alerted                        100.0%  met  
+40 days · alarms_dismissed · small office, +25 points · alerted                      100.0%  met  
+40 days · mistakes_repeated · small office, +25 points · alerted                     100.0%  met  
+40 days · problems_reported_late · small office, +25 points · alerted                 29.8%  MISSED  
+40 days · access_outside_role · small office, +25 points · alerted                   100.0%  met  
+40 days · updates_postponed · small office, +25 points · alerted                      55.8%  MISSED  
+40 days · checklists_no_evidence · small office, +25 points · alerted                 92.4%  met  
+40 ordinary days, regular office · alerted                                             0.6%  met  
+40 ordinary days, small office · alerted                                               1.2%  met  
+Slow drift, caught by week 10                                                         84.8%  met  typical week 3
+Strain already there at the start · owner asked                                      100.0%  met  
+
+Trying to break it
+A name in a later row is refused                                                     100.0%  met  
+A name in the day column is refused                                                  100.0%  met  
+Dates and weekdays are accepted                                                      100.0%  met  
+Half an item is refused                                                              100.0%  met  
+A column given on some days only is refused                                          100.0%  met  
+A column that stops is 'not counted', never zero                                     100.0%  met  
+A column never given is 'not counted'                                                100.0%  met  
+0% to 0.3% in a large office: no alert                                               100.0%  met  
+Two recent days: a question, never an alert                                          100.0%  met  
+A very bad day inside "normal", regular office · owner asked                         100.0%  met  
+Asked needlessly about ordinary days, regular office                                   2.4%  met  
+A very bad day inside "normal", small office · owner asked                            90.6%  met  
+Asked needlessly about ordinary days, small office                                     1.4%  met  
+
+58 of 63 marks met

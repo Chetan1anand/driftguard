@@ -1,0 +1,43 @@
+Healthy teams
+Ordinary weeks, regular office · alerted                         0.4%  met  
+Ordinary weeks, small office · alerted                           1.8%  met  
+Busy season · alerted                                            2.4%  met  
+New staff · alerted                                              1.0%  met  
+Problems reported openly · alerted                               0.2%  met  
+One hard day · alerted                                           1.0%  met  
+One hard day · owner asked                                      99.8%  met  
+Checked in batches, last day waiting · alerted                   1.0%  met  
+Automatic check, not recorded · alerted                          0.2%  met  
+Automatic check · owner asked                                  100.0%  met  
+Needless questions, regular office                               3.0%  met  
+Needless questions, small office                                 3.8%  met  
+
+Real strain
+Hurry: checks were skipped · regular office, +10 points        100.0%  met  
+Fatigue: reviews were rushed · regular office, +10 points       91.6%  met  
+Fatigue: alarms were dismissed unread · regular office, +10 points  88.0%  met  
+Repeated mistakes: items were duplicated or left uncorrected · regular office, +10 points 100.0%  met  
+Quiet fear: problems were reported late · regular office, +10 points   2.6%  MISSED  
+Hoarding: records were opened outside the role · regular office, +10 points 100.0%  met  
+Overconfidence: updates were put off · regular office, +10 points  13.8%  MISSED  
+Compliance theater: checklists had no evidence behind them · regular office, +10 points  44.6%  MISSED  
+Hurry: checks were skipped · small office, +25 points          100.0%  met  
+Fatigue: reviews were rushed · small office, +25 points         77.4%  MISSED  
+Fatigue: alarms were dismissed unread · small office, +25 points  72.2%  MISSED  
+Repeated mistakes: items were duplicated or left uncorrected · small office, +25 points 100.0%  met  
+Quiet fear: problems were reported late · small office, +25 points   3.8%  MISSED  
+Hoarding: records were opened outside the role · small office, +25 points 100.0%  met  
+Overconfidence: updates were put off · small office, +25 points   9.4%  MISSED  
+Compliance theater: checklists had no evidence behind them · small office, +25 points  27.8%  MISSED  
+Hurry: checks were skipped · small office, +10 points           74.6%  no mark  
+Fatigue: reviews were rushed · small office, +10 points         11.2%  no mark  
+Fatigue: alarms were dismissed unread · small office, +10 points   9.4%  no mark  
+Repeated mistakes: items were duplicated or left uncorrected · small office, +10 points  76.4%  no mark  
+Quiet fear: problems were reported late · small office, +10 points   0.8%  no mark  
+Hoarding: records were opened outside the role · small office, +10 points 100.0%  no mark  
+Overconfidence: updates were put off · small office, +10 points   2.2%  no mark  
+Compliance theater: checklists had no evidence behind them · small office, +10 points   2.8%  no mark  
+Slow drift, caught by week 10                                   87.0%  met  typical week 3
+Strain already there at the start · owner asked                100.0%  met  
+
+22 of 30 marks met

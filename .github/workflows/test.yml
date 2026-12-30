@@ -1,0 +1,36 @@
+name: Tests
+
+# Runs on every change, and once a day on fresh invented teams (the date is the seed).
+# It only reports. Marks that are missed are shown, not hidden.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Invented teams
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: The saved run repeats exactly
+        run: node test/run.js 6 | diff - test/sixth_run.txt
+      - name: ChatGPT's ten cases
+        run: node test/lalita/run.js | tee cases.txt && diff cases.txt test/lalita/after_sixth_cycle.txt
+      - name: Fresh teams for today
+        run: |
+          set -o pipefail
+          node test/run.js 6 "$(date -u +%F)" | tee today.txt
+          { echo '## Fresh teams today'; echo '```'; cat today.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
