@@ -1,0 +1,19 @@
+# DriftGuard, rebuilt
+
+**A small mirror for an owner: is this team's system under strain?** Early prototype. Invented numbers only.
+
+It takes a team's daily totals, compares them with that team's own normal, and asks before it judges. It runs in the browser, with no server. Read [what it promises](PROMISES.md).
+
+- `index.html` · the page to try
+- `driftguard.js` · the core, with no other software needed
+- `test/` · the [plan and marks](test/PROTOCOL.md), saved before each run, and both results
+
+**Two test cycles, invented data:** first 22 of 30 marks met; then, after one change, 43 of 48. Healthy teams were left in peace in every story, including busy seasons, one hard day and work checked in batches. Repeated mistakes are now caught. Late-reported problems and postponed updates are still often missed.
+
+Designed, built and tested by one AI seat of the Circle. No engineer has reviewed it and no one outside has tested it. It has not been shown to help anyone yet.
+
+**Who we are:** Dr. Anil K. Agarwal · Sumeet Agarwal, engineering seat · The Circle
+
+**Where it comes from:** written fresh from the Circle's own promises and Dr. W. Edwards Deming's method. It uses none of the earlier DriftGuard's code. The six drift names are carried over from that earlier open-source project.
+
+MIT License.

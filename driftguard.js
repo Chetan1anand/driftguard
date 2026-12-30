@@ -14,7 +14,7 @@
   ];
   const EXTRA = ["day", "items_waiting"];
   const COLUMNS = [...new Set(["day", ...MEASURES.flatMap(m => [m.of, m.sign]), "items_waiting"])];
-  const LIMIT = 3, SMALLEST_TEAM = 5, FEWEST_DAYS = 15, HIGH_START = 0.25;
+  const LIMIT = 3, CLEAR = 0.10, SMALLEST_TEAM = 5, FEWEST_DAYS = 15, HIGH_START = 0.25;
   const sum = (days, k) => days.reduce((t, d) => t + (d[k] || 0), 0);
 
   function read(rows) {
@@ -51,18 +51,21 @@
 
   const pct = x => `${(100 * x).toFixed(x < 0.1 ? 1 : 0)}%`;
   function upper(b, n) { return b.p + LIMIT * b.spread * Math.sqrt(b.p * (1 - b.p) * (1 / n + 1 / b.n)); }
+  // Smallest rise this many chances could reliably show
+  function reach(b, n) { return (upper(b, n) - b.p) * (LIMIT + 1) / LIMIT + 0.5 / n; }
   function beyond(days, m, b) {
     const n = sum(days, m.of), k = sum(days, m.sign);
     return n > 0 && k >= 3 && (k - 0.5) / n > upper(b, n);
   }
 
   function compare(normal, rows) {
-    const days = read(rows), out = { alerts: [], questions: [], unknown: [], counted: [] };
+    const days = read(rows), out = { alerts: [], questions: [], unknown: [], faint: [], counted: [] };
     for (const m of MEASURES) {
       const b = normal.measures[m.id], n = sum(days, m.of), k = sum(days, m.sign);
       if (b.n < 20 || n < 5) { out.unknown.push(m.id); continue; }
-      const rate = k / n, row = { measure: m.id, drift: m.drift, usual: b.p, now: rate, limit: upper(b, n) };
+      const rate = k / n, row = { measure: m.id, drift: m.drift, usual: b.p, now: rate, limit: upper(b, n), reach: reach(b, n) };
       out.counted.push(row);
+      if (row.reach > CLEAR) out.faint.push({ ...row, text: `Too few to judge yet: only a rise of about ${Math.ceil(100 * row.reach)} points would show in how often ${m.say}. More days will make it clearer.` });
       if (!beyond(days, m, b)) continue;
       const facts = `Usually ${pct(b.p)} of the time ${m.say}. In these ${days.length} days it was ${pct(rate)}.`;
       if (m.id === "checks" && rate >= 0.9) { out.questions.push({ ...row, text: `${facts} Did an automatic check take over?` }); continue; }

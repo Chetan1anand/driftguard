@@ -1,4 +1,4 @@
-// First cycle. Invented data only. Marks: PROTOCOL.md.   node test/run.js
+// Invented data only. Marks: PROTOCOL.md.   node test/run.js [cycle]   (cycle 1 or 2, default 2)
 const { MEASURES, learn, compare } = require("../driftguard.js");
 function rng(s) { let a = 0; for (const c of s) a = (Math.imul(a, 31) + c.charCodeAt(0)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
@@ -21,9 +21,9 @@ function day(r, t, size, o = {}) {
   return d;
 }
 const days = (r, t, size, n, f = () => ({})) => Array.from({ length: n }, (_, i) => day(r, t, size, f(i)));
-const N = 500, REG = 100, SMALL = 12; let good = 0, all = 0; const table = [];
-function line(name, value, ok, note = "") { if (ok !== null) { all++; good += ok; } table.push([name, value, ok]); console.log(`${name.padEnd(62)}${(100 * value).toFixed(1).padStart(6)}%  ${ok === null ? "no mark" : ok ? "met" : "MISSED"}  ${note}`); }
-function trial(name, size, f, test) { let c = 0; for (let i = 0; i < N; i++) { const r = rng(name + i), t = team(r), base = learn(days(r, t, size, 30), 6); c += !!test(compare(base, days(r, t, size, 10, f))); } return c / N; }
+const CYCLE = +(process.argv[2] || 2), N = 500, REG = 100, SMALL = 12; let good = 0, all = 0; const table = [];
+function line(name, value, ok, note = "") { if (ok !== null) { all++; good += ok; } table.push([name, value, ok]); console.log(`${name.padEnd(84)}${(100 * value).toFixed(1).padStart(6)}%  ${ok === null ? "no mark" : ok ? "met" : "MISSED"}  ${note}`); }
+function trial(name, size, f, test, past = 30, now = 10) { let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : "cycle2 ") + name + i), t = team(r), base = learn(days(r, t, size, past), 6); c += !!test(compare(base, days(r, t, size, now, f))); } return c / N; }
 const alerted = o => o.alerts.length > 0, asked = o => o.questions.length > 0;
 const healthy = (name, size, f, max) => { const a = trial(name, size, f, alerted); line(name + " · alerted", a, a <= max); };
 console.log("Healthy teams");
@@ -41,8 +41,17 @@ healthy("Automatic check, not recorded", REG, auto, .05);
 for (const [n, s] of [["regular", REG], ["small", SMALL]]) { const a = trial(`Ordinary weeks, ${n} office`, s, undefined, asked); line(`Needless questions, ${n} office`, a, a <= .1); }
 console.log("\nReal strain");
 const named = id => o => o.alerts.some(a => a.measure === id);
-for (const [n, s, rise, mark] of [["regular office, +10 points", REG, .10, true], ["small office, +25 points", SMALL, .25, true], ["small office, +10 points", SMALL, .10, null]])
+if (CYCLE === 1) for (const [n, s, rise, mark] of [["regular office, +10 points", REG, .10, true], ["small office, +25 points", SMALL, .25, true], ["small office, +10 points", SMALL, .10, null]])
   for (const m of MEASURES) { const a = trial(m.id + n, s, () => ({ sign: m.id, rise }), named(m.id)); line(`${m.drift}: ${m.say} · ${n}`, a, mark && a >= .8); }
-{ let c = 0, wk = []; for (let i = 0; i < N; i++) { const r = rng("slow" + i), t = team(r), m = MEASURES[i % 8], base = learn(days(r, t, REG, 30), 6); for (let w = 1; w <= 10; w++) if (named(m.id)(compare(base, days(r, t, REG, 10, () => ({ sign: m.id, rise: .015 * w }))))) { c++; wk.push(w); break; } } wk.sort((a, b) => a - b); line("Slow drift, caught by week 10", c / N, c / N >= .8, `typical week ${wk[wk.length >> 1]}`); }
-{ let c = 0; for (let i = 0; i < N; i++) { const r = rng("start" + i), t = team(r), m = MEASURES[i % 8]; c += learn(days(r, t, REG, 30, () => ({ set: { [m.id]: .5 } })), 6).questions.some(q => q.measure === m.id); } line("Strain already there at the start · owner asked", c / N, c / N >= .8); }
+else {
+  const said = id => o => named(id)(o) || o.faint.some(a => a.measure === id) || o.unknown.includes(id);
+  for (const [n, s, rise] of [["regular office, +10 points", REG, .10], ["small office, +25 points", SMALL, .25]]) {
+    for (const m of MEASURES) { const f = () => ({ sign: m.id, rise }), a = trial(m.id + n, s, f, said(m.id)), al = trial(m.id + n, s, f, named(m.id)); line(`10 days · ${m.sign} · ${n} · alerted, or said "too few"`, a, a >= .9, `alerted ${(100 * al).toFixed(0)}%`); }
+    for (const m of MEASURES) { const a = trial("long" + m.id + n, s, () => ({ sign: m.id, rise }), named(m.id), 60, 40); line(`40 days · ${m.sign} · ${n} · alerted`, a, a >= .8); }
+  }
+  for (const [n, s] of [["regular", REG], ["small", SMALL]]) { const a = trial("long ordinary " + n, s, undefined, alerted, 60, 40); line(`40 ordinary days, ${n} office · alerted`, a, a <= .05); }
+}
+{ let c = 0, wk = []; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : "cycle2 ") + "slow" + i), t = team(r), m = MEASURES[i % 8], base = learn(days(r, t, REG, 30), 6); for (let w = 1; w <= 10; w++) if (named(m.id)(compare(base, days(r, t, REG, 10, () => ({ sign: m.id, rise: .015 * w }))))) { c++; wk.push(w); break; } } wk.sort((a, b) => a - b); line("Slow drift, caught by week 10", c / N, c / N >= .8, `typical week ${wk[wk.length >> 1]}`); }
+{ let c = 0; for (let i = 0; i < N; i++) { const r = rng((CYCLE === 1 ? "" : "cycle2 ") + "start" + i), t = team(r), m = MEASURES[i % 8]; c += learn(days(r, t, REG, 30, () => ({ set: { [m.id]: .5 } })), 6).questions.some(q => q.measure === m.id); } line("Strain already there at the start · owner asked", c / N, c / N >= .8); }
 console.log(`\n${good} of ${all} marks met`);
+if (typeof module !== "undefined") module.exports = { rng, team, day, days };
