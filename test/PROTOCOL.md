@@ -102,3 +102,5 @@ All other marks stay. **Kept as they are, on his word:** the question at three t
 **What we expect:** the share noticed grows with the days. **If it does not,** the fault is in the detector and not in the waiting. **Healthy teams** are watched over the same days: alerted 5% or less.
 
 The fifth missed mark is about saying "too few to judge" within 10 days, for checklists. It is counted here only as it was before.
+
+**Result, added after the run:** the share noticed grew with the days for both signs, so the detector is not blind to them. Updates put off passed 80% at 80 days in both offices. Problems reported late did not reach 80% even at 160 days (73.6% and 65.6%). Healthy teams stayed at 3.2% or less. **What we learned:** quiet fear should be asked about, not only counted. The detector is unchanged.

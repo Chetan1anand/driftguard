@@ -13,4 +13,6 @@
 7. **Silence is never "all is well."** It says what it counted, and when it knows too little.
 8. **It asks about the system, never the worker.** The owner decides.
 
+**Added 31 December 2026, a rule for whoever uses it:** never use it to evaluate, rank, pay or discipline anyone. After each question, ask: *Does this match what you see? What got in the way?* This rule comes from an older quality manual in our own papers. The code cannot enforce it; the owner must keep it.
+
 **Method.** Dr. W. Edwards Deming: Plan, Do, Study, Act, with control limits drawn from the team's own variation. **Shape.** The design of the Śrī Yantra: one centre, every measure read from it, and what is learned at the edge returns to the centre.

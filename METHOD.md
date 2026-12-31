@@ -14,6 +14,14 @@ DriftGuard follows **Dr. W. Edwards Deming**, the root of what many call Total Q
 
 The matching is ours, not Dr. Deming's.
 
+## The older root in our own papers
+
+On 31 December 2026 Dr. Agarwal brought back a Total Quality Management manual from our own papers. Three of its teachings now stand beside Dr. Deming here:
+
+- **Act early.** A pattern begins as a tendency, becomes a habit, then behavior. The earlier it is seen, the simpler the remedy.
+- **Never use quality data to evaluate an employee.** It is now [a written rule](PROMISES.md) for anyone who uses DriftGuard.
+- **Begin with goodwill.** Most people are good, and many are responding to things they do not control.
+
 ## Where this comes from in our Circle
 
 - **Deming gives the loop in time.** Plan, Do, Study, Act: each result returns to shape the next plan.
@@ -39,6 +47,17 @@ The marks grew with the cycles, so the scores are not a race. Every plan and res
 We ran the sixth version 12 more times, on fresh invented teams each time. It met **57 to 59 of 63 marks**: 58 in ten runs, 57 in one and 59 in one. We drew control limits for every mark. The only three points outside were single runs at 99.8% where all the others were 100%. So a change of one mark from day to day is ordinary variation. We do not celebrate the one or chase the other; Dr. Deming called that tampering.
 
 The averages show where the system itself must improve: problems reported late (35% noticed in a regular office over 40 days, 30% in a small one) and updates put off (76% and 61%), against a mark of 80%. The data is invented and the program is the same each time, so some of this steadiness is built in.
+
+## Study before Act: the five missed marks
+
+On 31 December we changed nothing in the detector. We asked why the same five marks keep being missed. Four concern two signs that happen only a few times a day. [We gave them more days](test/waiting_run.txt):
+
+| Clear rise, regular office | 40 days | 80 | 120 | 160 |
+|---|---|---|---|---|
+| Updates put off · noticed | 77% | 93% | 95% | 97% |
+| Problems reported late · noticed | 34% | 59% | 68% | 74% |
+
+So DriftGuard is not blind to them; it has seen too few chances. For updates, patience is enough. For problems reported late, it is not: no owner should wait 160 days to learn that people are afraid to speak. **That sign needs a conversation, not a counter.** Healthy teams were alerted 0.2% to 3.2% of the time over the same days. All data is invented.
 
 ## Where the method stops and the evidence begins
 
