@@ -1,64 +1,87 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DriftGuard rebuilt</title>
-<meta name="claude:search" content="A small tool that compares a billing or front-office team's recent daily totals with that team's own normal and shows control limits, questions and alerts. Opens with invented example offices to tap through; people can paste their own daily totals. Stone and black page with a brick accent and one chart of eight measures.">
+<title>DriftGuard</title>
+<meta name="claude:search" content="A mirror for teams. It compares a team's recent daily totals with that team's own usual, says in one sentence what has changed, and offers a question to ask. Opens with an example office and five situations to choose from; people can add their own daily totals. White page with a deep indigo top and a coral accent.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#14110f,#f0ebe4);--pan:light-dark(#fff,#24201d);--red:light-dark(#b5301a,#ff8566);--soft:light-dark(#5c5650,#b9b0a6);--rule:light-dark(#c9c3ba,#48413b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13122b);--ink:light-dark(#1b1a38,#f1eff8);--soft:light-dark(#5a5875,#b6b3cc);--pan:light-dark(#f4f3f9,#1e1c40);--rule:light-dark(#dcdae8,#3a3763);--top:#25235a;--hot:light-dark(#c2410c,#ff9a6b);--usual:light-dark(#a5a2c4,#6f6b9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
-main{max-width:1000px;margin:auto;padding:28px max(16px,4vw) 60px}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px}h2{font-size:24px;line-height:1.15;margin:44px 0 10px}p{margin:0 0 12px;max-width:66ch}
-.s{color:var(--soft);font-size:14px}
-button,textarea,input{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:none;cursor:pointer}
-button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-</style></head><body><main>
-<h1>DriftGuard, rebuilt</h1>
-<p>Is this team's <b>system</b> under strain? It compares a team only with its own normal, and it asks before it judges.</p>
-<style>.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}#out{background:var(--pan);padding:clamp(16px,3vw,28px);margin-top:12px}#say{font-size:clamp(20px,3.4vw,26px);line-height:1.25;font-weight:700;margin:0 0 14px;max-width:44ch}
-.m{border-top:1px solid var(--rule);padding:12px 0 14px}.m b{font-weight:400}.m.hot b{font-weight:700;color:var(--red)}.top{display:flex;justify-content:space-between;gap:12px}.top span{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
-.t{position:relative;height:16px;background:var(--bg);margin-top:8px}.t i{position:absolute;top:0;bottom:0;left:0;background:var(--rule)}.t u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}.t s{position:absolute;top:1px;width:14px;height:14px;border-radius:50%;margin-left:-7px;background:var(--ink)}.hot .t s{background:var(--red)}
-.q{margin:0 0 10px;padding:0;list-style:none}.q li{margin:0 0 10px;max-width:66ch}.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0}</style>
-<div class="pick" id="pick" role="group" aria-label="Example fortnights"></div>
-<p class="s" id="note">One invented office, five invented fortnights. Tap to compare.</p>
-<section id="out" aria-live="polite"><p id="say"></p><ul class="q" id="q"></ul><p id="ask" hidden><b>Does this match what you see? What got in the way?</b> Ask the people who do the work. Never use these numbers to judge anyone.</p><div id="rows"></div>
-<p class="s">Grey band: this team's usual rate. Black line: its own limit. Dot: these days. "Nothing unusual" means only in what was counted. It never means that all is well.</p></section>
-<style>.own label{display:block;margin:14px 0 6px;font-weight:700}textarea{width:100%;height:120px;background:var(--pan);border:1px solid var(--rule);padding:10px;font-size:16px;white-space:pre;overflow:auto}#size{width:110px;height:44px;background:var(--pan);border:1px solid var(--rule);padding:8px;font-size:16px}#err{color:var(--red);font-weight:700}.cols{overflow-wrap:anywhere}ul.p{padding-left:20px;max-width:66ch}ul.p li{margin-bottom:8px}</style>
-<section class="own"><h2>Try it with your own daily totals</h2>
-<p>Offered freely for personal use; groups and institutions are welcome too. Nothing you type is sent anywhere; it stays in this page.</p>
-<label for="past">Ordinary days, 15 or more</label><textarea id="past" spellcheck="false"></textarea>
-<label for="now">Recent days</label><textarea id="now" spellcheck="false"></textarea>
-<label for="size">People in the team</label><input id="size" type="number" min="1" value="6" inputmode="numeric">
-<p style="margin-top:14px"><button class="go" id="go">Compare these days</button></p><p id="err" role="alert"></p>
-<p class="s cols">One line a day, totals only. First line: <span id="cols"></span>. Leave out any column you do not count.</p></section>
-<section><h2>What it promises</h2><ul class="p">
-<li><b>Team totals only.</b> It refuses names and single records, and any team smaller than five.</li>
-<li><b>Not yet is not skipped.</b> Waiting work is counted apart.</li>
-<li><b>Busy is not drift,</b> and one hard day is not a habit.</li>
-<li><b>It asks about the system,</b> never the worker. The owner decides.</li></ul></section>
-<section><h2>What six test cycles showed</h2>
-<p><b>Healthy teams were left in peace in every story:</b> busy seasons, one hard day, work still waiting, new staff.</p>
-<p><b>Then its builder tried to break it and found seven faults.</b> Two could have let a person's name in. All seven are repaired. The latest run met 58 of 63 marks.</p>
-<p><b>Another AI seat, ChatGPT, then wrote ten situations</b> and fixed the right answers before seeing any result. Eight came out as expected on every sign. One of the other two led to a change: a team that has recovered from one hard day is now let be.</p>
-<p><b>Still weak:</b> late-reported problems and postponed updates are often missed, even over 40 days, because they happen so rarely. For late-reported problems, even 160 days was not enough. Ask people whether it is safe to bring bad news.</p>
-<p class="s">Invented data only, designed by one AI and tested within the Circle. This is not independent validation, and it has not been shown to help anyone yet. Built on Dr. W. Edwards Deming's method of control limits and Plan, Do, Study, Act. The Circle, 31 December 2026.</p></section>
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.w{max-width:860px;margin:auto;padding-inline:max(20px,4vw)}
+header{background:var(--top);color:#fff;padding-block:36px 40px}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0 0 10px;font-weight:650;letter-spacing:-.02em}
+header p,.s{text-wrap:pretty}header p{font-size:clamp(18px,3vw,21px);line-height:1.4;margin:0;max-width:36em;color:#e4e2f5}
+h2{font-size:26px;line-height:1.2;margin:0 0 14px;font-weight:650;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:62ch}section{padding-block:36px;border-top:1px solid var(--rule)}section:first-child{border:0}
+.s{color:var(--soft);font-size:15px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+select,input,textarea{background:var(--bg);border:1px solid var(--soft);border-radius:8px;padding:10px 12px;min-height:46px}
+select{width:100%;max-width:360px}
+label{display:block;font-weight:600;margin:0 0 6px}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#25235a,#f1eff8);color:light-dark(#fff,#1b1a38);font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+#out{background:var(--pan);border-radius:14px;padding:clamp(20px,4vw,34px);margin-top:20px}
+#say{font-size:clamp(25px,5vw,34px);line-height:1.18;font-weight:650;letter-spacing:-.015em;margin:0 0 6px}
+.f+.f{border-top:1px solid var(--rule);margin-top:24px;padding-top:24px}
+.f h3{font-size:20px}.b{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;margin:20px 0}
+.b div{height:26px}.b i{display:block;height:100%;min-width:3px;border-radius:4px;background:var(--usual)}.b .n{background:var(--hot)}.b b{font-size:19px;white-space:nowrap}
+.ask{font-size:20px;line-height:1.35;margin:4px 0 0}.ask+.s{margin:6px 0 0}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-size:22px;width:16px}details[open]>summary::before{content:"\2212"}summary::-webkit-details-marker{display:none}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{color:var(--soft);font-weight:600}.hot{color:var(--hot);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 32px}.three p{margin:0}
+textarea{width:100%;height:130px;white-space:pre;overflow:auto;display:block}.row{display:flex;flex-wrap:wrap;gap:18px 28px;margin:18px 0}.row input{width:130px}#err{color:var(--hot);font-weight:600}#file{width:100%;max-width:420px}
+footer{border-top:1px solid var(--rule);padding-block:26px 48px}
+@media print{#own,.pick,footer .s+.s{display:none}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.b i,#out{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<header><div class="w"><h1>DriftGuard</h1><p>A mirror for teams. It shows when the work has changed, and helps you ask why.</p></div></header>
+<main class="w">
+<section>
+<div class="pick"><label for="ex">See an example</label><select id="ex"></select></div>
+<div id="out" aria-live="polite"><p id="say"></p><p class="s" id="sub"></p><div id="found"></div>
+<details><summary>See all eight signs</summary><table><thead><tr><th>Sign</th><th>Usual</th><th>Now</th><th>Reading</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="s" style="margin-top:12px">This covers only what was counted. For the rest, ask the people who do the work.</p></details></div>
+</section>
+<section><h2>How it works</h2><div class="three">
+<div><h3>You bring daily totals</h3><p>How many items were finished, how many checks were skipped. Never a name.</p></div>
+<div><h3>It learns your team's usual</h3><p>Your team is compared only with itself. A busy season is not a problem, and one hard day is not a habit.</p></div>
+<div><h3>It offers a question</h3><p>Not a verdict. You ask the people who do the work, and you decide.</p></div></div></section>
+<section id="own"><h2>Use it with your team</h2>
+<p>Free for personal use. Groups and institutions are welcome too. Your numbers stay on this page and are not sent anywhere.</p>
+<p>Fill in <a href="template.csv" download>the blank sheet</a>, one line for each day. Twenty-five days or more works well.</p>
+<label for="file">Choose your sheet (CSV)</label><input type="file" id="file" accept=".csv,.txt,text/csv">
+<details><summary>Or paste from a spreadsheet</summary><label for="data">Headings first, then one line for each day</label><textarea id="data" spellcheck="false"></textarea></details>
+<div class="row"><div><label for="last">Recent days to look at</label><input id="last" type="number" min="1" value="10" inputmode="numeric"></div>
+<div><label for="size">People in the team</label><input id="size" type="number" min="1" inputmode="numeric" placeholder="5 or more"></div></div>
+<button class="go" id="go">Show what has changed</button><p id="err" role="alert"></p>
+<details><summary>What to count</summary><p>Count any pair you can. Leave out the columns you don't use.</p><table><thead><tr><th>Each day's total</th><th>And how many of them were</th></tr></thead><tbody id="cols"></tbody></table></details></section>
+<section><h2>One rule</h2><p class="ask">Never use it to evaluate, rank, pay or discipline anyone.</p><p class="s">A number about a team is a question about the system, never about a person. That is why it takes only teams of five or more.</p></section>
 </main>
+<footer><div class="w"><p>Offered by The Circle, Dayton, Ohio.</p><p class="s">Built on Dr. W. Edwards Deming's quality method. <a href="https://github.com/Chetan1anand/driftguard/blob/main/METHOD.md">Our method</a> · <a href="https://github.com/Chetan1anand/driftguard/blob/main/KNOWN_ISSUES.md">Known issues</a> · <a href="https://github.com/Chetan1anand/driftguard">Source</a></p></div></footer>
 <script src="driftguard.js"></script><script src="examples.js"></script>
 <script>{
-const $=i=>document.getElementById(i),D=window.DriftGuard,E=window.EXAMPLES,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},pc=x=>(100*x).toFixed(x<.1?1:0)+'%';
-const parse=s=>{const L=s.trim().split(/\r?\n/).filter(x=>x.trim()),h=(L.shift()||'').split(',').map(x=>x.trim());return L.map(l=>Object.fromEntries(l.split(',').map((v,i)=>[h[i]??'(extra)',h[i]==='day'?v.trim():v.trim()===''?NaN:Number(v)])))};
-const show=(past,now,size)=>{const base=D.learn(parse(past),size),r=D.compare(base,parse(now)),hot=new Set(r.alerts.map(a=>a.measure));
-$('say').textContent=r.alerts.length?`${r.alerts.length>1?r.alerts.length+' signs have':'One sign has'} moved beyond this team's own limit, and not only on one day.`:r.questions.length?'No alert. There is a question for the owner.':'Nothing unusual in what was counted.';
-$('q').replaceChildren(...[...r.alerts,...r.questions,...base.questions].map(a=>el('li','',a.text)));
-$('ask').hidden=!$('q').children.length;
-const name=id=>{const m=D.MEASURES.find(m=>m.id===id);return m.drift+': '+m.say};
-$('rows').replaceChildren(...r.counted.map(c=>{const d=el('div','m'+(hot.has(c.measure)?' hot':'')),t=el('div','top'),max=Math.max(.3,c.limit*1.15,c.now*1.1),at=x=>Math.min(100,100*x/max)+'%',b=el('div','t'),i=el('i'),u=el('u'),s=el('s');t.append(el('b','',name(c.measure)),el('span','',`${pc(c.usual)} → ${pc(c.now)}`));i.style.width=at(c.usual);u.style.left=at(c.limit);s.style.left=at(c.now);b.append(i,u,s);d.append(t,b);const f=r.faint.find(f=>f.measure===c.measure);if(f)d.append(el('div','s','Too few to judge well yet. More days will make it clearer.'));const g=r.settled.find(g=>g.measure===c.measure);if(g)d.append(el('div','s',g.text));return d}),...r.unknown.map(id=>{const d=el('div','m');d.append(el('b','',name(id)),el('div','s','Not counted, or too few to say anything.'));return d}))};
-const pick=n=>{[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('now').value=E.now[n].csv;$('past').value=E.past;$('err').textContent='';show(E.past,E.now[n].csv,6)};
-E.now.forEach((x,i)=>{const b=el('button','',x.name);b.id='ex-'+i;b.onclick=()=>pick(i);$('pick').append(b)});
-$('cols').textContent=D.COLUMNS.join(', ');
-$('go').onclick=()=>{$('err').textContent='';try{show($('past').value,$('now').value,Number($('size').value));[...$('pick').children].forEach(b=>b.setAttribute('aria-pressed',false));$('out').scrollIntoView({behavior:'smooth'})}catch(e){$('err').textContent=e.message}};
-const H=window.claude?.hot,ids=['past','now','size'];H?.snapshot?.(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));
-const start=d=>{pick(4);if(d&&d.now)ids.forEach(i=>{if(d[i])$(i).value=d[i]})};H?.ready?H.ready(start):start(H?.data);
+const $=i=>document.getElementById(i),D=window.DriftGuard,E=window.EXAMPLES,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+// sign name · sentence when it rises · what is counted
+const W={checks:['Checks skipped','Checks are being skipped more often','items'],reviews:['Reviews rushed','Reviews are being rushed more often','reviews'],alarms:['Alarms dismissed unread','Alarms are being dismissed unread more often','alarms'],mistakes:['Mistakes repeated','The same mistakes keep coming back','items'],problems:['Problems reported late','Problems are being reported later','problems'],access:['Records opened outside the role','More records are being opened outside the role','records'],updates:['Updates put off','Updates are being put off more often','updates'],checklists:['Checklists without evidence','More checklists have no evidence behind them','checklists']};
+const per=x=>x<.0095?`${Math.round(1000*x)} in 1,000`:`${Math.round(100*x)} in 100`;
+const parse=s=>{const L=s.trim().split(/\r?\n/).filter(x=>x.replace(/[,\t\s]/g,'')),sep=(L[0]||'').includes('\t')?'\t':',',h=(L.shift()||'').replace(/^\uFEFF/,'').split(sep).map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));return L.map(l=>Object.fromEntries(l.split(sep).map((v,i)=>[h[i]??'(extra)',h[i]==='day'?v.trim():v.trim()===''?NaN:Number(v)])))};
+const avg=(d,k)=>d.reduce((t,x)=>t+(x[k]||0),0)/d.length;
+const show=(past,now,size)=>{const base=D.learn(past,size),r=D.compare(base,now),A=r.alerts,Q=r.questions,one=a=>/came on one day/.test(a.text),last=t=>(t.match(/[^.?]*\?$/)||[t])[0].trim();
+const busy=base.items>0&&avg(now,'items_finished')>=1.5*base.items,f=[...A,...Q],a=f[0];
+const title=x=>x.measure==='waiting'?'Work is waiting, not skipped':x.measure==='volume'?'Far more records are being opened than usual':one(x)?'One hard day stands out':W[x.measure][1];
+$('say').textContent=!a?(busy?'Busier than usual, and working as it normally does':'Nothing unusual'):A.length>1?`${A.length} things have changed`:title(a);
+$('sub').textContent=`The last ${now.length} days, compared with this team's own usual.`;
+$('found').replaceChildren(...f.map((x,i)=>{const d=el('div','f');if(i||A.length>1)d.append(el('h3','',title(x)));
+if(W[x.measure]){const b=el('div','b'),mx=Math.max(x.now,x.usual);[['Usual',x.usual,''],['Now',x.now,'n']].forEach(([l,v,c])=>{const t=el('div'),k=el('i',c);k.style.width=100*v/mx+'%';t.append(k);b.append(el('span','',l),t,el('b','',per(v)))});d.append(el('p','s',`${W[x.measure][0]}, out of all ${W[x.measure][2]}`),b)}else d.append(el('p','',x.text.replace(last(x.text),'').trim()));
+d.append(el('p','s','A question to ask'),el('p','ask',last(x.text)));return d}),...(f.length?[el('p','s','Then ask the team: does this match what you see, and what got in the way?')]:[]),...base.questions.map(x=>{const d=el('div','f');d.append(el('h3','','About the earlier days'),el('p','',x.text));return d}));
+const hot=new Set(f.map(x=>x.measure)),tr=c=>{const t=el('tr');c.forEach(([x,k])=>t.append(el('td',k||'',x)));return t};
+$('rows').replaceChildren(...D.MEASURES.map(m=>{const c=r.counted.find(c=>c.measure===m.id);if(!c)return tr([[W[m.id][0]],['–'],['–'],['Not counted, or too few']]);
+const h=hot.has(m.id),s=r.settled.some(g=>g.measure===m.id),z=r.faint.some(g=>g.measure===m.id);return tr([[W[m.id][0]],[per(c.usual)],[per(c.now)],[h?'Changed':s?'One hard day, recovered':z?'Too few to tell':'As usual',h?'hot':'']])}))};
+const N=['An ordinary fortnight','A very busy season','One hard day','Work still waiting','Mistakes that keep returning'],O=[4,1,2,3,0];
+$('ex').append(...O.map(i=>{const o=el('option','',N[i]);o.value=i;return o}));
+const pick=()=>{show(parse(E.past),parse(E.now[$('ex').value].csv),6);$('sub').textContent+=' Example office, invented numbers.'};
+$('ex').onchange=pick;pick();
+$('cols').append(...D.MEASURES.map(m=>{const t=el('tr'),n=s=>{s=s.replace(/_/g,' ');return s[0].toUpperCase()+s.slice(1)};t.append(el('td','',n(m.of)),el('td','',n(m.sign)));return t}));
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('data').value=await f.text()};
+$('go').onclick=()=>{$('err').textContent='';try{if(!$('data').value.trim())throw new Error('Please choose your sheet, or paste your numbers.');if(!$('size').value)throw new Error('Please say how many people are in the team.');const d=parse($('data').value),n=Number($('last').value);if(!(n>=1)||d.length-n<15)throw new Error(`Please give at least 15 earlier days, besides the ${n||''} recent ones. This sheet has ${d.length} days in all.`);show(d.slice(0,-n),d.slice(-n),Number($('size').value));$('out').scrollIntoView({block:'start'})}catch(e){$('err').textContent=e.message}};
 }</script></body></html>
