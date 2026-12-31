@@ -18,6 +18,12 @@ It is a mirror, not a judge. It takes a team's daily totals, compares them only 
 
 [All eight promises](PROMISES.md), written before the code.
 
+## What it must never be used for
+
+**Never use it to evaluate, rank, pay or discipline anyone.** A number about a team is a question about the system. Used against people, it would teach them to hide the very problems it is meant to find.
+
+After every question, ask two more: **Does this match what you see? What got in the way?** Those who do the work often know the answer already.
+
 ## What it looks for
 
 | Sign, out of how many | It may point to |
@@ -49,7 +55,7 @@ To be exact: commercial AI systems helped us build and test it, and GitHub hosts
 
 - **Our own tests: 58 of 63 marks met,** on invented data. Healthy teams were left in peace in every story: busy seasons, new staff, one hard day, work still waiting.
 - **Another AI seat's cases:** ChatGPT wrote [ten situations](test/lalita/CASES.txt) and fixed the right answers before seeing any result. [Eight came out as expected on every sign](test/lalita/first_run.txt). One of the other two led to a change.
-- **Still weak:** rare signs, such as problems reported late. See [Known issues](KNOWN_ISSUES.md).
+- **Still weak:** rare signs. We [studied how long one must wait](test/waiting_run.txt). In a regular office, a clear rise in problems reported late was noticed 34% of the time after 40 days, and only 74% after 160. For quiet fear, asking people is better than counting. See [Known issues](KNOWN_ISSUES.md).
 
 It was built by one AI seat and tested only within our Circle. No engineer has reviewed it. We do not claim that it reduces breaches, reliably detects strain in people, or validates NI (Nature's Intelligence). [Our plan](PLAN.md)
 

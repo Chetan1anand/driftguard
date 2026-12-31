@@ -1,0 +1,7 @@
+                                                            40 days  80 days 120 days 160 days
+Problems reported late · regular office, +10 points · alerted    34.0%    58.6%    68.4%    73.6%
+Updates put off · regular office, +10 points · alerted        76.8%    93.2%    95.2%    96.6%
+Problems reported late · small office, +25 points · alerted    30.6%    48.6%    59.2%    65.6%
+Updates put off · small office, +25 points · alerted          64.0%    85.0%    91.4%    93.6%
+Healthy team, regular office · alerted                         0.2%     1.2%     0.6%     1.0%
+Healthy team, small office · alerted                           0.6%     1.6%     2.2%     3.2%
