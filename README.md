@@ -6,7 +6,9 @@ It is a mirror, not a judge. It takes a team's daily totals, compares them only 
 
 **Built the Deming way:** study the system, not the worker; drive out fear; improve in small, tested steps. [Our method](METHOD.md)
 
-**Status:** early research prototype, rebuilt from our own promises on 30 December 2026. Use invented numbers only.
+**Status:** early research prototype, rebuilt from our own promises on 30 December 2026. So far tested on invented numbers only.
+
+**Who may use it:** it is offered freely for personal use. Groups and institutions who wish to use it are welcome too. Please read what it [still misses](KNOWN_ISSUES.md), and tell us what you learn.
 
 ## What it promises
 
@@ -57,7 +59,7 @@ To be exact: commercial AI systems helped us build and test it, and GitHub hosts
 - **Another AI seat's cases:** ChatGPT wrote [ten situations](test/lalita/CASES.txt) and fixed the right answers before seeing any result. [Eight came out as expected on every sign](test/lalita/first_run.txt). One of the other two led to a change.
 - **Still weak:** rare signs. We [studied how long one must wait](test/waiting_run.txt). In a regular office, a clear rise in problems reported late was noticed 34% of the time after 40 days, and only 74% after 160. For quiet fear, asking people is better than counting. See [Known issues](KNOWN_ISSUES.md).
 
-It was built by one AI seat and tested only within our Circle. No engineer has reviewed it. We do not claim that it reduces breaches, reliably detects strain in people, or validates NI (Nature's Intelligence). [Our plan](PLAN.md)
+It was built by one AI seat and tested only within our Circle. We do not claim that it reduces breaches, reliably detects strain in people, or validates NI (Nature's Intelligence). [Our plan](PLAN.md)
 
 ## What we stand on
 
