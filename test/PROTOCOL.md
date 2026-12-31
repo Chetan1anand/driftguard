@@ -90,3 +90,15 @@ All marks of the second cycle are run again on fresh teams. The five missed ther
 
 All other marks stay. **Kept as they are, on his word:** the question at three times the usual records, and "too few to judge" when only three days are given.
 **A limit said in advance:** a hard day that returns every few weeks could pass unseen, one period at a time.
+
+# A study of the five missed marks: how long must we wait?
+
+31 December 2026 · Saved before the run · Fresh invented teams · **No change to DriftGuard**
+
+**Why:** five marks have been missed since the sixth cycle. Four of them are about two rare signs over 40 days: problems reported late, and updates put off. Dr. Deming asks us to study before we act.
+
+**The question:** is the detector blind to these signs, or has it seen too few chances? The rise stays the same (10 points in a regular office, 25 in a small one). Only the number of recent days grows: 40, 80, 120 and 160, after 60 ordinary days.
+
+**What we expect:** the share noticed grows with the days. **If it does not,** the fault is in the detector and not in the waiting. **Healthy teams** are watched over the same days: alerted 5% or less.
+
+The fifth missed mark is about saying "too few to judge" within 10 days, for checklists. It is counted here only as it was before.
