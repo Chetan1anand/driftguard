@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}th,td{
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 32px}.three p{margin:0}
 textarea{width:100%;height:130px;white-space:pre;overflow:auto;display:block}.row{display:flex;flex-wrap:wrap;gap:18px 28px;margin:18px 0}.row input{width:130px}#err{color:var(--hot);font-weight:600}#file{width:100%;max-width:420px}
 footer{border-top:1px solid var(--rule);padding-block:26px 48px}
-@media print{#own,.pick,footer .s+.s{display:none}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.b i,#out{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{body{font-size:14px}header{padding-block:22px 24px}section{padding-block:20px}section>details,#out details,#own,.pick,footer .s+.s{display:none}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.b i,#out{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head><body>
 <header><div class="w"><h1>DriftGuard</h1><p>A mirror for teams. It shows when the work has changed, and helps you ask why.</p></div></header>
 <main class="w">
@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--rule);padding-block:26px 48px}
 <div><h3>It offers a question</h3><p>Not a verdict. You ask the people who do the work, and you decide.</p></div></div></section>
 <section id="own"><h2>Use it with your team</h2>
 <p>Free for personal use. Groups and institutions are welcome too. Your numbers stay on this page and are not sent anywhere.</p>
-<p>Fill in <a href="template.csv" download>the blank sheet</a>, one line for each day. Twenty-five days or more works well.</p>
+<p>Fill in <a id="blank" href="template.csv" download="DriftGuard-blank-sheet.csv">the blank sheet</a>, one line for each day. Twenty-five days or more works well.</p>
 <label for="file">Choose your sheet (CSV)</label><input type="file" id="file" accept=".csv,.txt,text/csv">
 <details><summary>Or paste from a spreadsheet</summary><label for="data">Headings first, then one line for each day</label><textarea id="data" spellcheck="false"></textarea></details>
 <div class="row"><div><label for="last">Recent days to look at</label><input id="last" type="number" min="1" value="10" inputmode="numeric"></div>
@@ -82,6 +82,8 @@ $('ex').append(...O.map(i=>{const o=el('option','',N[i]);o.value=i;return o}));
 const pick=()=>{show(parse(E.past),parse(E.now[$('ex').value].csv),6);$('sub').textContent+=' Example office, invented numbers.'};
 $('ex').onchange=pick;pick();
 $('cols').append(...D.MEASURES.map(m=>{const t=el('tr'),n=s=>{s=s.replace(/_/g,' ');return s[0].toUpperCase()+s.slice(1)};t.append(el('td','',n(m.of)),el('td','',n(m.sign)));return t}));
+// Inside the Claude app a page may only offer a file through the app itself; elsewhere the plain link works.
+if(window.claude?.use){const dl=claude.use('downloads').catch(()=>null);$('blank').onclick=async e=>{e.preventDefault();const d=await dl;try{if(!d)throw 0;await d.save({filename:'DriftGuard-blank-sheet.csv',data:D.COLUMNS.map(c=>c.replace(/_/g,' ')).join(',')+'\n'})}catch{$('cols').closest('details').open=true}}}
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)$('data').value=await f.text()};
 $('go').onclick=()=>{$('err').textContent='';try{if(!$('data').value.trim())throw new Error('Please choose your sheet, or paste your numbers.');if(!$('size').value)throw new Error('Please say how many people are in the team.');const d=parse($('data').value),n=Number($('last').value);if(!(n>=1)||d.length-n<15)throw new Error(`Please give at least 15 earlier days, besides the ${n||''} recent ones. This sheet has ${d.length} days in all.`);show(d.slice(0,-n),d.slice(-n),Number($('size').value));$('out').scrollIntoView({block:'start'})}catch(e){$('err').textContent=e.message}};
 }</script></body></html>
