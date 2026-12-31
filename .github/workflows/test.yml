@@ -1,13 +1,11 @@
 name: Tests
 
-# Runs on every change, and once a day on fresh invented teams (the date is the seed).
-# It only reports. Marks that are missed are shown, not hidden.
+# Runs only when something changes, to make sure the page still works as before.
+# From 31 December 2026 the real test belongs to the people who use it.
 on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "17 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,8 +27,3 @@ jobs:
         run: node test/run.js 6 | diff - test/sixth_run.txt
       - name: ChatGPT's ten cases
         run: node test/lalita/run.js | tee cases.txt && diff cases.txt test/lalita/after_sixth_cycle.txt
-      - name: Fresh teams for today
-        run: |
-          set -o pipefail
-          node test/run.js 6 "$(date -u +%F)" | tee today.txt
-          { echo '## Fresh teams today'; echo '```'; cat today.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

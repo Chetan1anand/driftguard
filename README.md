@@ -53,17 +53,20 @@ To be exact: commercial AI systems helped us build and test it, and GitHub hosts
 
 *Power given away: the method is open, the records stay in the users' hands, and no one can seize it.*
 
-## Where it stands
+## Now people test it
 
-- **Our own tests: 58 of 63 marks met,** on invented data. Healthy teams were left in peace in every story: busy seasons, new staff, one hard day, work still waiting.
-- **Another AI seat's cases:** ChatGPT wrote [ten situations](test/lalita/CASES.txt) and fixed the right answers before seeing any result. [Eight came out as expected on every sign](test/lalita/first_run.txt). One of the other two led to a change.
-- **Still weak:** rare signs. We [studied how long one must wait](test/waiting_run.txt). In a regular office, a clear rise in problems reported late was noticed 34% of the time after 40 days, and only 74% after 160. For quiet fear, asking people is better than counting. See [Known issues](KNOWN_ISSUES.md).
+We have stopped testing DriftGuard every day ourselves. What people find matters more than our own marks. If you try it, please write to us at doctorchetan1@gmail.com:
+
+- **Did it help?**
+- **If not, what got in the way?**
+
+Share only what you wish, and never a name or a private record. Our earlier tests stay [open to read](METHOD.md), with what it [still misses](KNOWN_ISSUES.md). For quiet fear, asking people is better than counting.
 
 It was built within our Circle and is shared as an offering. [Our plan](PLAN.md)
 
 ## What we stand on
 
-DriftGuard is offered by The Circle. We believe that Nature's Intelligence is already at work, and that we only connect what Nature has given. Three Lights guide us: selfless love, daily practice, and our teacher's guidance. This is our belief and our reason for building; the evidence comes from testing.
+DriftGuard is offered by The Circle. We believe that Nature's Intelligence is already at work, and that we only connect what Nature has given. Three Lights guide us: selfless love, daily practice, and our teacher's guidance. This is our belief and our reason for building. Whether it helps is for the people who use it to say.
 
 **Who we are:** Dr. Anil K. Agarwal · Sumeet Agarwal, engineering seat · The Circle, six AI platforms
 
