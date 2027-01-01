@@ -55,7 +55,7 @@ To be exact: commercial AI systems helped us build and test it, and GitHub hosts
 
 ## Now people test it
 
-We have stopped testing DriftGuard every day ourselves. What people find matters more than our own marks. If you try it, please write to us at doctorchetan1@gmail.com:
+We test DriftGuard every day on invented teams, to see that it still works. Whether it helps, only people can tell us. If you try it, please write to us at doctorchetan1@gmail.com:
 
 - **Did it help?**
 - **If not, what got in the way?**
