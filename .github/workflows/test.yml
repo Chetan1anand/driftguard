@@ -1,8 +1,10 @@
 name: Tests
 
-# Runs only when something changes, to make sure the page still works as before.
-# From 31 December 2026 the real test belongs to the people who use it.
+# Runs when something changes, and once a day on freshly invented teams.
+# The daily run shows whether the tool still works. Whether it helps is for the people who use it to say.
 on:
+  schedule:
+    - cron: "17 11 * * *"
   push:
     branches: [main]
   pull_request:
@@ -27,3 +29,9 @@ jobs:
         run: node test/run.js 6 | diff - test/sixth_run.txt
       - name: ChatGPT's ten cases
         run: node test/lalita/run.js | tee cases.txt && diff cases.txt test/lalita/after_sixth_cycle.txt
+      - name: Today's fresh invented teams
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -o pipefail
+          node test/run.js 6 "$(date -u +%F)" | tee today.txt
+          { echo '```'; cat today.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
